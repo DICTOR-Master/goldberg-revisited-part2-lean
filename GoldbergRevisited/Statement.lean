@@ -35,17 +35,19 @@ J. Combin. Theory A 13 (1972) 437–443, Table II), each as a set of corners dep
   every rhombus and every slope, `p, q, s > 0`. The rhombus angle at `A` is `2 arctan (q / p)`.
 * `goldberg5III r s` (Goldberg's 5-III, rhombic pyramid): the rhombohedron with edge vectors `u = (r, s, s)`,
   `v = (s, r, s)`, `w = (s, s, r)` at the origin, exploded from its centre into six face pyramids; the piece is the
-  pyramid with apex the centre `(u + v + w) / 2` over the face `0, u, u + v, v`. Every rhombohedron is similar to
-  one of these; it is non-degenerate exactly when `r ≠ s` and `r + 2 s ≠ 0` (the determinant is
-  `(r - s)² (r + 2 s)`). `r = 1, s = 0` is the centre pyramid of the unit cube.
+  pyramid with apex the centre `(u + v + w) / 2` over the face `0, u, u + v, v`. The edges have equal lengths and
+  equal pairwise dot products `2 r s + s²`, so the rhombohedron has threefold symmetry about its body diagonal
+  `x = y = z` (a trigonal rhombohedron); every trigonal rhombohedron is similar to one of these, and it is
+  non-degenerate exactly when `r ≠ s` and `r + 2 s ≠ 0` (the determinant is `(r - s)² (r + 2 s)`).
+  `r = 1, s = 0` is the centre pyramid of the unit cube.
 * `trdTrapezoidPyramid`: the trapezoid pyramid of the trapezo-rhombic dodecahedron (TRD), half of the TRD study's
   shape (c) by its mirror plane through `A, F, G`. Its corners in the TRD frame are `A (0, 0, 0)`, `B (1, -2, -1)`,
   `C (1, -2, 1)`, `F (2, -1, -2)`, `G (2, -1, 2)`, with Gram matrix `e₁·e₁ = e₂·e₂ = 1/9`, `e₁·e₂ = 1/18`,
   `e₃·e₃ = 1/24`, `e₃ ⟂ e₁, e₂`; with `e₁ = (1/3, 0, 0)`, `e₂ = (1/6, √3/6, 0)`, `e₃ = (0, 0, √6/12)` (this Gram
   matrix) the corners are as below.
-* `goldberg5IV r s` (Goldberg's 5-IV, rhombic pyramid, one third of a rhombohedron): the rhombohedron with edge
-  vectors `u = (r, s, s)`, `v = (s, r, s)`, `w = (s, s, r)` cut into three pyramids from its 3-fold vertex `0` to the
-  three faces at the opposite vertex `u + v + w`; the piece is the pyramid with apex `E = 0` over the face
+* `goldberg5IV r s` (Goldberg's 5-IV, rhombic pyramid, one third of a rhombohedron): the trigonal rhombohedron with
+  edge vectors `u = (r, s, s)`, `v = (s, r, s)`, `w = (s, s, r)` cut into three pyramids from its 3-fold vertex `0`
+  to the three faces at the opposite vertex `u + v + w`; the piece is the pyramid with apex `E = 0` over the face
   `A = u + v + w`, `B = w + u`, `C = w`, `D = w + v`. Non-degenerate exactly when `r ≠ s` and `r + 2 s ≠ 0`.
   `r = 1, s = 0`: one third of the unit cube.
 * `goldberg5V` (Goldberg's 5-V, truncated prism): half of the regular sphenoid (Sommerville No. 1) with corners

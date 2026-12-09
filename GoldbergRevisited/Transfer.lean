@@ -5,7 +5,7 @@ public import GoldbergRevisited.Tiling
 @[expose] public section
 
 /-!
-# Families: a tiling carried by a linear map that commutes with the motions
+# Families: a tiling carried by a linear map that commutes with the linear parts of the motions
 
 A checked certificate (`Cert.tiles`) proves one rational piece. A whole family of pieces follows when every member
 is the image `L '' P` of one certified piece `P` under an invertible linear map `L` that commutes with the linear

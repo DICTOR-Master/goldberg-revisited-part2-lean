@@ -16,7 +16,7 @@ under the screw `(x, y, z) ↦ (-x, -y, z + 2)` fill a rhombic parallelepiped wi
 `(0, 0, 4)` (four pieces of volume 2 per period of volume 8). Certificate `iiCert`, checked by `decide +kernel`.
 
 **Family.** `goldberg5II0 p q s` is the image of the base member under the diagonal map `diag(p, q, s p)`. All four
-motions have diagonal matrices (`diag(1, ±1, ±1)` up to sign), so they commute with every diagonal map, and
+motions have diagonal linear parts (`diag(1, ±1, ±1)` up to sign), which commute with every diagonal map, and
 `Cert.tiles_conj_lattice` carries the tiling to every member: the copies are the four motions with translations
 `(0, 0, 0)`, `(0, 0, 2 s p)`, `(0, 0, 2 s p)`, `(0, 0, 4 s p)`, followed by the lattice with basis `(p, -q, 0)`,
 `(p, q, 0)`, `(0, 0, 4 s p)`.
@@ -103,7 +103,7 @@ theorem iiMap_piece (p q s : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) :
   norm_num
   rw [mul_comm (s * p) 3, mul_comm (s * p) 2]
 
-/-- the four motions commute with `diag(p, q, s p)` -/
+/-- the linear parts of the four motions commute with `diag(p, q, s p)` -/
 theorem iiMap_comm (p q s : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) (k : Fin iiCert.m) (z : Space) :
     (iiCert.mot k).linR (iiMap p q s hp hq hs z) = iiMap p q s hp hq hs ((iiCert.mot k).linR z) := by
   rw [iiMap, diagE_apply, diagE_apply]

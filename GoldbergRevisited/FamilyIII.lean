@@ -17,8 +17,10 @@ matrix). Their matrices are permutation matrices and their negatives, so all row
 circulant maps, see `FamilyControls`.)
 
 **Family.** `goldberg5III r s` is the image of the base member under the circulant map with columns `(r, s, s)`,
-`(s, r, s)`, `(s, s, r)` (invertible when `r ≠ s` and `r + 2 s ≠ 0`), which commutes with the six motions;
-`Cert.tiles_conj_lattice` carries the tiling to every member, with the lattice spanned by the rhombohedron edges.
+`(s, r, s)`, `(s, s, r)` (invertible when `r ≠ s` and `r + 2 s ≠ 0`), which commutes with the linear parts of the six
+motions; `Cert.tiles_conj_lattice` carries the tiling to every member (the motions keep their orthogonal linear parts,
+their translations and the lattice are carried through the circulant map), with the lattice spanned by the edges of
+the trigonal rhombohedron.
 -/
 
 namespace GoldbergRevisited
@@ -47,7 +49,7 @@ def iiiCert : Cert where
 /-- **the certificate checks** -/
 theorem iiiCert_check : iiiCert.check = true := by decide +kernel
 
-/-- the six motions commute with every circulant map -/
+/-- the linear parts of the six motions commute with every circulant map -/
 theorem iiiCert_circ : ∀ k, (iiiCert.mot k).circOK = true := by decide +kernel
 
 /-! ## The family -/
@@ -74,7 +76,7 @@ theorem iiiMap_piece (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
   congr 1 <;> [skip; congr 1] <;> [skip; skip; congr 1] <;> [skip; skip; skip; congr 1] <;>
     (congr 1; ext i; fin_cases i <;> simp [-mul_eq_mul_right_iff, -mul_eq_mul_left_iff] <;> ring)
 
-/-- the six motions commute with the circulant map -/
+/-- the linear parts of the six motions commute with the circulant map -/
 theorem iiiMap_comm (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (k : Fin iiiCert.m) (z : Space) :
     (iiiCert.mot k).linR (iiiMap r s h1 h2 z) = iiiMap r s h1 h2 ((iiiCert.mot k).linR z) := by
   rw [iiiMap, circE_apply, circE_apply]

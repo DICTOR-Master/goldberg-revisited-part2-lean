@@ -57,7 +57,7 @@ theorem ivCert_check : ivCert.check = true := by decide +kernel
 /-- the volume count: six tetrahedra of volume `1/6`, the covolume 1 of `ℤ³` -/
 theorem ivCert_vol : ivCert.volQ = 1 ∧ ivCert.delta = 1 := by decide +kernel
 
-/-- the three motions commute with every circulant map -/
+/-- the linear parts of the three motions commute with every circulant map -/
 theorem ivCert_circ : ∀ k, (ivCert.mot k).circOK = true := by decide +kernel
 
 /-! ## Negative control -/
@@ -95,7 +95,7 @@ theorem ivMap_piece (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
   congr 1 <;> [skip; congr 1] <;> [skip; skip; congr 1] <;> [skip; skip; skip; congr 1] <;>
     (congr 1; ext i; fin_cases i <;> simp [-mul_eq_mul_right_iff, -mul_eq_mul_left_iff] <;> ring)
 
-/-- the three motions commute with the circulant map -/
+/-- the linear parts of the three motions commute with the circulant map -/
 theorem ivMap_comm (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (k : Fin ivCert.m) (z : Space) :
     (ivCert.mot k).linR (iiiMap r s h1 h2 z) = iiiMap r s h1 h2 ((ivCert.mot k).linR z) := by
   rw [iiiMap, circE_apply, circE_apply]
