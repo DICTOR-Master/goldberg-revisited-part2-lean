@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GoldbergRevisited.Hexahedra.goldberg6I_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6II1_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6II0_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6III1_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6III0_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6IV1_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6IV0_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6V1_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6V0_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6VI_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6VII_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6VIII_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6IX_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6X_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6XI_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6XII_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6XIII_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6XIV_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6XV_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6XVI_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6XVII_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6XVIII_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6XIX_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6XX_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6XX0_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6XXI_fillsSpace"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

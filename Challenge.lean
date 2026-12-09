@@ -1,0 +1,449 @@
+module
+
+public import Mathlib
+
+@[expose] public section
+
+/-!
+# Goldberg Revisited, Part II: all of Goldberg's space-filling hexahedra that can be rebuilt fill space, every member of each family
+
+**What "fills space" means here** (as in Part I). `IsTiling P g` (for a family `g : ι → Space ≃ᵃⁱ[ℝ] Space` of
+isometries of Euclidean 3-space) says: `P` is a convex body (compact, convex, with non-empty interior); the index type
+is countable; the copies `g i '' P` cover space; they have pairwise disjoint interiors; and they are locally finite.
+`FillsSpace P` says that some such family exists.
+
+**The pieces.** M. Goldberg, "On the space-filling hexahedra", Geom. Dedicata 6 (1977) 99–108 (table pp. 100–103), with
+three entries from "Several new space-filling polyhedra", Geom. Dedicata 5 (1976) 517–523, and 6-XXI from "Some
+overlooked convex polyhedral space-fillers", Geom. Dedicata 9 (1980) 375–379. Each piece is the convex hull of its
+corners, rebuilt from Goldberg's constructions, each family with its free parameters (descriptions in the definitions
+below and in `GoldbergRevisited/Statement.lean`). 6-XX-0 is our reconstruction (the text gives no construction for it);
+6-XX-1 and 6-XX-2 are not included (no construction in the text). The definitions block also contains the Part I
+definitions (the pentahedra), unchanged, because the Part II proofs use the Part I library (5-XII is the parent of
+6-XV).
+-/
+
+namespace GoldbergRevisited
+
+open Set
+
+/-- Euclidean 3-space -/
+abbrev Space := EuclideanSpace ℝ (Fin 3)
+
+/-- `P` is a convex body: compact, convex, with non-empty interior -/
+def IsConvexBody (P : Set Space) : Prop :=
+  IsCompact P ∧ Convex ℝ P ∧ (interior P).Nonempty
+
+/-- **the isometric copies `g i '' P` tile space**: (d) `P` is a convex body (compact, convex, non-empty
+interior), the index type is countable, and the copies (a) cover space, (b) have pairwise disjoint interiors, and
+(c) are locally finite: every bounded set meets only finitely many of them -/
+def IsTiling {ι : Type} (P : Set Space) (g : ι → Space ≃ᵃⁱ[ℝ] Space) : Prop :=
+  IsConvexBody P ∧ Countable ι ∧ (⋃ i, g i '' P) = univ ∧
+    (Pairwise fun i j => Disjoint (interior (g i '' P)) (interior (g j '' P))) ∧
+    ∀ B : Set Space, Bornology.IsBounded B → {i | (g i '' P ∩ B).Nonempty}.Finite
+
+/-- **`P` fills space**: some family of isometric copies of `P` (rotations, reflections, translations) is a
+tiling in the sense of `IsTiling` -/
+def FillsSpace (P : Set Space) : Prop :=
+  ∃ (ι : Type) (g : ι → Space ≃ᵃⁱ[ℝ] Space), IsTiling P g
+
+/-- the translation of space by the integer vector `x` -/
+noncomputable def intShift (x : Fin 3 → ℤ) : Space ≃ᵃⁱ[ℝ] Space :=
+  AffineIsometryEquiv.constVAdd ℝ Space (WithLp.toLp 2 fun i => (x i : ℝ))
+
+/-- the centre pyramid of the unit cube: the convex hull of the face `z = 0` of `[0,1]³` and the centre -/
+def cubePyramid : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, 0], !₂[1, 1, 0], !₂[0, 1, 0], !₂[1 / 2, 1 / 2, 1 / 2]}
+
+/-- Goldberg's 5-II-0 (trapezoidal pyramid) with rhombus half-diagonals `p`, `q` and slope `s` -/
+def goldberg5II0 (p q s : ℝ) : Set Space :=
+  convexHull ℝ {!₂[-p, 0, -(s * p)], !₂[0, q, 0], !₂[p, 0, s * p], !₂[-p, 0, 3 * (s * p)], !₂[0, q, 2 * (s * p)]}
+
+/-- Goldberg's 5-III (rhombic pyramid): the centre pyramid on one face of the rhombohedron with edge vectors
+`(r, s, s)`, `(s, r, s)`, `(s, s, r)` -/
+def goldberg5III (r s : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[r, s, s], !₂[r + s, r + s, 2 * s], !₂[s, r, s],
+    !₂[(r + 2 * s) / 2, (r + 2 * s) / 2, (r + 2 * s) / 2]}
+
+/-- the TRD trapezoid pyramid, in Euclidean coordinates -/
+def trdTrapezoidPyramid : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[0, -(√3 / 3), -(√6 / 12)], !₂[0, -(√3 / 3), √6 / 12],
+    !₂[1 / 2, -(√3 / 6), -(√6 / 6)], !₂[1 / 2, -(√3 / 6), √6 / 6]}
+
+/-- Goldberg's 5-IV (rhombic pyramid, one third of a rhombohedron): apex the 3-fold vertex `0` of the rhombohedron
+with edge vectors `(r, s, s)`, `(s, r, s)`, `(s, s, r)`, over the face at the opposite vertex spanned from `(s, s, r)` -/
+def goldberg5IV (r s : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[r + 2 * s, r + 2 * s, r + 2 * s], !₂[r + s, 2 * s, r + s], !₂[s, s, r],
+    !₂[2 * s, r + s, r + s]}
+
+/-- Goldberg's 5-V (truncated prism): half of the regular sphenoid Sommerville No. 1 -/
+def goldberg5V : Set Space :=
+  convexHull ℝ {!₂[-1, 0, 0], !₂[-1 / 2, 1 / 2, 1 / 2], !₂[-1 / 2, -1 / 2, 1 / 2], !₂[1, 0, 0],
+    !₂[1 / 2, 1 / 2, 1 / 2], !₂[1 / 2, -1 / 2, 1 / 2]}
+
+/-- Goldberg's 5-VI-0 (pyramid): half of 5-V, cut by the plane `x = y` through its 2-fold axis -/
+def goldberg5VI0 : Set Space :=
+  convexHull ℝ {!₂[-1, 0, 0], !₂[-1 / 2, 1 / 2, 1 / 2], !₂[-1 / 2, -1 / 2, 1 / 2], !₂[0, 0, 0],
+    !₂[1 / 2, 1 / 2, 1 / 2]}
+
+/-- Goldberg's 5-VII (truncated prism): half of 5-V, cut by its mirror plane `y = 0` -/
+def goldberg5VII : Set Space :=
+  convexHull ℝ {!₂[-1, 0, 0], !₂[-1 / 2, 0, 1 / 2], !₂[-1 / 2, 1 / 2, 1 / 2], !₂[1, 0, 0],
+    !₂[1 / 2, 0, 1 / 2], !₂[1 / 2, 1 / 2, 1 / 2]}
+
+/-- Goldberg's 5-I (triangular prism) with base `0, (b₁, 0, 0), (c₁, c₂, 0)` and lateral edge `(d₁, d₂, d₃)` -/
+def goldberg5I (b₁ c₁ c₂ d₁ d₂ d₃ : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[b₁, 0, 0], !₂[c₁, c₂, 0], !₂[d₁, d₂, d₃], !₂[b₁ + d₁, d₂, d₃],
+    !₂[c₁ + d₁, c₂ + d₂, d₃]}
+
+/-- Goldberg's 5-II-1 (truncated prism): half of the rhombic prism with half-diagonals `p`, `q` between the planes
+`z = s x` and `z = 2 h₀ - s x` -/
+def goldberg5II1 (p q s h₀ : ℝ) : Set Space :=
+  convexHull ℝ {!₂[-p, 0, -(s * p)], !₂[0, q, 0], !₂[p, 0, s * p], !₂[-p, 0, 2 * h₀ + s * p], !₂[0, q, 2 * h₀],
+    !₂[p, 0, 2 * h₀ - s * p]}
+
+/-- Goldberg's 5-VI-1 (truncated prism): 5-V cut by the plane `x = k y` through its 2-fold axis -/
+def goldberg5VI1 (k : ℝ) : Set Space :=
+  convexHull ℝ {!₂[-1, 0, 0], !₂[-1 / 2, 1 / 2, 1 / 2], !₂[-1 / 2, -1 / 2, 1 / 2], !₂[0, 0, 0],
+    !₂[k / 2, 1 / 2, 1 / 2], !₂[-(k / 2), -1 / 2, 1 / 2]}
+
+/-- Goldberg's 5-VIII-1 (truncated prism, a quarter of a trapezoidal prism); `c = cot θ` -/
+def goldberg5VIII1 (h c W : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[0, h, 0], !₂[h * c, 0, h], !₂[W / 2 - h * c / 2, 0, 0],
+    !₂[W / 2 + h * c / 2, h, 0], !₂[W / 2 - h * c / 2, 0, h]}
+
+/-- Goldberg's 5-VIII-0 (trapezoidal pyramid): 5-VIII-1 with `W = 3 h c` -/
+def goldberg5VIII0 (h c : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[0, h, 0], !₂[h * c, 0, h], !₂[h * c, 0, 0], !₂[2 * (h * c), h, 0]}
+
+/-- Goldberg's 5-IX (trapezoidal pyramid): half of the centre pyramid of a cube -/
+def goldberg5IX (a : ℝ) : Set Space :=
+  convexHull ℝ {!₂[-1, 1 - a, -1], !₂[1, a - 1, -1], !₂[0, 0, 0], !₂[-1, -1, -1], !₂[1, -1, -1]}
+
+/-- Goldberg's 5-X (trapezoidal pyramid): half of a special 5-IV -/
+def goldberg5X (t : ℝ) : Set Space :=
+  convexHull ℝ {!₂[1 - t, 1 + t, 1 - t], !₂[1 + t, 1 - t, t - 1], !₂[0, 0, 0], !₂[0, 2, 0], !₂[1, 1, -1]}
+
+/-- Goldberg's 5-XI (truncated pyramid): half of the family-1 tetrahedron -/
+def goldberg5XI (a l : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[(1 - l) / 2, (1 - l) * √3 / 2, 2 * a * (1 - l)], !₂[0, 0, 3 * a / 2],
+    !₂[1, 0, a], !₂[3 / 4, √3 / 4, 3 * a / 2], !₂[1 - l, 0, a + 2 * a * l]}
+
+/-- Goldberg's 5-XII (truncated prism): the augmented family-1 tetrahedron -/
+def goldberg5XII (a h : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, a], !₂[1 / 2, √3 / 2, 2 * a], !₂[0, 0, 3 * a + h], !₂[1, 0, a + h],
+    !₂[1 / 2, √3 / 2, 2 * a + h]}
+
+/-- Goldberg's 5-XIII-1 (truncated prism): half of 5-XII -/
+def goldberg5XIII1 (a h k : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, a], !₂[1 / 2, √3 / 2, 2 * a], !₂[0, 0, (3 * a + h) / 2],
+    !₂[1, 0, a + h - k], !₂[1 / 2, √3 / 2, 2 * a + k]}
+
+/-- Goldberg's 5-XIII-0 (trapezoidal pyramid): 5-XIII-1 with `k = 0` -/
+def goldberg5XIII0 (a h : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, a], !₂[1 / 2, √3 / 2, 2 * a], !₂[0, 0, (3 * a + h) / 2], !₂[1, 0, a + h]}
+
+/-- Goldberg's 5-XIV-1 (truncated prism): three per 120-degree screw period of an equilateral prism -/
+def goldberg5XIV1 (p q f : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, p], !₂[1 / 2, √3 / 2, p + q], !₂[0, 0, 2 * p + q + f],
+    !₂[1, 0, 2 * p + 2 * q + f], !₂[1 / 2, √3 / 2, p + q + f]}
+
+/-- Goldberg's 5-XIV-0 (trapezoidal pyramid): 5-XIV-1 with `f = 0` -/
+def goldberg5XIV0 (p q : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, p], !₂[1 / 2, √3 / 2, p + q], !₂[0, 0, 2 * p + q], !₂[1, 0, 2 * p + 2 * q]}
+
+/-- Goldberg's 6-I (quadrilateral prism): base `0, (b₁, 0, 0), (c₁, c₂, 0), (d₁, d₂, 0)`, lateral edge `(e₁, e₂, e₃)` -/
+def goldberg6I (b₁ c₁ c₂ d₁ d₂ e₁ e₂ e₃ : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[b₁, 0, 0], !₂[c₁, c₂, 0], !₂[d₁, d₂, 0], !₂[e₁, e₂, e₃], !₂[b₁ + e₁, e₂, e₃],
+    !₂[c₁ + e₁, c₂ + e₂, e₃], !₂[d₁ + e₁, d₂ + e₂, e₃]}
+
+/-- Goldberg's 6-II-0 (truncated rhombic prism, 11 edges): rhombus half-diagonals `p`, `q`, slope `s` -/
+def goldberg6II0 (p q s : ℝ) : Set Space :=
+  convexHull ℝ {!₂[-p, 0, -(s * p)], !₂[0, q, 0], !₂[p, 0, s * p], !₂[0, -q, 0], !₂[-p, 0, 3 * (s * p)],
+    !₂[0, q, 2 * (s * p)], !₂[0, -q, 2 * (s * p)]}
+
+/-- Goldberg's 6-II-1 (truncated rhombic prism, 12 edges): rhombus half-diagonals `p`, `q`, slope `s`, height `h` -/
+def goldberg6II1 (p q s h : ℝ) : Set Space :=
+  convexHull ℝ {!₂[-p, 0, -(s * p)], !₂[0, q, 0], !₂[p, 0, s * p], !₂[0, -q, 0], !₂[-p, 0, h + s * p],
+    !₂[0, q, h], !₂[p, 0, h - s * p], !₂[0, -q, h]}
+
+/-- Goldberg's 6-III-1 (truncated prism, 12 edges): half of the isosceles trapezoidal prism with half-widths `x₀`
+(at `z = 0`) and `X` (at `z = H`) and depth `2 m`, cut by the plane `x = k y` -/
+def goldberg6III1 (X x₀ H m k : ℝ) : Set Space :=
+  convexHull ℝ {!₂[k * m, m, 0], !₂[-(k * m), -m, 0], !₂[-(k * m), -m, H], !₂[k * m, m, H], !₂[x₀, m, 0],
+    !₂[x₀, -m, 0], !₂[X, -m, H], !₂[X, m, H]}
+
+/-- Goldberg's 6-III-0 (truncated prism, 11 edges): 6-III-1 cut through the diagonal of the narrow face -/
+def goldberg6III0 (X x₀ H m : ℝ) : Set Space :=
+  convexHull ℝ {!₂[x₀, m, 0], !₂[-x₀, -m, 0], !₂[-x₀, -m, H], !₂[x₀, m, H], !₂[x₀, -m, 0], !₂[X, -m, H],
+    !₂[X, m, H]}
+
+/-- Goldberg's 6-IV-1 (truncated square prism, 12 edges): one twist segment -/
+def goldberg6IV1 (α β t : ℝ) : Set Space :=
+  convexHull ℝ {!₂[1, 1, α + β], !₂[-1, 1, -α + β], !₂[-1, -1, -α - β], !₂[1, -1, α - β], !₂[1, 1, α - β + t],
+    !₂[-1, 1, α + β + t], !₂[-1, -1, -α + β + t], !₂[1, -1, -α - β + t]}
+
+/-- Goldberg's 6-IV-0 (truncated square prism, 11 edges): one twist segment with `t = 2 α` -/
+def goldberg6IV0 (α β : ℝ) : Set Space :=
+  convexHull ℝ {!₂[1, 1, α + β], !₂[-1, 1, -α + β], !₂[-1, -1, -α - β], !₂[1, -1, α - β], !₂[1, 1, 3 * α - β],
+    !₂[-1, 1, 3 * α + β], !₂[-1, -1, α + β]}
+
+/-- Goldberg's 6-V-1 (truncated square prism, 12 edges): two twist segments -/
+def goldberg6V1 (α β t : ℝ) : Set Space :=
+  convexHull ℝ {!₂[1, 1, α + β], !₂[-1, 1, -α + β], !₂[-1, -1, -α - β], !₂[1, -1, α - β],
+    !₂[1, 1, -α - β + 2 * t], !₂[-1, 1, α - β + 2 * t], !₂[-1, -1, α + β + 2 * t], !₂[1, -1, -α + β + 2 * t]}
+
+/-- Goldberg's 6-V-0 (truncated square prism, 11 edges): two twist segments with `t = α + β` -/
+def goldberg6V0 (α β : ℝ) : Set Space :=
+  convexHull ℝ {!₂[1, 1, α + β], !₂[-1, 1, -α + β], !₂[-1, -1, -α - β], !₂[1, -1, α - β],
+    !₂[-1, 1, 3 * α + β], !₂[-1, -1, 3 * α + 3 * β], !₂[1, -1, α + 3 * β]}
+
+/-- Goldberg's 6-XVIII (truncated pentagonal prism, 12 edges, 1/2 of a prism): the prism with lateral vector
+`(dx, 0, L)` over the house pentagon `(w, 0)`, `(w, b)`, `(0, b + c)`, `(-w, b)`, `(-w, 0)`, halved through its axis by the
+plane through the two wall edges -/
+def goldberg6XVIII (w b c L dx : ℝ) : Set Space :=
+  convexHull ℝ {!₂[w, 0, 0], !₂[dx + w, 0, L], !₂[-w, 0, 0], !₂[w, b, 0], !₂[dx + w, b, L], !₂[-w, b, 0],
+    !₂[0, b + c, 0], !₂[dx / 2, b + c, L / 2]}
+
+/-- Goldberg's 6-VI (double triangular pyramid, 1/4 of a cube) -/
+def goldberg6VI : Set Space :=
+  convexHull ℝ {!₂[1, 1, 1], !₂[-1, 1, 1], !₂[1, -1, 1], !₂[1, 1, -1], !₂[0, 0, 0]}
+
+/-- Goldberg's 6-VII (ungulated quadrilateral prism, 1/6 of the rhombohedron with edge vectors `(r, s, s)`,
+`(s, r, s)`, `(s, s, r)`) -/
+def goldberg6VII (r s : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[s, r, s], !₂[r, s, s], !₂[r + s / 2, r / 2 + s, 3 * s / 2],
+    !₂[r / 2 + s, r + s / 2, 3 * s / 2], !₂[r + s / 2, r / 4 + 5 * s / 4, r / 4 + 5 * s / 4],
+    !₂[r / 4 + 5 * s / 4, r + s / 2, r / 4 + 5 * s / 4], !₂[r / 2 + s, r / 2 + s, r / 2 + s]}
+
+/-- Goldberg's 6-X (ungulated quadrilateral pyramid, 1/3 of a rhombohedron): the rhombohedron with edge vectors
+`(r, s, s)`, `(s, r, s)`, `(s, s, r)` cut by three half-planes at 120 degrees about its 3-fold axis, the first through
+the direction `d = (1, a, -1 - a)` -/
+def goldberg6X (r s a : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[s, r, s], !₂[r + s, r + s, 2 * s],
+    !₂[(a * r + 2 * a * s + 2 * r + s) / (a + 2), (2 * a * r + a * s + r + 2 * s) / (a + 2), 3 * s * (a + 1) / (a + 2)],
+    !₂[r + 2 * s, r + 2 * s, r + 2 * s],
+    !₂[3 * s * (a + 1) / (a + 2), (a * r + 2 * a * s + 2 * r + s) / (a + 2), (2 * a * r + a * s + r + 2 * s) / (a + 2)]}
+
+/-- Goldberg's 6-VIII (ungulated quadrilateral pyramid, 1/6 of a rhombohedron): the half of the rhombohedron with edge
+vectors `(r, s, s)`, `(s, r, s)`, `(s, s, r)` at its 3-fold vertex `0` cut by three half-planes about the axis, the
+first through `d = (1, a, -1 - a)` -/
+def goldberg6VIII (r s a : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[s, r, s], !₂[r / 2 + s, r + s / 2, 3 * s / 2],
+    !₂[(a * r / 2 + a * s + r + s / 2) / (a + 1), (a * r + a * s / 2 + r / 2 + s) / (a + 1), 3 * s / 2],
+    !₂[3 * s / 2, r + s / 2, r / 2 + s],
+    !₂[3 * s / 2, (a * r / 2 + a * s + r + s / 2) / (a + 1), (a * r + a * s / 2 + r / 2 + s) / (a + 1)],
+    !₂[r / 2 + s, r / 2 + s, r / 2 + s]}
+
+/-- Goldberg's 6-IX (double triangular pyramid, 1/12 of a cube) -/
+def goldberg6IX : Set Space :=
+  convexHull ℝ {!₂[1, 1, 1], !₂[1, 1, -1], !₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 0]}
+
+/-- Goldberg's 6-XI (double triangular pyramid, 1/4 of the space-filling octahedron): the double pyramid over the
+square `[-1, 1]²` with apexes `(0, 0, ±1)` cut by the two perpendicular planes through its axis with directions
+`(1, m)` and `(-m, 1)` -/
+def goldberg6XI (m : ℝ) : Set Space :=
+  convexHull ℝ {!₂[1, 1, 0], !₂[1, m, 0], !₂[0, 0, 1], !₂[0, 0, -1], !₂[-m, 1, 0]}
+
+/-- Goldberg's 6-XII (truncated quadrilateral pyramid, 1/24 of a truncated octahedron) -/
+def goldberg6XII : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[0, 1, 2], !₂[0, 0, 2], !₂[1, 1, 1], !₂[-1, 1, 1], !₂[1 / 2, 1 / 2, 2],
+    !₂[-1 / 2, 1 / 2, 2], !₂[0, 3 / 2, 3 / 2]}
+
+/-- Goldberg's 6-XIII (ungulated quadrilateral pyramid, 1/12 of the 16-faced space-filler) -/
+def goldberg6XIII : Set Space :=
+  convexHull ℝ {!₂[1 / 2, 3 / 2, -1 / 2], !₂[-1 / 2, 3 / 2, 1 / 2], !₂[1, 1, -1 / 2], !₂[-1 / 2, 1, 1],
+    !₂[1 / 2, 1 / 2, 1 / 2], !₂[1, 1, -1], !₂[-1, 1, 1], !₂[0, 0, 0]}
+
+/-- Goldberg's 6-XIV (ungulated quadrilateral pyramid, 11 edges, 1/12 of the 16-faced space-filler): the seven-faced
+part over one hexagon cut by half-planes from `d = (1, a, -1 - a)` not cutting the small triangles -/
+def goldberg6XIV (a : ℝ) : Set Space :=
+  convexHull ℝ {!₂[3 / 2, 1 / 2, -1 / 2], !₂[3 / 2, a + 1 / 2, -a - 1 / 2], !₂[1 / 2, 3 / 2, -1 / 2],
+    !₂[-a - 1 / 2, 3 / 2, a + 1 / 2], !₂[1 / 2, 1 / 2, 1 / 2], !₂[1, 1, -1], !₂[0, 0, 0]}
+
+/-- Goldberg's 6-XV (doubly truncated prism, 1/2 of 5-XII): 5-XII cut through its axis Y-Y by the plane meeting the
+line of `CF` at height `ζ`; each corner `(u, v, z)` of the equilateral-prism frame is written as
+`(u + v/2, √3/2 · v, z)` -/
+def goldberg6XV (a h ζ : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[0, 0, (3 * a + h) / 2], !₂[1 / 2, √3 / 2, 2 * a], !₂[1 / 2, √3 / 2, 2 * a + h],
+    !₂[(3 * a + h) / (2 * ζ - a - h) / 2, √3 / 2 * ((3 * a + h) / (2 * ζ - a - h)),
+      (3 * a + h) / (2 * ζ - a - h) * (2 * ζ - 2 * a - h)],
+    !₂[(3 * a + h) / (2 * ζ - a - h), 0, a * ((3 * a + h) / (2 * ζ - a - h))],
+    !₂[(2 * a - ζ) / (4 * a + h - 2 * ζ) + (2 * a + h - ζ) / (4 * a + h - 2 * ζ) / 2,
+      √3 / 2 * ((2 * a + h - ζ) / (4 * a + h - 2 * ζ)), a * (6 * a + 2 * h - 3 * ζ) / (4 * a + h - 2 * ζ)],
+    !₂[(2 * a + h - ζ) / (4 * a + h - 2 * ζ) + (2 * a - ζ) / (4 * a + h - 2 * ζ) / 2,
+      √3 / 2 * ((2 * a - ζ) / (4 * a + h - 2 * ζ)),
+      (a * (3 * a + h - ζ) + (a + h) * (3 * a + h - 2 * ζ)) / (4 * a + h - 2 * ζ)]}
+
+/-- Goldberg's 6-XVI (double triangular pyramid, the clam) -/
+def goldberg6XVI : Set Space :=
+  convexHull ℝ {!₂[-1, 0, 0], !₂[1, 0, 0], !₂[0, 1, 1], !₂[0, 0, 1 / 2], !₂[0, 1 / 2, 0]}
+
+/-- Goldberg's 6-XVII (ungulated quadrilateral pyramid, 1/2 of the clam): the clam cut through its axis by the plane
+with normal `(1, t, -t)` -/
+def goldberg6XVII (t : ℝ) : Set Space :=
+  convexHull ℝ {!₂[1, 0, 0], !₂[0, 0, 0], !₂[t / (t + 2), 0, 1 / (t + 2)], !₂[0, 1 / 2, 0],
+    !₂[-t / (t + 2), 1 / (t + 2), 0], !₂[0, 1, 1]}
+
+/-- Goldberg's 6-XIX (ungulated triangular prism, 1/2 of a prism): the prism with lateral vector `(dx, 0, L)` over the
+isosceles triangle `(±w, 0)`, `(0, c)`, cut through its axis by the plane meeting the ends at `x = -e` and `x = dx + e` -/
+def goldberg6XIX (w c L dx e : ℝ) : Set Space :=
+  convexHull ℝ {!₂[w, 0, 0], !₂[dx + w, 0, L], !₂[-e, 0, 0], !₂[dx + e, 0, L], !₂[0, c, 0], !₂[dx / 2, c, L / 2],
+    !₂[dx + e, c * (w - e) / w, L], !₂[-e, c * (w - e) / w, 0]}
+
+/-- Goldberg's 6-XX (double triangular pyramid, 1/2 of the diamond-seven) -/
+def goldberg6XX : Set Space :=
+  convexHull ℝ {!₂[-1, 0, 0], !₂[1, 0, 0], !₂[0, 0, 1], !₂[0, 1, 1], !₂[0, 1 / 2, 0]}
+
+/-- 6-XX-0, **our reconstruction** (no construction in Goldberg's text): 6-XX stretched by `lam` along `y` -/
+def goldberg6XX0 (lam : ℝ) : Set Space :=
+  convexHull ℝ {!₂[-1, 0, 0], !₂[1, 0, 0], !₂[0, 0, 1], !₂[0, lam, 1], !₂[0, lam / 2, 0]}
+
+/-- Goldberg's 6-XXI (1980; frustum of a rhombic pyramid): one third of the seven-cube cluster, scaled by `lam`
+along `x = y = z` -/
+def goldberg6XXI (lam : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[2 * lam / 3 + 4 / 3, 2 * lam / 3 - 2 / 3, 2 * lam / 3 - 2 / 3],
+    !₂[4 * lam / 3 + 2 / 3, 4 * lam / 3 + 2 / 3, 4 * lam / 3 - 4 / 3],
+    !₂[2 * lam / 3 - 2 / 3, 2 * lam / 3 + 4 / 3, 2 * lam / 3 - 2 / 3], !₂[lam, lam, lam],
+    !₂[4 * lam / 3 + 2 / 3, 4 * lam / 3 - 1 / 3, 4 * lam / 3 - 1 / 3],
+    !₂[5 * lam / 3 + 1 / 3, 5 * lam / 3 + 1 / 3, 5 * lam / 3 - 2 / 3],
+    !₂[4 * lam / 3 - 1 / 3, 4 * lam / 3 + 2 / 3, 4 * lam / 3 - 1 / 3]}
+
+-- END DEFINITIONS
+
+namespace Hexahedra
+
+/-- **6-I: every prism over a convex quadrilateral fills space** -/
+theorem goldberg6I_fillsSpace (b₁ c₁ c₂ d₁ d₂ e₁ e₂ e₃ : ℝ) (hb : 0 < b₁) (hc : 0 < c₂) (hd : 0 < d₂)
+    (hC : 0 < (c₁ - b₁) * (d₂ - c₂) - c₂ * (d₁ - c₁)) (hD : 0 < c₁ * d₂ - c₂ * d₁) (he : e₃ ≠ 0) :
+    FillsSpace (goldberg6I b₁ c₁ c₂ d₁ d₂ e₁ e₂ e₃) := by
+  sorry
+
+/-- **6-II-1 fills space** -/
+theorem goldberg6II1_fillsSpace (p q s h : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) (hh : 2 * (s * p) < h) :
+    FillsSpace (goldberg6II1 p q s h) := by
+  sorry
+
+/-- **6-II-0 fills space** -/
+theorem goldberg6II0_fillsSpace (p q s : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) :
+    FillsSpace (goldberg6II0 p q s) := by
+  sorry
+
+/-- **6-III-1 fills space** -/
+theorem goldberg6III1_fillsSpace (X x₀ H m k : ℝ) (hx : 0 < x₀) (hX : x₀ < X) (hH : 0 < H) (hm : 0 < m) (hk : 0 ≤ k)
+    (hkm : k * m < x₀) :
+    FillsSpace (goldberg6III1 X x₀ H m k) := by
+  sorry
+
+/-- **6-III-0 fills space** -/
+theorem goldberg6III0_fillsSpace (X x₀ H m : ℝ) (hx : 0 < x₀) (hX : x₀ < X) (hH : 0 < H) (hm : 0 < m) :
+    FillsSpace (goldberg6III0 X x₀ H m) := by
+  sorry
+
+/-- **6-IV-1 fills space** -/
+theorem goldberg6IV1_fillsSpace (α β t : ℝ) (ht : |α + β| + |α - β| < t) :
+    FillsSpace (goldberg6IV1 α β t) := by
+  sorry
+
+/-- **6-IV-0 fills space** -/
+theorem goldberg6IV0_fillsSpace (α β : ℝ) (hβ : 0 < β) (hαβ : β < α) :
+    FillsSpace (goldberg6IV0 α β) := by
+  sorry
+
+/-- **6-V-1 fills space** -/
+theorem goldberg6V1_fillsSpace (α β t : ℝ) (ht : |α| + |β| < t) :
+    FillsSpace (goldberg6V1 α β t) := by
+  sorry
+
+/-- **6-V-0 fills space** -/
+theorem goldberg6V0_fillsSpace (α β : ℝ) (hα : 0 < α) (hβ : 0 < β) :
+    FillsSpace (goldberg6V0 α β) := by
+  sorry
+
+/-- **6-VI fills space** -/
+theorem goldberg6VI_fillsSpace :
+    FillsSpace (goldberg6VI) := by
+  sorry
+
+/-- **6-VII: every trigonal rhombohedron fills space** -/
+theorem goldberg6VII_fillsSpace (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    FillsSpace (goldberg6VII r s) := by
+  sorry
+
+/-- **6-VIII fills space** -/
+theorem goldberg6VIII_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : 0 < a) :
+    FillsSpace (goldberg6VIII r s a) := by
+  sorry
+
+/-- **6-IX fills space** -/
+theorem goldberg6IX_fillsSpace :
+    FillsSpace (goldberg6IX) := by
+  sorry
+
+/-- **6-X fills space** -/
+theorem goldberg6X_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha0 : -1 / 2 < a) (ha1 : a < 1) :
+    FillsSpace (goldberg6X r s a) := by
+  sorry
+
+/-- **6-XI fills space** -/
+theorem goldberg6XI_fillsSpace (m : ℝ) (hm0 : 0 ≤ m) (hm1 : m < 1) :
+    FillsSpace (goldberg6XI m) := by
+  sorry
+
+/-- **6-XII fills space** -/
+theorem goldberg6XII_fillsSpace :
+    FillsSpace (goldberg6XII) := by
+  sorry
+
+/-- **6-XIII fills space** -/
+theorem goldberg6XIII_fillsSpace :
+    FillsSpace (goldberg6XIII) := by
+  sorry
+
+/-- **6-XIV fills space** -/
+theorem goldberg6XIV_fillsSpace (a : ℝ) (ha0 : -1 < a) (ha1 : a < 0) :
+    FillsSpace (goldberg6XIV a) := by
+  sorry
+
+/-- **6-XV fills space** -/
+theorem goldberg6XV_fillsSpace (a h ζ : ℝ) (ha : 0 < a) (hh : 0 < h) (hζ : 2 * a + h < ζ) :
+    FillsSpace (goldberg6XV a h ζ) := by
+  sorry
+
+/-- **6-XVI (the clam) fills space** -/
+theorem goldberg6XVI_fillsSpace :
+    FillsSpace (goldberg6XVI) := by
+  sorry
+
+/-- **6-XVII fills space** -/
+theorem goldberg6XVII_fillsSpace (t : ℝ) (ht : 0 < t) :
+    FillsSpace (goldberg6XVII t) := by
+  sorry
+
+/-- **6-XVIII fills space** -/
+theorem goldberg6XVIII_fillsSpace (w b c L dx : ℝ) (hw : 0 < w) (hb : 0 < b) (hc : 0 < c) (hL : 0 < L) :
+    FillsSpace (goldberg6XVIII w b c L dx) := by
+  sorry
+
+/-- **6-XIX fills space** -/
+theorem goldberg6XIX_fillsSpace (w c L dx e : ℝ) (hw : 0 < w) (hc : 0 < c) (hL : 0 < L) (he : 0 < e) (hew : e < w) :
+    FillsSpace (goldberg6XIX w c L dx e) := by
+  sorry
+
+/-- **6-XX fills space** -/
+theorem goldberg6XX_fillsSpace :
+    FillsSpace (goldberg6XX) := by
+  sorry
+
+/-- **6-XX-0, our reconstruction (not Goldberg's construction) fills space** -/
+theorem goldberg6XX0_fillsSpace (lam : ℝ) (hl : 0 < lam) :
+    FillsSpace (goldberg6XX0 lam) := by
+  sorry
+
+/-- **6-XXI (1980) fills space** -/
+theorem goldberg6XXI_fillsSpace (lam : ℝ) (hl : 0 < lam) :
+    FillsSpace (goldberg6XXI lam) := by
+  sorry
+
+end Hexahedra
+
+end GoldbergRevisited

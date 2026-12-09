@@ -1,0 +1,183 @@
+module
+
+public import Mathlib
+public import GoldbergRevisited.HexaII0
+public import GoldbergRevisited.HexaVI
+public import GoldbergRevisited.HexaVII
+public import GoldbergRevisited.HexaIX
+public import GoldbergRevisited.HexaXII
+public import GoldbergRevisited.HexaXIII
+public import GoldbergRevisited.HexaXVI
+public import GoldbergRevisited.HexaXX
+public import GoldbergRevisited.HexaXXI
+public import GoldbergRevisited.HexaPrisms
+public import GoldbergRevisited.HexaQuad
+public import GoldbergRevisited.HexaHouse
+public import GoldbergRevisited.HexaWedge
+public import GoldbergRevisited.HexaClam
+public import GoldbergRevisited.HexaTriPrism
+public import GoldbergRevisited.HexaColumn
+public import GoldbergRevisited.HexaCube
+public import GoldbergRevisited.HexaRhombo
+
+@[expose] public section
+
+/-!
+# Goldberg Revisited, Part II: all of Goldberg's space-filling hexahedra that can be rebuilt fill space, every member of each family (proved)
+
+**What "fills space" means here** (as in Part I). `IsTiling P g` (for a family `g : ι → Space ≃ᵃⁱ[ℝ] Space` of
+isometries of Euclidean 3-space) says: `P` is a convex body (compact, convex, with non-empty interior); the index type
+is countable; the copies `g i '' P` cover space; they have pairwise disjoint interiors; and they are locally finite.
+`FillsSpace P` says that some such family exists.
+
+**The pieces.** M. Goldberg, "On the space-filling hexahedra", Geom. Dedicata 6 (1977) 99–108 (table pp. 100–103), with
+three entries from "Several new space-filling polyhedra", Geom. Dedicata 5 (1976) 517–523, and 6-XXI from "Some
+overlooked convex polyhedral space-fillers", Geom. Dedicata 9 (1980) 375–379. Each piece is the convex hull of its
+corners, rebuilt from Goldberg's constructions, each family with its free parameters (descriptions in the definitions
+below and in `GoldbergRevisited/Statement.lean`). 6-XX-0 is our reconstruction (the text gives no construction for it);
+6-XX-1 and 6-XX-2 are not included (no construction in the text). The definitions block also contains the Part I
+definitions (the pentahedra), unchanged, because the Part II proofs use the Part I library (5-XII is the parent of
+6-XV).
+-/
+
+namespace GoldbergRevisited
+
+open Set
+
+namespace Hexahedra
+
+/-- **6-I: every prism over a convex quadrilateral fills space** -/
+theorem goldberg6I_fillsSpace (b₁ c₁ c₂ d₁ d₂ e₁ e₂ e₃ : ℝ) (hb : 0 < b₁) (hc : 0 < c₂) (hd : 0 < d₂)
+    (hC : 0 < (c₁ - b₁) * (d₂ - c₂) - c₂ * (d₁ - c₁)) (hD : 0 < c₁ * d₂ - c₂ * d₁) (he : e₃ ≠ 0) :
+    FillsSpace (goldberg6I b₁ c₁ c₂ d₁ d₂ e₁ e₂ e₃) := by
+  apply _root_.GoldbergRevisited.goldberg6I_fillsSpace <;> assumption
+
+/-- **6-II-1 fills space** -/
+theorem goldberg6II1_fillsSpace (p q s h : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) (hh : 2 * (s * p) < h) :
+    FillsSpace (goldberg6II1 p q s h) := by
+  apply _root_.GoldbergRevisited.goldberg6II1_fillsSpace <;> assumption
+
+/-- **6-II-0 fills space** -/
+theorem goldberg6II0_fillsSpace (p q s : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) :
+    FillsSpace (goldberg6II0 p q s) := by
+  apply _root_.GoldbergRevisited.goldberg6II0_fillsSpace <;> assumption
+
+/-- **6-III-1 fills space** -/
+theorem goldberg6III1_fillsSpace (X x₀ H m k : ℝ) (hx : 0 < x₀) (hX : x₀ < X) (hH : 0 < H) (hm : 0 < m) (hk : 0 ≤ k)
+    (hkm : k * m < x₀) :
+    FillsSpace (goldberg6III1 X x₀ H m k) := by
+  apply _root_.GoldbergRevisited.goldberg6III1_fillsSpace <;> assumption
+
+/-- **6-III-0 fills space** -/
+theorem goldberg6III0_fillsSpace (X x₀ H m : ℝ) (hx : 0 < x₀) (hX : x₀ < X) (hH : 0 < H) (hm : 0 < m) :
+    FillsSpace (goldberg6III0 X x₀ H m) := by
+  apply _root_.GoldbergRevisited.goldberg6III0_fillsSpace <;> assumption
+
+/-- **6-IV-1 fills space** -/
+theorem goldberg6IV1_fillsSpace (α β t : ℝ) (ht : |α + β| + |α - β| < t) :
+    FillsSpace (goldberg6IV1 α β t) := by
+  apply _root_.GoldbergRevisited.goldberg6IV1_fillsSpace <;> assumption
+
+/-- **6-IV-0 fills space** -/
+theorem goldberg6IV0_fillsSpace (α β : ℝ) (hβ : 0 < β) (hαβ : β < α) :
+    FillsSpace (goldberg6IV0 α β) := by
+  apply _root_.GoldbergRevisited.goldberg6IV0_fillsSpace <;> assumption
+
+/-- **6-V-1 fills space** -/
+theorem goldberg6V1_fillsSpace (α β t : ℝ) (ht : |α| + |β| < t) :
+    FillsSpace (goldberg6V1 α β t) := by
+  apply _root_.GoldbergRevisited.goldberg6V1_fillsSpace <;> assumption
+
+/-- **6-V-0 fills space** -/
+theorem goldberg6V0_fillsSpace (α β : ℝ) (hα : 0 < α) (hβ : 0 < β) :
+    FillsSpace (goldberg6V0 α β) := by
+  apply _root_.GoldbergRevisited.goldberg6V0_fillsSpace <;> assumption
+
+/-- **6-VI fills space** -/
+theorem goldberg6VI_fillsSpace :
+    FillsSpace (goldberg6VI) := by
+  exact _root_.GoldbergRevisited.goldberg6VI_fillsSpace
+
+/-- **6-VII: every trigonal rhombohedron fills space** -/
+theorem goldberg6VII_fillsSpace (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    FillsSpace (goldberg6VII r s) := by
+  apply _root_.GoldbergRevisited.goldberg6VII_fillsSpace <;> assumption
+
+/-- **6-VIII fills space** -/
+theorem goldberg6VIII_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : 0 < a) :
+    FillsSpace (goldberg6VIII r s a) := by
+  apply _root_.GoldbergRevisited.goldberg6VIII_fillsSpace <;> assumption
+
+/-- **6-IX fills space** -/
+theorem goldberg6IX_fillsSpace :
+    FillsSpace (goldberg6IX) := by
+  exact _root_.GoldbergRevisited.goldberg6IX_fillsSpace
+
+/-- **6-X fills space** -/
+theorem goldberg6X_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha0 : -1 / 2 < a) (ha1 : a < 1) :
+    FillsSpace (goldberg6X r s a) := by
+  apply _root_.GoldbergRevisited.goldberg6X_fillsSpace <;> assumption
+
+/-- **6-XI fills space** -/
+theorem goldberg6XI_fillsSpace (m : ℝ) (hm0 : 0 ≤ m) (hm1 : m < 1) :
+    FillsSpace (goldberg6XI m) := by
+  apply _root_.GoldbergRevisited.goldberg6XI_fillsSpace <;> assumption
+
+/-- **6-XII fills space** -/
+theorem goldberg6XII_fillsSpace :
+    FillsSpace (goldberg6XII) := by
+  exact _root_.GoldbergRevisited.goldberg6XII_fillsSpace
+
+/-- **6-XIII fills space** -/
+theorem goldberg6XIII_fillsSpace :
+    FillsSpace (goldberg6XIII) := by
+  exact _root_.GoldbergRevisited.goldberg6XIII_fillsSpace
+
+/-- **6-XIV fills space** -/
+theorem goldberg6XIV_fillsSpace (a : ℝ) (ha0 : -1 < a) (ha1 : a < 0) :
+    FillsSpace (goldberg6XIV a) := by
+  apply _root_.GoldbergRevisited.goldberg6XIV_fillsSpace <;> assumption
+
+/-- **6-XV fills space** -/
+theorem goldberg6XV_fillsSpace (a h ζ : ℝ) (ha : 0 < a) (hh : 0 < h) (hζ : 2 * a + h < ζ) :
+    FillsSpace (goldberg6XV a h ζ) := by
+  apply _root_.GoldbergRevisited.goldberg6XV_fillsSpace <;> assumption
+
+/-- **6-XVI (the clam) fills space** -/
+theorem goldberg6XVI_fillsSpace :
+    FillsSpace (goldberg6XVI) := by
+  exact _root_.GoldbergRevisited.goldberg6XVI_fillsSpace
+
+/-- **6-XVII fills space** -/
+theorem goldberg6XVII_fillsSpace (t : ℝ) (ht : 0 < t) :
+    FillsSpace (goldberg6XVII t) := by
+  apply _root_.GoldbergRevisited.goldberg6XVII_fillsSpace <;> assumption
+
+/-- **6-XVIII fills space** -/
+theorem goldberg6XVIII_fillsSpace (w b c L dx : ℝ) (hw : 0 < w) (hb : 0 < b) (hc : 0 < c) (hL : 0 < L) :
+    FillsSpace (goldberg6XVIII w b c L dx) := by
+  apply _root_.GoldbergRevisited.goldberg6XVIII_fillsSpace <;> assumption
+
+/-- **6-XIX fills space** -/
+theorem goldberg6XIX_fillsSpace (w c L dx e : ℝ) (hw : 0 < w) (hc : 0 < c) (hL : 0 < L) (he : 0 < e) (hew : e < w) :
+    FillsSpace (goldberg6XIX w c L dx e) := by
+  apply _root_.GoldbergRevisited.goldberg6XIX_fillsSpace <;> assumption
+
+/-- **6-XX fills space** -/
+theorem goldberg6XX_fillsSpace :
+    FillsSpace (goldberg6XX) := by
+  exact _root_.GoldbergRevisited.goldberg6XX_fillsSpace
+
+/-- **6-XX-0, our reconstruction (not Goldberg's construction) fills space** -/
+theorem goldberg6XX0_fillsSpace (lam : ℝ) (hl : 0 < lam) :
+    FillsSpace (goldberg6XX0 lam) := by
+  apply _root_.GoldbergRevisited.goldberg6XX0_fillsSpace <;> assumption
+
+/-- **6-XXI (1980) fills space** -/
+theorem goldberg6XXI_fillsSpace (lam : ℝ) (hl : 0 < lam) :
+    FillsSpace (goldberg6XXI lam) := by
+  apply _root_.GoldbergRevisited.goldberg6XXI_fillsSpace <;> assumption
+
+end Hexahedra
+
+end GoldbergRevisited

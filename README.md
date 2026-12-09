@@ -1,0 +1,180 @@
+# Goldberg's Space-Filling Hexahedra in Lean
+
+A Lean 4 / Mathlib formalisation of **Theorem 1 of DICTO's paper #134**, *Goldberg's Space-Fillers Revisited: Knowns
+and Unknowns. Part II: The Hexahedra* (Version 1, 9 December 2026,
+DICTO DOI: [10.5281/zenodo.24992921](https://doi.org/10.5281/zenodo.24992921); all versions
+[10.5281/zenodo.24992920](https://doi.org/10.5281/zenodo.24992920)).
+
+**Known, new, and the question answered.** Michael Goldberg tabulated the known convex space-filling hexahedra in
+*On the space-filling hexahedra* (Geom. Dedicata 6 (1977) 99–108): twenty-eight symbols, most of them families with
+free parameters, with constructions in the text; three entries first appeared in *Several new space-filling polyhedra*
+(Geom. Dedicata 5 (1976) 517–523), and he added 6-XXI in *Some overlooked convex polyhedral space-fillers* (Geom.
+Dedicata 9 (1980) 375–379). Every construction used here is his, except 6-XX-0, for which the text gives none and which
+is our reconstruction (marked). New: a machine-checked proof that **each of the twenty-six rebuilt pieces fills space
+for every value of its parameters**, under the strict definition of filling space of Part I (compact convex body with
+non-empty interior, countably many isometric copies, cover, pairwise disjoint interiors, locally finite). 6-XX-1 and
+6-XX-2 are not included: the text gives no construction for them. We found no earlier machine-checked proof that
+Goldberg's hexahedra fill space (sources in the paper, Section 7). Question answered: does every rebuilt piece of
+Goldberg's hexahedra table fill space, for every member of its family? Yes.
+
+This entry extends DICTO's Part I entry ([goldberg-revisited-lean](https://github.com/DICTOR-Master/goldberg-revisited-lean),
+paper #129, registered on Palomar as PALOMAR-2026-12-06-000062): the library and the definitions of Part I are carried
+over unchanged, and the Part II definitions follow them in the same definitions block.
+
+Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude Code, Opus); see `formalization.yaml`,
+section `automation`.
+
+## The result
+
+```lean
+def IsConvexBody (P : Set Space) : Prop :=
+  IsCompact P ∧ Convex ℝ P ∧ (interior P).Nonempty
+
+def IsTiling {ι : Type} (P : Set Space) (g : ι → Space ≃ᵃⁱ[ℝ] Space) : Prop :=
+  IsConvexBody P ∧ Countable ι ∧ (⋃ i, g i '' P) = univ ∧
+    (Pairwise fun i j => Disjoint (interior (g i '' P)) (interior (g j '' P))) ∧
+    ∀ B : Set Space, Bornology.IsBounded B → {i | (g i '' P ∩ B).Nonempty}.Finite
+
+def FillsSpace (P : Set Space) : Prop :=
+  ∃ (ι : Type) (g : ι → Space ≃ᵃⁱ[ℝ] Space), IsTiling P g
+```
+
+`Space` is `EuclideanSpace ℝ (Fin 3)`. Each piece is defined in `Challenge.lean` as the convex hull of its corners, in
+Goldberg's free parameters; for example
+
+```lean
+theorem goldberg6X_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha0 : -1 / 2 < a) (ha1 : a < 1) :
+    FillsSpace (goldberg6X r s a)
+theorem goldberg6XV_fillsSpace (a h ζ : ℝ) (ha : 0 < a) (hh : 0 < h) (hζ : 2 * a + h < ζ) :
+    FillsSpace (goldberg6XV a h ζ)
+```
+
+26 compared theorems (namespace `GoldbergRevisited.Hexahedra`): one `FillsSpace` statement for each rebuilt entry,
+every member of each family.
+
+## Correspondence with the paper
+
+| #134, Theorem 1 (Table 2) | Lean (`Challenge.lean`) | Parameters and range |
+|---|---|---|
+| 6-I | `goldberg6I_fillsSpace` | base `0, (b₁,0), (c₁,c₂), (d₁,d₂)` convex (`b₁, c₂, d₂ > 0`, left turns at C and D), lateral edge `(e₁,e₂,e₃)`, `e₃ ≠ 0` |
+| 6-II-1 | `goldberg6II1_fillsSpace` | `p, q, s > 0`, `2sp < h` |
+| 6-II-0 | `goldberg6II0_fillsSpace` | `p, q, s > 0` |
+| 6-III-1 | `goldberg6III1_fillsSpace` | `0 < x₀ < X`, `H, m > 0`, `0 ≤ k`, `km < x₀` |
+| 6-III-0 | `goldberg6III0_fillsSpace` | `0 < x₀ < X`, `H, m > 0` |
+| 6-IV-1 | `goldberg6IV1_fillsSpace` | `|α + β| + |α − β| < t` |
+| 6-IV-0 | `goldberg6IV0_fillsSpace` | `0 < β < α` |
+| 6-V-1 | `goldberg6V1_fillsSpace` | `|α| + |β| < t` |
+| 6-V-0 | `goldberg6V0_fillsSpace` | `α, β > 0` |
+| 6-VI | `goldberg6VI_fillsSpace` | none |
+| 6-VII | `goldberg6VII_fillsSpace` | rhombohedron edges `(r,s,s), (s,r,s), (s,s,r)`; `r ≠ s`, `r + 2s ≠ 0` (every trigonal rhombohedron) |
+| 6-VIII | `goldberg6VIII_fillsSpace` | `r, s` as 6-VII; first half-plane through `(1, a, −1 − a)`, `a > 0` |
+| 6-IX | `goldberg6IX_fillsSpace` | none |
+| 6-X | `goldberg6X_fillsSpace` | `r, s` as 6-VII; `−1/2 < a < 1` |
+| 6-XI | `goldberg6XI_fillsSpace` | `0 ≤ m < 1` (`m = 0` is 6-IX) |
+| 6-XII | `goldberg6XII_fillsSpace` | none |
+| 6-XIII | `goldberg6XIII_fillsSpace` | none |
+| 6-XIV | `goldberg6XIV_fillsSpace` | `−1 < a < 0` |
+| 6-XV | `goldberg6XV_fillsSpace` | `a, h > 0` (5-XII of Part I), cut height `ζ > 2a + h` |
+| 6-XVI | `goldberg6XVI_fillsSpace` | none |
+| 6-XVII | `goldberg6XVII_fillsSpace` | `t > 0` |
+| 6-XVIII | `goldberg6XVIII_fillsSpace` | `w, b, c, L > 0`, `dx` any |
+| 6-XIX | `goldberg6XIX_fillsSpace` | `w, c, L > 0`, `0 < e < w` |
+| 6-XX | `goldberg6XX_fillsSpace` | none |
+| 6-XX-0 (our reconstruction) | `goldberg6XX0_fillsSpace` | stretch `λ > 0` |
+| 6-XXI (1980) | `goldberg6XXI_fillsSpace` | stretch `λ > 0` along `x = y = z` |
+
+Not stated in Lean (paper, Section 5): that directly congruent copies suffice (`FillsSpace` allows reflections; the
+paper proves direct-copy tilings for one member of each family by exact certificates, Proposition 6); the members
+reached only by the mirror arguments of the paper's Section 3 (6-VIII with `a < −1`, 6-XI with `m < 0`, 6-XVII with
+`t < 0`) and the cuts `k ≥ X/m` of 6-III; Goldberg's fractions and edge counts, Theorem 2 (the table and the text
+checked), Proposition 4 (the sixteen-faced solid as printed does not fill space) and Corollary 5 (the TRD hexahedron is
+6-II-0), which rest on exact computation outside Lean; the Dehn invariants.
+
+## Proof account
+
+The proofs are in the library `GoldbergRevisited`, which holds Part I's modules unchanged and the Part II modules
+`Hexa*`:
+
+* `Statement` holds every definition of `Challenge.lean`, its whole definitions block copied verbatim (Part I's block,
+  then the 26 Part II piece definitions); `scripts/compare_statements.py` checks this.
+* From Part I: exact certificates checked by Lean's kernel (`Cert.tiles`), conjugation of a certificate by a linear map
+  commuting with the linear parts of its motions (`Cert.tiles_conj`), here with `diag(p, q, sp)`, the circulant map and
+  `diag(1, λ, 1)`; the split lemma; truncated triangular prisms.
+* `HexaPrism`, `HexaPrisms`, `HexaQuad`, `HexaHexagon`, `HexaLattice`: truncated prisms over any polygon (`pr_eq_hull`,
+  `pr_slice`, `pr_disjoint`, `pr_stack2_fillsSpace`), every parallelepiped fills space, and the lattice covering
+  argument with real symbolic data (`lattice_cover`, `tiling_of_cells`) for the prisms over centrally symmetric
+  hexagons (6-I, 6-XVIII).
+* The volume route (6-VIII, 6-X, 6-XI, 6-XII, 6-XIV): the symmetric copies lie in the parent and in the sectors of the
+  cutting planes, the piece contains tetrahedra of the right total volume, and `tiling_of_cells` gives the tiling. 6-XII
+  uses the 24 rotations of the cube and the Voronoi cell of the body-centred cubic lattice (`HexaXII`).
+* The half lemma `fillsSpace_half` (6-XV, 6-XVII, 6-XIX): an involutive isometry of a space-filler that reverses the
+  cutting plane.
+* Certificates (6-II-0, 6-VI, 6-VII, 6-IX, 6-XVI, 6-XX, 6-XXI, the double pyramid of 6-XI), generated by
+  `scripts/hexa_certs.py` (with `scripts/gen_certs.py` of Part I) from the study data, checked by `decide +kernel`, the
+  large ones in parts. 6-XIII is the mirror image of a 6-VII piece (`goldberg6XIII_eq`).
+* `HexaControls`, `FamilyControls`, `PentaControls`: negative controls proved inside the library.
+
+`Solution.lean` restates each theorem of `Challenge.lean` word for word and proves it from the library.
+
+## Why it is of interest
+
+* **A classical table, machine-checked in full.** Every rebuilt entry of Goldberg's hexahedra table, and 6-XXI, is
+  proved for every member of its family, not for sample values.
+* **Reusable tools for space-fillers.** Truncated prisms over any polygon, lattice covering with real data, the volume
+  route for pieces cut through an axis, and the half lemma, each with a negative control.
+* **The table checked against it.** The same exact rebuild finds one wrong edge count in the table (6-XIV has 11 edges,
+  not 12) and six misstatements in the text; one of them, the cap height of the sixteen-faced space-filler, gives as
+  printed a solid with non-zero Dehn invariant (paper, Section 4).
+
+## Files
+
+- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 26 compared theorems; read
+  this first.
+- `Solution.lean`: the same definitions and statements with proofs.
+- `GoldbergRevisited/`: the proof library (see the proof account).
+- `comparator.json`: the 26 compared theorems and the permitted axioms.
+- `formalization.yaml`: metadata (v0.4).
+- `scripts/`: `check-lean-sources.py`, `verify-comparator.sh`, `validate-formalization.rb` (Palomar template),
+  `compare_statements.py` (the one definitions block), `gen_certs.py` and `hexa_certs.py` (certificate generators; read
+  the study data).
+
+## Build and check
+
+```text
+lake exe cache get
+lake build
+python3 scripts/check-lean-sources.py
+./scripts/verify-comparator.sh
+```
+
+Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. `scripts/verify-comparator.sh` runs the toolchain's
+`lake comparator` with Lean's kernel and the independent kernels NanoDa and con-ron. Axioms: `propext`,
+`Classical.choice`, `Quot.sound` only; no `sorry` outside `Challenge.lean`, no `native_decide`. The heaviest modules
+(Part I's `Penta5VII`, `Penta5VI0`) need about 13 GB of memory to build; build them one at a time on smaller machines.
+
+Controls. Changed claims are rejected: a corner of 6-VI moved outside the cube (the separation check fails), the
+conjugate of a quarter-turn by `diag(1, 2, 1)` is not an isometry, the prism lemmas with heights out of order, the cube
+`[0, 1/2]³` under `ℤ³` (the volume hypothesis of `lattice_cover` cannot be dropped), the hexagon lattice inequality
+with a wrong sign, the sector inequality of 6-XII at a point outside the sector, and the bisecting-plane inequality of
+the body-centred cubic lattice at a point outside the truncated octahedron. A copy of the entry with the hypothesis
+`m < 1` of the 6-XI statement changed to `m < 2` is rejected by the comparator ("theorem statement do not match").
+
+Submission, when the author decides: <https://submit.palomar-registry.org/>.
+
+### About the GitHub workflow
+
+The library and its documentation build in the GitHub workflow. The free hosted runner may not have the memory for the
+full three-kernel comparator on this library (as for Part I); the comparator passes in full on a larger machine (all
+three kernels accept; the altered statement is rejected).
+
+## Authorship
+
+DICTO: the project of revisiting Goldberg's space-filler papers and its title; the strict definition of filling space
+used in the statements; the decision to prove every family for every member. The constructions are Goldberg's, except
+6-XX-0 (our reconstruction). Computation, proofs, the Lean statements and proofs, and drafting were done with Claude
+(Anthropic); see `formalization.yaml`, section `automation`. The paper has not had human peer review; no independent
+human line-by-line audit of the Lean code has been made.
+
+## Licence
+
+Apache-2.0 (`LICENSE`). The paper is CC BY-SA 4.0.
