@@ -98,7 +98,8 @@ theorem goldberg6VI_fillsSpace :
     FillsSpace (goldberg6VI) := by
   exact _root_.GoldbergRevisited.goldberg6VI_fillsSpace
 
-/-- **6-VII: every trigonal rhombohedron fills space** -/
+/-- **6-VII: for every nondegenerate trigonal rhombohedron (`r ≠ s`, `r + 2 s ≠ 0`), its specified one-sixth piece
+`goldberg6VII r s` fills space** -/
 theorem goldberg6VII_fillsSpace (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
     FillsSpace (goldberg6VII r s) := by
   apply _root_.GoldbergRevisited.goldberg6VII_fillsSpace <;> assumption

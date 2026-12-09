@@ -217,7 +217,8 @@ def goldberg6VII (r s : ℝ) : Set Space :=
 
 /-- Goldberg's 6-X (ungulated quadrilateral pyramid, 1/3 of a rhombohedron): the rhombohedron with edge vectors
 `(r, s, s)`, `(s, r, s)`, `(s, s, r)` cut by three half-planes at 120 degrees about its 3-fold axis, the first through
-the direction `d = (1, a, -1 - a)` -/
+the direction `d = (1, a, -1 - a)` (coefficients in the parent's edge basis `(r, s, s)`, `(s, r, s)`, `(s, s, r)`; in ambient coordinates the half-plane
+runs along `(r - s) (1, a, -1 - a)`) -/
 def goldberg6X (r s a : ℝ) : Set Space :=
   convexHull ℝ {!₂[0, 0, 0], !₂[s, r, s], !₂[r + s, r + s, 2 * s],
     !₂[(a * r + 2 * a * s + 2 * r + s) / (a + 2), (2 * a * r + a * s + r + 2 * s) / (a + 2), 3 * s * (a + 1) / (a + 2)],
@@ -226,7 +227,8 @@ def goldberg6X (r s a : ℝ) : Set Space :=
 
 /-- Goldberg's 6-VIII (ungulated quadrilateral pyramid, 1/6 of a rhombohedron): the half of the rhombohedron with edge
 vectors `(r, s, s)`, `(s, r, s)`, `(s, s, r)` at its 3-fold vertex `0` cut by three half-planes about the axis, the
-first through `d = (1, a, -1 - a)` -/
+first through `d = (1, a, -1 - a)` (coefficients in the parent's edge basis `(r, s, s)`, `(s, r, s)`, `(s, s, r)`; in ambient coordinates the half-plane
+runs along `(r - s) (1, a, -1 - a)`) -/
 def goldberg6VIII (r s a : ℝ) : Set Space :=
   convexHull ℝ {!₂[0, 0, 0], !₂[s, r, s], !₂[r / 2 + s, r + s / 2, 3 * s / 2],
     !₂[(a * r / 2 + a * s + r + s / 2) / (a + 1), (a * r + a * s / 2 + r / 2 + s) / (a + 1), 3 * s / 2],
@@ -255,7 +257,9 @@ def goldberg6XIII : Set Space :=
     !₂[1 / 2, 1 / 2, 1 / 2], !₂[1, 1, -1], !₂[-1, 1, 1], !₂[0, 0, 0]}
 
 /-- Goldberg's 6-XIV (ungulated quadrilateral pyramid, 11 edges, 1/12 of the 16-faced space-filler): the seven-faced
-part over one hexagon cut by half-planes from `d = (1, a, -1 - a)` not cutting the small triangles -/
+part over one hexagon cut by half-planes from `d = (1, a, -1 - a)` not cutting the small triangles (`d` in the
+edge basis of the parent rhombohedron `(-1, 1, 1)`, `(1, -1, 1)`, `(1, 1, -1)`, before the swap of `y` and `z`; in the
+coordinates below the first half-plane passes through the corner `(3/2, a + 1/2, -a - 1/2)`) -/
 def goldberg6XIV (a : ℝ) : Set Space :=
   convexHull ℝ {!₂[3 / 2, 1 / 2, -1 / 2], !₂[3 / 2, a + 1 / 2, -a - 1 / 2], !₂[1 / 2, 3 / 2, -1 / 2],
     !₂[-a - 1 / 2, 3 / 2, a + 1 / 2], !₂[1 / 2, 1 / 2, 1 / 2], !₂[1, 1, -1], !₂[0, 0, 0]}
@@ -364,7 +368,8 @@ theorem goldberg6VI_fillsSpace :
     FillsSpace (goldberg6VI) := by
   sorry
 
-/-- **6-VII: every trigonal rhombohedron fills space** -/
+/-- **6-VII: for every nondegenerate trigonal rhombohedron (`r ≠ s`, `r + 2 s ≠ 0`), its specified one-sixth piece
+`goldberg6VII r s` fills space** -/
 theorem goldberg6VII_fillsSpace (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
     FillsSpace (goldberg6VII r s) := by
   sorry

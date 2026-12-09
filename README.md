@@ -67,7 +67,7 @@ every member of each family.
 | 6-V-0 | `goldberg6V0_fillsSpace` | `α, β > 0` |
 | 6-VI | `goldberg6VI_fillsSpace` | none |
 | 6-VII | `goldberg6VII_fillsSpace` | rhombohedron edges `(r,s,s), (s,r,s), (s,s,r)`; `r ≠ s`, `r + 2s ≠ 0` (every trigonal rhombohedron) |
-| 6-VIII | `goldberg6VIII_fillsSpace` | `r, s` as 6-VII; first half-plane through `(1, a, −1 − a)`, `a > 0` |
+| 6-VIII | `goldberg6VIII_fillsSpace` | `r, s` as 6-VII; first half-plane through `d = (1, a, −1 − a)` in the parent's edge basis, i.e. along `(r − s)(1, a, −1 − a)` in ambient coordinates, `a > 0` |
 | 6-IX | `goldberg6IX_fillsSpace` | none |
 | 6-X | `goldberg6X_fillsSpace` | `r, s` as 6-VII; `−1/2 < a < 1` |
 | 6-XI | `goldberg6XI_fillsSpace` | `0 ≤ m < 1` (`m = 0` is 6-IX) |
@@ -104,8 +104,12 @@ The proofs are in the library `GoldbergRevisited`, which holds Part I's modules 
   `pr_slice`, `pr_disjoint`, `pr_stack2_fillsSpace`), every parallelepiped fills space, and the lattice covering
   argument with real symbolic data (`lattice_cover`, `tiling_of_cells`) for the prisms over centrally symmetric
   hexagons (6-I, 6-XVIII).
-* The volume route (6-VIII, 6-X, 6-XI, 6-XII, 6-XIV): the symmetric copies lie in the parent and in the sectors of the
-  cutting planes, the piece contains tetrahedra of the right total volume, and `tiling_of_cells` gives the tiling. 6-XII
+* The volume route (6-VIII, 6-X, 6-XI, 6-XII): the symmetric copies lie in the parent and in the sectors of the
+  cutting planes, the piece contains tetrahedra of the right total volume, and `tiling_of_cells` gives the tiling.
+* 6-XIV (`HexaRhombo`): the volume argument is applied to the 6-VIII construction in the unit-cube frame; the
+  coordinates `y` and `z` are swapped (`swapE`, conjugating the motions, `m14`); the resulting tiling is carried by a
+  circulant map that commutes with the conjugated motions (`circ_transfer_gen`) to the rhombohedron with edge vectors
+  `(−1, 1, 1)`, `(1, −1, 1)`, `(1, 1, −1)`, whose mirrored 6-VIII piece is 6-XIV. 6-XII
   uses the 24 rotations of the cube and the Voronoi cell of the body-centred cubic lattice (`HexaXII`).
 * The half lemma `fillsSpace_half` (6-XV, 6-XVII, 6-XIX): an involutive isometry of a space-filler that reverses the
   cutting plane.

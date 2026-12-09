@@ -72,7 +72,8 @@ theorem hviiMap_piece (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
   repeat' first | apply insert_eq_of | apply singleton_eq_of | apply pt3_eq
   all_goals (push_cast; ring)
 
-/-- **every member of Goldberg's 6-VII fills space** (`r ≠ s`, `r + 2 s ≠ 0`: every trigonal rhombohedron) -/
+/-- **every member of Goldberg's 6-VII fills space** (`r ≠ s`, `r + 2 s ≠ 0`: for every nondegenerate trigonal rhombohedron,
+its specified one-sixth piece) -/
 theorem goldberg6VII_fillsSpace (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
     FillsSpace (goldberg6VII r s) := by
   have h := Cert.tiles_conj hviiCert_check (iiiMap r s h1 h2) (fun k z => by

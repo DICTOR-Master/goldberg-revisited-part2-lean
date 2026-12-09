@@ -3,12 +3,12 @@
 version: "v0.4"
 
 project:
-  name: "Goldberg's space-filling hexahedra: all twenty-six rebuilt entries of his 1977 table and 6-XXI fill space, every member of each family"
+  name: "Goldberg's space-filling hexahedra: twenty-six pieces, twenty-five from his 1977 table (one, 6-XX-0, reconstructed) and 6-XXI (1980), fill space, every member of each family"
   description: >-
     Michael Goldberg's table of the known convex space-filling hexahedra
     (1977) has twenty-eight symbols, most of them families with free
-    parameters, and he added 6-XXI in 1980. Twenty-six distinct pieces are
-    rebuilt exactly from his constructions (6-XX-0, for which his text gives
+    parameters, and he added 6-XXI in 1980. Twenty-six distinct pieces,
+    6-XXI among them, are rebuilt exactly from his constructions (6-XX-0, for which his text gives
     no construction, is a reconstruction and is marked as such; 6-XX-1 and
     6-XX-2 cannot be rebuilt from the text and are not included). For each
     of the twenty-six, and for every value of its parameters in the stated
@@ -125,7 +125,16 @@ sources:
     relationship: "background"
     note: "Tetrahedra No. 1, 2 and 4, from which 6-XVI, 6-XVII and 6-XX are built (cited through Goldberg)."
 
-related_formalizations: []
+related_formalizations:
+  - id: "PALOMAR-2026-12-06-000062"
+    relationship: "other"
+    note: >-
+      DICTO's Part I entry (goldberg-revisited-lean, Goldberg's pentahedra,
+      paper #129), registered on Palomar. This entry extends it: its
+      definitions (convex hull of corners, the strict space-filling
+      predicate, motions, tilings) and its library (the prism, covering,
+      volume and half routes, the circulant transfer) are carried over
+      unchanged, and 5-XII of Part I is used as the parent of 6-XV.
 
 status:
   scope: >-
@@ -245,7 +254,7 @@ alignment:
       lean: "GoldbergRevisited.Hexahedra.goldberg6VII_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "With goldberg6VIII_fillsSpace, goldberg6X_fillsSpace; every trigonal rhombohedron."
+      note: "With goldberg6VIII_fillsSpace, goldberg6X_fillsSpace. 6-VII: for every nondegenerate trigonal rhombohedron (r ≠ s, r + 2s ≠ 0), its specified one-sixth piece fills space."
     - source: "#134 Theorem 1, 6-XIII, 6-XIV"
       lean: "GoldbergRevisited.Hexahedra.goldberg6XIII_fillsSpace"
       module: "Challenge"
