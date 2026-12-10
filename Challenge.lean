@@ -257,7 +257,7 @@ def goldberg6XIII : Set Space :=
     !₂[1 / 2, 1 / 2, 1 / 2], !₂[1, 1, -1], !₂[-1, 1, 1], !₂[0, 0, 0]}
 
 /-- Goldberg's 6-XIV (ungulated quadrilateral pyramid, 11 edges, 1/12 of the 16-faced space-filler): the seven-faced
-part over one hexagon cut by half-planes from `d = (1, a, -1 - a)` not cutting the small triangles (`d` in the
+part over one hexagon cut by half-planes from `d = (1, -1 - a, a)` not cutting the small triangles (`d` in the
 edge basis of the parent rhombohedron `(-1, 1, 1)`, `(1, -1, 1)`, `(1, 1, -1)`, before the swap of `y` and `z`; in the
 coordinates below the first half-plane passes through the corner `(3/2, a + 1/2, -a - 1/2)`) -/
 def goldberg6XIV (a : ℝ) : Set Space :=

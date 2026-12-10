@@ -10,7 +10,10 @@ project:
     parameters, and he added 6-XXI in 1980. Twenty-six distinct pieces,
     6-XXI among them, are rebuilt exactly from his constructions (6-XX-0, for which his text gives
     no construction, is a reconstruction and is marked as such; 6-XX-1 and
-    6-XX-2 cannot be rebuilt from the text and are not included). For each
+    6-XX-2 cannot be rebuilt from the text and are not included; the
+    twenty-eighth symbol, 6-XX-0-s, is the same piece as 6-XX: of the
+    twenty-eight, twenty-five are rebuilt, 6-XX-0-s is 6-XX, and 6-XX-1 and
+    6-XX-2 are not included). For each
     of the twenty-six, and for every value of its parameters in the stated
     ranges, the hexahedron, defined as the convex hull of its corners, fills
     Euclidean 3-space in a strict sense: it is a compact convex body with

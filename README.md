@@ -13,7 +13,9 @@ Dedicata 9 (1980) 375–379). Every construction used here is his, except 6-XX-0
 is our reconstruction (marked). New: a machine-checked proof that **each of the twenty-six rebuilt pieces fills space
 for every value of its parameters**, under the strict definition of filling space of Part I (compact convex body with
 non-empty interior, countably many isometric copies, cover, pairwise disjoint interiors, locally finite). 6-XX-1 and
-6-XX-2 are not included: the text gives no construction for them. We found no earlier machine-checked proof that
+6-XX-2 are not included: the text gives no construction for them. The twenty-eighth symbol, 6-XX-0-s, is the same piece as
+6-XX and is covered by `goldberg6XX_fillsSpace`: of the twenty-eight, twenty-five are rebuilt, 6-XX-0-s is 6-XX, and 6-XX-1 and
+6-XX-2 are not included. We found no earlier machine-checked proof that
 Goldberg's hexahedra fill space (sources in the paper, Section 7). Question answered: does every rebuilt piece of
 Goldberg's hexahedra table fill space, for every member of its family? Yes.
 
@@ -79,7 +81,7 @@ every member of each family.
 | 6-XVII | `goldberg6XVII_fillsSpace` | `t > 0` |
 | 6-XVIII | `goldberg6XVIII_fillsSpace` | `w, b, c, L > 0`, `dx` any |
 | 6-XIX | `goldberg6XIX_fillsSpace` | `w, c, L > 0`, `0 < e < w` |
-| 6-XX | `goldberg6XX_fillsSpace` | none |
+| 6-XX (and 6-XX-0-s, the same piece) | `goldberg6XX_fillsSpace` | none |
 | 6-XX-0 (our reconstruction) | `goldberg6XX0_fillsSpace` | stretch `λ > 0` |
 | 6-XXI (1980) | `goldberg6XXI_fillsSpace` | stretch `λ > 0` along `x = y = z` |
 
