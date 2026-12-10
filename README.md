@@ -10,8 +10,8 @@ DICTO DOI: [10.5281/zenodo.24992921](https://doi.org/10.5281/zenodo.24992921); a
 free parameters, with constructions in the text; three entries first appeared in *Several new space-filling polyhedra*
 (Geom. Dedicata 5 (1976) 517–523), and he added 6-XXI in *Some overlooked convex polyhedral space-fillers* (Geom.
 Dedicata 9 (1980) 375–379). Every construction used here is his, except 6-XX-0, for which the text gives none and which
-is our reconstruction (marked). New: a machine-checked proof that **each of the twenty-six rebuilt pieces fills space
-for every value of its parameters**, under the strict definition of filling space of Part I (compact convex body with
+is our reconstruction (marked; at unit stretch it is 6-XX itself). New: a machine-checked proof that **each of the twenty-six rebuilt entries (single tiles and parameterized
+families) fills space for every value of its parameters**, under the strict definition of filling space of Part I (compact convex body with
 non-empty interior, countably many isometric copies, cover, pairwise disjoint interiors, locally finite). 6-XX-1 and
 6-XX-2 are not included: the text gives no construction for them. The twenty-eighth symbol, 6-XX-0-s, is the same piece as
 6-XX and is covered by `goldberg6XX_fillsSpace`: of the twenty-eight, twenty-five are rebuilt, 6-XX-0-s is 6-XX, and 6-XX-1 and
@@ -82,7 +82,7 @@ every member of each family.
 | 6-XVIII | `goldberg6XVIII_fillsSpace` | `w, b, c, L > 0`, `dx` any |
 | 6-XIX | `goldberg6XIX_fillsSpace` | `w, c, L > 0`, `0 < e < w` |
 | 6-XX (and 6-XX-0-s, the same piece) | `goldberg6XX_fillsSpace` | none |
-| 6-XX-0 (our reconstruction) | `goldberg6XX0_fillsSpace` | stretch `λ > 0` |
+| 6-XX-0 (our reconstruction) | `goldberg6XX0_fillsSpace` | stretch `λ > 0` (`λ = 1` gives 6-XX) |
 | 6-XXI (1980) | `goldberg6XXI_fillsSpace` | stretch `λ > 0` along `x = y = z` |
 
 Not stated in Lean (paper, Section 5): that directly congruent copies suffice (`FillsSpace` allows reflections; the
@@ -108,6 +108,11 @@ The proofs are in the library `GoldbergRevisited`, which holds Part I's modules 
   hexagons (6-I, 6-XVIII).
 * The volume route (6-VIII, 6-X, 6-XI, 6-XII): the symmetric copies lie in the parent and in the sectors of the
   cutting planes, the piece contains tetrahedra of the right total volume, and `tiling_of_cells` gives the tiling.
+  For 6-VIII and 6-X this tiling is built in the unit-cube frame (the rhombohedron `r = 1, s = 0`, the cube) and then
+  carried to the rhombohedron with edge vectors `(r, s, s)`, `(s, r, s)`, `(s, s, r)` by the invertible circulant map
+  with these columns (`circ_transfer` for 6-X, `circ_transfer'` for 6-VIII; invertible when `r ≠ s` and `r + 2 s ≠ 0`):
+  it commutes with the linear parts of the motions, so it carries each motion to a motion and the copies of the cube-frame
+  piece to isometric copies of its image, which is the stated hull.
 * 6-XIV (`HexaRhombo`): the volume argument is applied to the 6-VIII construction in the unit-cube frame; the
   coordinates `y` and `z` are swapped (`swapE`, conjugating the motions, `m14`); the resulting tiling is carried by a
   circulant map that commutes with the conjugated motions (`circ_transfer_gen`) to the rhombohedron with edge vectors

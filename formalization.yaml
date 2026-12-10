@@ -3,13 +3,13 @@
 version: "v0.4"
 
 project:
-  name: "Goldberg's space-filling hexahedra: twenty-six pieces, twenty-five from his 1977 table (one, 6-XX-0, reconstructed) and 6-XXI (1980), fill space, every member of each family"
+  name: "Goldberg's space-filling hexahedra: twenty-six entries, twenty-five from his 1977 table (one, 6-XX-0, reconstructed) and 6-XXI (1980), fill space, every member of each family"
   description: >-
     Michael Goldberg's table of the known convex space-filling hexahedra
     (1977) has twenty-eight symbols, most of them families with free
-    parameters, and he added 6-XXI in 1980. Twenty-six distinct pieces,
-    6-XXI among them, are rebuilt exactly from his constructions (6-XX-0, for which his text gives
-    no construction, is a reconstruction and is marked as such; 6-XX-1 and
+    parameters, and he added 6-XXI in 1980. Twenty-six entries (single tiles
+    and parameterized families), 6-XXI among them, are rebuilt exactly from his constructions (6-XX-0, for which his text gives
+    no construction, is a reconstruction and is marked as such; at unit stretch it is 6-XX itself; 6-XX-1 and
     6-XX-2 cannot be rebuilt from the text and are not included; the
     twenty-eighth symbol, 6-XX-0-s, is the same piece as 6-XX: of the
     twenty-eight, twenty-five are rebuilt, 6-XX-0-s is 6-XX, and 6-XX-1 and
@@ -193,8 +193,10 @@ automation:
 
 fidelity:
   divergences: >-
-    (1) Each piece is given by explicit corners in free parameters, one
-    representative of each similarity class; the ranges are those of Table 2
+    (1) Each entry is given by explicit corners in free parameters, as a
+    parameterized realization of its family: the coordinates are one choice of
+    realization, and different parameter values can give similar pieces (for
+    example (p, q, s) and (2p, 2q, s) in 6-II-0; 6-XX-0 at unit stretch is 6-XX); the ranges are those of Table 2
     of the paper (Goldberg's open ranges where he gives them; 6-III-1 also
     at k = 0, 6-XI also at m = 0, where it is 6-IX), and the 11-edge members
     6-II-0, 6-III-0, 6-IV-0 and 6-V-0 are stated as their own entries. (2)

@@ -155,7 +155,7 @@ whose countably many isometric copies cover space, have pairwise disjoint interi
 * `goldberg6XIV a` (6-XIV, ungulated quadrilateral pyramid, 11 edges, 1/12 of the 16-faced space-filler; 1977 §7;
   11 edges, not 12: study finding 5): the seven-faced part of the 16-faced cell (half of the rhombohedron
   `(-1, 1, 1)`, `(1, -1, 1)`, `(1, 1, -1)`) cut by three half-planes about its axis, the first from
-  `d = (1, -1 - a, a)` (in the parent's edge basis, before the swap of `y` and `z`), `-1 < a < 0`.
+  `d = (-1, 1 + a, -a)` (in the parent's edge basis, before the swap of `y` and `z`), `-1 < a < 0`.
 * `goldberg6XV a h ζ` (6-XV, doubly truncated prism, 1/2 of 5-XII; 1977 §8): 5-XII (`goldberg5XII a h`) cut through
   its axis Y-Y by the plane meeting the line of `CF` at height `ζ > 2a + h` (it cuts `AD` only); the corners are
   given in the equilateral-prism frame `(u, v, z) ↦ (u + v/2, √3/2 · v, z)`.
@@ -410,7 +410,7 @@ def goldberg6XIII : Set Space :=
     !₂[1 / 2, 1 / 2, 1 / 2], !₂[1, 1, -1], !₂[-1, 1, 1], !₂[0, 0, 0]}
 
 /-- Goldberg's 6-XIV (ungulated quadrilateral pyramid, 11 edges, 1/12 of the 16-faced space-filler): the seven-faced
-part over one hexagon cut by half-planes from `d = (1, -1 - a, a)` not cutting the small triangles (`d` in the
+part over one hexagon cut by half-planes from `d = (-1, 1 + a, -a)` not cutting the small triangles (`d` in the
 edge basis of the parent rhombohedron `(-1, 1, 1)`, `(1, -1, 1)`, `(1, 1, -1)`, before the swap of `y` and `z`; in the
 coordinates below the first half-plane passes through the corner `(3/2, a + 1/2, -a - 1/2)`) -/
 def goldberg6XIV (a : ℝ) : Set Space :=
