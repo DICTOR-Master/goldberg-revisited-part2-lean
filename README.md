@@ -11,13 +11,14 @@ free parameters, with constructions in the text; three entries first appeared in
 (Geom. Dedicata 5 (1976) 517–523), and he added 6-XXI in *Some overlooked convex polyhedral space-fillers* (Geom.
 Dedicata 9 (1980) 375–379). Every construction used here is his, except 6-XX-0, for which the text gives none and which
 is our reconstruction (marked; at unit stretch it is 6-XX itself). New: a machine-checked proof that **each of the twenty-six rebuilt entries (single tiles and parameterized
-families) fills space for every value of its parameters**, under the strict definition of filling space of Part I (compact convex body with
+families) fills space for all parameters in the stated ranges** (the hypotheses of the theorems; the members left out are
+listed below), under the strict definition of filling space of Part I (compact convex body with
 non-empty interior, countably many isometric copies, cover, pairwise disjoint interiors, locally finite). 6-XX-1 and
 6-XX-2 are not included: the text gives no construction for them. The twenty-eighth symbol, 6-XX-0-s, is the same piece as
 6-XX and is covered by `goldberg6XX_fillsSpace`: of the twenty-eight, twenty-five are rebuilt, 6-XX-0-s is 6-XX, and 6-XX-1 and
 6-XX-2 are not included. We found no earlier machine-checked proof that
-Goldberg's hexahedra fill space (sources in the paper, Section 7). Question answered: does every rebuilt piece of
-Goldberg's hexahedra table fill space, for every member of its family? Yes.
+Goldberg's hexahedra fill space (sources in the paper, Section 7). Question answered: does each rebuilt entry of
+Goldberg's hexahedra table fill space, for all parameters in the stated ranges? Yes.
 
 This entry extends DICTO's Part I entry ([goldberg-revisited-lean](https://github.com/DICTOR-Master/goldberg-revisited-lean),
 paper #129, registered on Palomar as PALOMAR-2026-12-06-000062): the library and the definitions of Part I are carried
@@ -52,7 +53,10 @@ theorem goldberg6XV_fillsSpace (a h ζ : ℝ) (ha : 0 < a) (hh : 0 < h) (hζ : 2
 ```
 
 26 compared theorems (namespace `GoldbergRevisited.Hexahedra`): one `FillsSpace` statement for each rebuilt entry,
-every member of each family.
+for all parameters in the stated ranges. The entries are not claimed pairwise distinct: for example 6-XX-0 at `λ = 1`
+is 6-XX, 6-XI at `m = 0` is congruent to 6-IX, 6-XIII and 6-XIV are mirror images of members of 6-VII and 6-VIII, and
+6-IV-1 with `α = β = 0`, `t = 2` is 6-V-1 with `α = β = 0`, `t = 1`; within a family, different parameter values can
+give similar pieces (`(p, q, s)` and `(2p, 2q, s)` in 6-II-0).
 
 ## Correspondence with the paper
 
@@ -82,13 +86,14 @@ every member of each family.
 | 6-XVIII | `goldberg6XVIII_fillsSpace` | `w, b, c, L > 0`, `dx` any |
 | 6-XIX | `goldberg6XIX_fillsSpace` | `w, c, L > 0`, `0 < e < w` |
 | 6-XX (and 6-XX-0-s, the same piece) | `goldberg6XX_fillsSpace` | none |
-| 6-XX-0 (our reconstruction) | `goldberg6XX0_fillsSpace` | stretch `λ > 0` (`λ = 1` gives 6-XX) |
+| 6-XX-0 (our reconstruction) | `goldberg6XX0_fillsSpace` | scale `λ > 0` along `y` (`λ = 1` gives 6-XX) |
 | 6-XXI (1980) | `goldberg6XXI_fillsSpace` | stretch `λ > 0` along `x = y = z` |
 
 Not stated in Lean (paper, Section 5): that directly congruent copies suffice (`FillsSpace` allows reflections; the
 paper proves direct-copy tilings for one member of each family by exact certificates, Proposition 6); the members
 reached only by the mirror arguments of the paper's Section 3 (6-VIII with `a < −1`, 6-XI with `m < 0`, 6-XVII with
-`t < 0`) and the cuts `k ≥ X/m` of 6-III; Goldberg's fractions and edge counts, Theorem 2 (the table and the text
+`t < 0`, 6-III-1 with `k < 0`) and the cuts `k ≥ X/m` of 6-III; 6-X with `a` outside `(−1/2, 1)`; the 6-XV cuts meeting the
+line of `CF` below `C` (`ζ < 2a`), which also halve 5-XII into hexahedra; Goldberg's fractions and edge counts, Theorem 2 (the table and the text
 checked), Proposition 4 (the sixteen-faced solid as printed does not fill space) and Corollary 5 (the TRD hexahedron is
 6-II-0), which rest on exact computation outside Lean; the Dehn invariants.
 
@@ -125,12 +130,33 @@ The proofs are in the library `GoldbergRevisited`, which holds Part I's modules 
   large ones in parts. 6-XIII is the mirror image of a 6-VII piece (`goldberg6XIII_eq`).
 * `HexaControls`, `FamilyControls`, `PentaControls`: negative controls proved inside the library.
 
+The route of each theorem:
+
+* 6-I: every prism over a convex quadrilateral (`HexaQuad`, lattice covering).
+* 6-II-1, 6-III-1, 6-III-0, 6-IV-1, 6-IV-0, 6-V-1, 6-V-0 (`HexaPrisms`): truncated prisms over a parallelogram; two
+  congruent copies stack into a parallelepiped (`parallelepiped_fillsSpace`, `pr_stack2_fillsSpace`), for all
+  parameters at once (6-IV is carried to 6-V by one twist; 6-III uses the point reflection of the trapezoidal prism).
+* 6-II-0 (`HexaII0`): certificate for `p = q = s = 1`, carried to every member by `diag(p, q, s p)` (`Cert.tiles_conj`).
+* 6-VI, 6-IX, 6-XVI, 6-XX: single tiles, certificates checked by `decide +kernel`.
+* 6-VII (`HexaVII`): certificate for the unit cube's member `r, s = 1, 0`, carried to every member by the circulant map
+  with columns `(r, s, s)`, `(s, r, s)`, `(s, s, r)` (`Cert.tiles_conj`); 6-XIII (`HexaXIII`) is the mirror image of a
+  6-VII piece.
+* 6-VIII, 6-X: the volume route in the unit-cube frame, then the circulant transfer (as above).
+* 6-XI, 6-XII: the volume route (6-XI with the certificate of its double pyramid; 6-XII with the 24 rotations of the
+  cube).
+* 6-XIV (`HexaRhombo`): the 6-VIII construction, the swap of `y` and `z`, then the circulant transfer.
+* 6-XV, 6-XVII, 6-XIX: the half lemma `fillsSpace_half` applied to 5-XII, the clam and a triangular prism.
+* 6-XVIII (`HexaHouse`): the prism over the house pentagon fills space by lattice covering; the half by the half lemma.
+* 6-XX-0 (`HexaXX`): the 6-XX certificate carried by `diag(1, λ, 1)`, which commutes with its motions (`Cert.tiles_conj`).
+* 6-XXI (`HexaXXI`): certificate for `λ = 1`, carried by the stretch along `x = y = z`, the circulant map
+  `iiiMap ((λ + 2)/3) ((λ − 1)/3)` (`Cert.tiles_conj`).
+
 `Solution.lean` restates each theorem of `Challenge.lean` word for word and proves it from the library.
 
 ## Why it is of interest
 
 * **A classical table, machine-checked in full.** Every rebuilt entry of Goldberg's hexahedra table, and 6-XXI, is
-  proved for every member of its family, not for sample values.
+  proved for all parameters in the stated ranges, not for sample values.
 * **Reusable tools for space-fillers.** Truncated prisms over any polygon, lattice covering with real data, the volume
   route for pieces cut through an axis, and the half lemma, each with a negative control.
 * **The table checked against it.** The same exact rebuild finds one wrong edge count in the table (6-XIV has 11 edges,
@@ -163,12 +189,15 @@ Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. `scripts/verify
 `Classical.choice`, `Quot.sound` only; no `sorry` outside `Challenge.lean`, no `native_decide`. The heaviest modules
 (Part I's `Penta5VII`, `Penta5VI0`) need about 13 GB of memory to build; build them one at a time on smaller machines.
 
-Controls. Changed claims are rejected: a corner of 6-VI moved outside the cube (the separation check fails), the
+Controls in the library (lemmas in `HexaControls`, `FamilyControls`, `PentaControls`, proved in the build). Changed
+claims are rejected: a corner of 6-VI moved outside the cube (the separation check fails), the
 conjugate of a quarter-turn by `diag(1, 2, 1)` is not an isometry, the prism lemmas with heights out of order, the cube
 `[0, 1/2]³` under `ℤ³` (the volume hypothesis of `lattice_cover` cannot be dropped), the hexagon lattice inequality
 with a wrong sign, the sector inequality of 6-XII at a point outside the sector, and the bisecting-plane inequality of
-the body-centred cubic lattice at a point outside the truncated octahedron. A copy of the entry with the hypothesis
-`m < 1` of the 6-XI statement changed to `m < 2` is rejected by the comparator ("theorem statement do not match").
+the body-centred cubic lattice at a point outside the truncated octahedron. Controls run outside the repository on the release commit (not part of the build): two altered copies of the entry
+are rejected by the comparator (the hypothesis `m < 1` of the 6-XI statement changed to `m < 2`: "theorem statement do
+not match"; a corner of the definition `goldberg6VI` moved: "Const does not match"), and six Lean files that must fail
+do fail (listed in the submission note).
 
 Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
@@ -176,7 +205,7 @@ Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
 The library and its documentation build in the GitHub workflow. The free hosted runner may not have the memory for the
 full three-kernel comparator on this library (as for Part I); the comparator passes in full on a larger machine (all
-three kernels accept; the altered statement is rejected).
+three kernels accept; the altered statements are rejected).
 
 ## Authorship
 

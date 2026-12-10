@@ -5,7 +5,7 @@ public import Mathlib
 @[expose] public section
 
 /-!
-# Goldberg Revisited, Part II: all of Goldberg's space-filling hexahedra that can be rebuilt fill space, every member of each family
+# Goldberg Revisited, Part II: all of Goldberg's space-filling hexahedra that can be rebuilt fill space, for all parameters in the stated ranges
 
 **What "fills space" means here** (as in Part I). `IsTiling P g` (for a family `g : ι → Space ≃ᵃⁱ[ℝ] Space` of
 isometries of Euclidean 3-space) says: `P` is a convex body (compact, convex, with non-empty interior); the index type
@@ -172,7 +172,8 @@ def goldberg6III1 (X x₀ H m k : ℝ) : Set Space :=
   convexHull ℝ {!₂[k * m, m, 0], !₂[-(k * m), -m, 0], !₂[-(k * m), -m, H], !₂[k * m, m, H], !₂[x₀, m, 0],
     !₂[x₀, -m, 0], !₂[X, -m, H], !₂[X, m, H]}
 
-/-- Goldberg's 6-III-0 (truncated prism, 11 edges): 6-III-1 cut through the diagonal of the narrow face -/
+/-- Goldberg's 6-III-0 (truncated prism, 11 edges): 6-III-1 with `k = x₀ / m`, the cutting plane through the diagonal of
+the narrow face `z = 0` -/
 def goldberg6III0 (X x₀ H m : ℝ) : Set Space :=
   convexHull ℝ {!₂[x₀, m, 0], !₂[-x₀, -m, 0], !₂[-x₀, -m, H], !₂[x₀, m, H], !₂[x₀, -m, 0], !₂[X, -m, H],
     !₂[X, m, H]}
@@ -198,8 +199,9 @@ def goldberg6V0 (α β : ℝ) : Set Space :=
     !₂[-1, 1, 3 * α + β], !₂[-1, -1, 3 * α + 3 * β], !₂[1, -1, α + 3 * β]}
 
 /-- Goldberg's 6-XVIII (truncated pentagonal prism, 12 edges, 1/2 of a prism): the prism with lateral vector
-`(dx, 0, L)` over the house pentagon `(w, 0)`, `(w, b)`, `(0, b + c)`, `(-w, b)`, `(-w, 0)`, halved through its axis by the
-plane through the two wall edges -/
+`(dx, 0, L)` over the house pentagon `(w, 0)`, `(w, b)`, `(0, b + c)`, `(-w, b)`, `(-w, 0)`, halved through its 2-fold axis (the
+line `x = dx / 2`, `z = L / 2`) by the plane through the wall edge `x = -w` of the bottom pentagon and the wall edge
+`x = dx + w` of the top pentagon; the part containing the bottom pentagon -/
 def goldberg6XVIII (w b c L dx : ℝ) : Set Space :=
   convexHull ℝ {!₂[w, 0, 0], !₂[dx + w, 0, L], !₂[-w, 0, 0], !₂[w, b, 0], !₂[dx + w, b, L], !₂[-w, b, 0],
     !₂[0, b + c, 0], !₂[dx / 2, b + c, L / 2]}
@@ -265,7 +267,8 @@ def goldberg6XIV (a : ℝ) : Set Space :=
     !₂[-a - 1 / 2, 3 / 2, a + 1 / 2], !₂[1 / 2, 1 / 2, 1 / 2], !₂[1, 1, -1], !₂[0, 0, 0]}
 
 /-- Goldberg's 6-XV (doubly truncated prism, 1/2 of 5-XII): 5-XII cut through its axis Y-Y by the plane meeting the
-line of `CF` at height `ζ`; each corner `(u, v, z)` of the equilateral-prism frame is written as
+line of `CF` at height `ζ` (`A = (0, 0, 0)`, `B = (1, 0, a)`, `C = (1/2, √3/2, 2a)` the lower corners of `goldberg5XII a h`
+and `D, E, F` the corners above them; Y-Y the 2-fold axis through the midpoint of `AD`; the part containing `A`, `C`, `F`); each corner `(u, v, z)` of the equilateral-prism frame is written as
 `(u + v/2, √3/2 · v, z)` -/
 def goldberg6XV (a h ζ : ℝ) : Set Space :=
   convexHull ℝ {!₂[0, 0, 0], !₂[0, 0, (3 * a + h) / 2], !₂[1 / 2, √3 / 2, 2 * a], !₂[1 / 2, √3 / 2, 2 * a + h],
@@ -298,7 +301,8 @@ def goldberg6XIX (w c L dx e : ℝ) : Set Space :=
 def goldberg6XX : Set Space :=
   convexHull ℝ {!₂[-1, 0, 0], !₂[1, 0, 0], !₂[0, 0, 1], !₂[0, 1, 1], !₂[0, 1 / 2, 0]}
 
-/-- 6-XX-0, **our reconstruction** (no construction in Goldberg's text): 6-XX stretched by `lam` along `y` -/
+/-- 6-XX-0, **our reconstruction** (no construction in Goldberg's text): 6-XX scaled by `lam` along `y` (`lam = 1` is
+6-XX) -/
 def goldberg6XX0 (lam : ℝ) : Set Space :=
   convexHull ℝ {!₂[-1, 0, 0], !₂[1, 0, 0], !₂[0, 0, 1], !₂[0, lam, 1], !₂[0, lam / 2, 0]}
 

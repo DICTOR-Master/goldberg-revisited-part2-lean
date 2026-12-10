@@ -124,8 +124,9 @@ whose countably many isometric copies cover space, have pairwise disjoint interi
   `t = α + β`, `α, β > 0`.
 * `goldberg6XVIII w b c L dx` (6-XVIII, truncated pentagonal prism, 12 edges, 1/2 of a prism; 1977 §4): the prism
   with lateral vector `(dx, 0, L)` (right for `dx = 0`, inclined along the base edge otherwise) over the house pentagon
-  `(w, 0)`, `(w, b)`, `(0, b + c)`, `(-w, b)`, `(-w, 0)`, halved through its axis of symmetry by the plane through the
-  two wall edges (the only plane through the axis giving hexahedra; study finding 8).
+  `(w, 0)`, `(w, b)`, `(0, b + c)`, `(-w, b)`, `(-w, 0)`, halved through its 2-fold axis (the line `x = dx / 2`, `z = L / 2`) by the plane through
+  the wall edge `x = -w` of the bottom pentagon and the wall edge `x = dx + w` of the top pentagon, the part containing the
+  bottom pentagon (the only plane through the axis giving hexahedra; study finding 8).
 * `goldberg6VI` (6-VI, double triangular pyramid, 1/4 of the cube `[-1, 1]³`): a cube vertex, its three
   neighbours, the centre (the drawing; the 1977 text p. 104 gives this division under the symbol 6-X).
 * `goldberg6VII r s` (6-VII, ungulated quadrilateral prism, 1/6 of a rhombohedron; 1977 §4): the trigonal
@@ -145,7 +146,7 @@ whose countably many isometric copies cover space, have pairwise disjoint interi
   the far 3-fold vertex).
 * `goldberg6XI m` (6-XI, double triangular pyramid, 1/4 of the space-filling octahedron; 1977 §5): the double
   pyramid of two cube pyramids (square `[-1, 1]²`, apexes `(0, 0, ±1)`) cut by two perpendicular planes through its
-  axis, directions `(1, m)` and `(-m, 1)`, `0 ≤ m < 1` (`m = 0` is 6-IX).
+  axis, directions `(1, m)` and `(-m, 1)`, `0 ≤ m < 1` (`m = 0` is congruent to 6-IX).
 * `goldberg6XII` (6-XII, truncated quadrilateral pyramid, 1/24 of the truncated octahedron with vertices the
   permutations of `(0, ±1, ±2)`; 1977 §6): the centre, the vertex `(0, 1, 2)`, the centres of its three faces and the
   midpoints of its three edges.
@@ -157,7 +158,8 @@ whose countably many isometric copies cover space, have pairwise disjoint interi
   `(-1, 1, 1)`, `(1, -1, 1)`, `(1, 1, -1)`) cut by three half-planes about its axis, the first from
   `d = (-1, 1 + a, -a)` (in the parent's edge basis, before the swap of `y` and `z`), `-1 < a < 0`.
 * `goldberg6XV a h ζ` (6-XV, doubly truncated prism, 1/2 of 5-XII; 1977 §8): 5-XII (`goldberg5XII a h`) cut through
-  its axis Y-Y by the plane meeting the line of `CF` at height `ζ > 2a + h` (it cuts `AD` only); the corners are
+  its axis Y-Y by the plane meeting the line of `CF` at height `ζ > 2a + h` (of the three lateral edges `AD`, `BE`, `CF` it cuts only `AD`, at its midpoint; it also
+  crosses `AB`, `BC`, `DF` and `EF`; the part containing `A`, `C` and `F`); the corners are
   given in the equilateral-prism frame `(u, v, z) ↦ (u + v/2, √3/2 · v, z)`.
 * `goldberg6XVI` (6-XVI, double triangular pyramid, the clam: two Sommerville No. 4 tetrahedra joined; 1977 §9,
   1976 §2).
@@ -169,7 +171,7 @@ whose countably many isometric copies cover space, have pairwise disjoint interi
 * `goldberg6XX` (6-XX, double triangular pyramid, 1/2 of the diamond-seven; 1977 §10, 1976 §5): the diamond-seven
   halved by the plane through the long diagonal of its rhombus face.
 * `goldberg6XX0 lam`: **our reconstruction** of 6-XX-0 (the 1977 text gives no construction for it): 6-XX
-  stretched by `lam` along its right-angle edge (the `y` direction); `lam = 1` is 6-XX.
+  scaled by `lam` along its right-angle edge (the `y` direction); `lam = 1` is 6-XX.
 * `goldberg6XXI lam` (6-XXI, frustum of a rhombic pyramid; 1980, Fig. 4): the cube of edge 2 less a corner cube
   (seven unit cubes), compressed or expanded by the factor `lam` along its 3-fold axis `x = y = z`, cut by three
   half-planes through the axis and edges; one of the three parts.
@@ -325,7 +327,8 @@ def goldberg6III1 (X x₀ H m k : ℝ) : Set Space :=
   convexHull ℝ {!₂[k * m, m, 0], !₂[-(k * m), -m, 0], !₂[-(k * m), -m, H], !₂[k * m, m, H], !₂[x₀, m, 0],
     !₂[x₀, -m, 0], !₂[X, -m, H], !₂[X, m, H]}
 
-/-- Goldberg's 6-III-0 (truncated prism, 11 edges): 6-III-1 cut through the diagonal of the narrow face -/
+/-- Goldberg's 6-III-0 (truncated prism, 11 edges): 6-III-1 with `k = x₀ / m`, the cutting plane through the diagonal of
+the narrow face `z = 0` -/
 def goldberg6III0 (X x₀ H m : ℝ) : Set Space :=
   convexHull ℝ {!₂[x₀, m, 0], !₂[-x₀, -m, 0], !₂[-x₀, -m, H], !₂[x₀, m, H], !₂[x₀, -m, 0], !₂[X, -m, H],
     !₂[X, m, H]}
@@ -351,8 +354,9 @@ def goldberg6V0 (α β : ℝ) : Set Space :=
     !₂[-1, 1, 3 * α + β], !₂[-1, -1, 3 * α + 3 * β], !₂[1, -1, α + 3 * β]}
 
 /-- Goldberg's 6-XVIII (truncated pentagonal prism, 12 edges, 1/2 of a prism): the prism with lateral vector
-`(dx, 0, L)` over the house pentagon `(w, 0)`, `(w, b)`, `(0, b + c)`, `(-w, b)`, `(-w, 0)`, halved through its axis by the
-plane through the two wall edges -/
+`(dx, 0, L)` over the house pentagon `(w, 0)`, `(w, b)`, `(0, b + c)`, `(-w, b)`, `(-w, 0)`, halved through its 2-fold axis (the
+line `x = dx / 2`, `z = L / 2`) by the plane through the wall edge `x = -w` of the bottom pentagon and the wall edge
+`x = dx + w` of the top pentagon; the part containing the bottom pentagon -/
 def goldberg6XVIII (w b c L dx : ℝ) : Set Space :=
   convexHull ℝ {!₂[w, 0, 0], !₂[dx + w, 0, L], !₂[-w, 0, 0], !₂[w, b, 0], !₂[dx + w, b, L], !₂[-w, b, 0],
     !₂[0, b + c, 0], !₂[dx / 2, b + c, L / 2]}
@@ -418,7 +422,8 @@ def goldberg6XIV (a : ℝ) : Set Space :=
     !₂[-a - 1 / 2, 3 / 2, a + 1 / 2], !₂[1 / 2, 1 / 2, 1 / 2], !₂[1, 1, -1], !₂[0, 0, 0]}
 
 /-- Goldberg's 6-XV (doubly truncated prism, 1/2 of 5-XII): 5-XII cut through its axis Y-Y by the plane meeting the
-line of `CF` at height `ζ`; each corner `(u, v, z)` of the equilateral-prism frame is written as
+line of `CF` at height `ζ` (`A = (0, 0, 0)`, `B = (1, 0, a)`, `C = (1/2, √3/2, 2a)` the lower corners of `goldberg5XII a h`
+and `D, E, F` the corners above them; Y-Y the 2-fold axis through the midpoint of `AD`; the part containing `A`, `C`, `F`); each corner `(u, v, z)` of the equilateral-prism frame is written as
 `(u + v/2, √3/2 · v, z)` -/
 def goldberg6XV (a h ζ : ℝ) : Set Space :=
   convexHull ℝ {!₂[0, 0, 0], !₂[0, 0, (3 * a + h) / 2], !₂[1 / 2, √3 / 2, 2 * a], !₂[1 / 2, √3 / 2, 2 * a + h],
@@ -451,7 +456,8 @@ def goldberg6XIX (w c L dx e : ℝ) : Set Space :=
 def goldberg6XX : Set Space :=
   convexHull ℝ {!₂[-1, 0, 0], !₂[1, 0, 0], !₂[0, 0, 1], !₂[0, 1, 1], !₂[0, 1 / 2, 0]}
 
-/-- 6-XX-0, **our reconstruction** (no construction in Goldberg's text): 6-XX stretched by `lam` along `y` -/
+/-- 6-XX-0, **our reconstruction** (no construction in Goldberg's text): 6-XX scaled by `lam` along `y` (`lam = 1` is
+6-XX) -/
 def goldberg6XX0 (lam : ℝ) : Set Space :=
   convexHull ℝ {!₂[-1, 0, 0], !₂[1, 0, 0], !₂[0, 0, 1], !₂[0, lam, 1], !₂[0, lam / 2, 0]}
 
