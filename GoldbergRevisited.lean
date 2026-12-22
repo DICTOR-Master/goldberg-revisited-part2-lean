@@ -8,3 +8,5 @@ public import GoldbergRevisited.Penta5VI0
 public import GoldbergRevisited.Penta5VII
 public import GoldbergRevisited.PentaColumns
 public import GoldbergRevisited.PentaControls
+public import GoldbergRevisited.HexaProp6
+public import GoldbergRevisited.HexaProp6Controls

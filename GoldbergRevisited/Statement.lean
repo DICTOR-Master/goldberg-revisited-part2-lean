@@ -206,6 +206,18 @@ tiling in the sense of `IsTiling` -/
 def FillsSpace (P : Set Space) : Prop :=
   ∃ (ι : Type) (g : ι → Space ≃ᵃⁱ[ℝ] Space), IsTiling P g
 
+/-- **`P` fills space by directly congruent copies**: some tiling `IsTiling P g` in which every isometry `g i` is
+proper, that is, the linear part of `g i` has determinant `1` (rotations and translations and their compositions;
+no reflections, so every copy `g i '' P` is directly congruent to `P`) -/
+def FillsSpaceDirect (P : Set Space) : Prop :=
+  ∃ (ι : Type) (g : ι → Space ≃ᵃⁱ[ℝ] Space), IsTiling P g ∧
+    ∀ i, LinearMap.det ((g i).linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = 1
+
+/-- **`P` is achiral**: some isometry of determinant `-1` (a reflection, possibly composed with a motion) maps `P`
+onto itself; a piece that is not achiral is chiral -/
+def Achiral (P : Set Space) : Prop :=
+  ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧ σ '' P = P
+
 /-- the translation of space by the integer vector `x` -/
 noncomputable def intShift (x : Fin 3 → ℤ) : Space ≃ᵃⁱ[ℝ] Space :=
   AffineIsometryEquiv.constVAdd ℝ Space (WithLp.toLp 2 fun i => (x i : ℝ))
@@ -525,5 +537,62 @@ the side of `(1, 0, 0)` (for `t < 0` the plane crosses the other two edges, and 
 def goldberg6XVIIneg (t : ℝ) : Set Space :=
   convexHull ℝ {!₂[1, 0, 0], !₂[0, 0, 0], !₂[-t / (2 - t), 1 / (2 - t), 0], !₂[0, 0, 1 / 2],
     !₂[t / (2 - t), 0, 1 / (2 - t)], !₂[0, 1, 1]}
+
+/-! ## Faces, and the printed cells of Goldberg's table (paper #134, Theorem 2 and Proposition 6)
+
+`faceNum P k` counts the proper faces of a convex set with exactly `k` extreme points; for a convex polyhedron,
+`faceNum P 2` is its number of edges, `faceNum P k` (`k ≥ 3`) its number of faces with `k` corners, and
+`(P.extremePoints ℝ).ncard` its number of vertices. `HexaCell` records one entry of Goldberg's 1977 table at the
+representative member of the paper's Table 4, with the printed number of edges and the face type fixed by the printed
+name; `hexaTable` holds the twenty-six rebuilt entries as printed (6-XXI from 1980). -/
+
+/-- **the number of proper faces of `P` with exactly `k` corners**: the exposed subsets `F` of `P` (the points of `P`
+where some continuous linear functional takes its largest value over `P`), other than `P`, that contain exactly `k`
+extreme points of `P` -/
+noncomputable def faceNum (P : Set Space) (k : ℕ) : ℕ :=
+  {F : Set Space | IsExposed ℝ P F ∧ F ≠ P ∧ (F ∩ P.extremePoints ℝ).ncard = k}.ncard
+
+/-- **one entry of Goldberg's table**: the symbol, the piece (at the representative member), the printed number of
+edges, and the face type of the printed name (`4`: "quadrilateral prism", six quadrilaterals; `3`: "double triangular
+pyramid", six triangles; `0`: the name fixes no type) -/
+structure HexaCell where
+  sym : String
+  piece : Set Space
+  edges : ℕ
+  faceType : ℕ
+
+/-- **what the cells of an entry say**: the piece has the printed number of edges, four fewer vertices (1977, p. 99:
+"the number of vertices is always four less than the number of edges"), six faces, and six faces of the type of the
+name -/
+def HexaCell.holds (c : HexaCell) : Prop :=
+  faceNum c.piece 2 = c.edges ∧ (c.piece.extremePoints ℝ).ncard + 4 = c.edges ∧
+    ∑ k ∈ Finset.Icc 3 8, faceNum c.piece k = 6 ∧ (c.faceType = 0 ∨ faceNum c.piece c.faceType = 6)
+
+/-- **Goldberg's table as printed** (1977, pp. 100–103; 6-XXI: 1980), at the representatives of the paper's Table 4;
+6-XX-0 is our reconstruction, with Goldberg's caption -/
+def hexaTable : List HexaCell :=
+  [⟨"6-I", goldberg6I 4 5 3 1 2 1 1 3, 12, 4⟩, ⟨"6-II-1", goldberg6II1 2 1 (1 / 4) 3, 12, 0⟩,
+    ⟨"6-II-0", goldberg6II0 2 1 (1 / 4), 11, 0⟩, ⟨"6-III-1", goldberg6III1 3 2 2 2 (1 / 2), 12, 0⟩,
+    ⟨"6-III-0", goldberg6III0 3 2 2 2, 11, 0⟩, ⟨"6-IV-1", goldberg6IV1 (1 / 2) (1 / 4) 2, 12, 0⟩,
+    ⟨"6-IV-0", goldberg6IV0 (1 / 2) (1 / 4), 11, 0⟩, ⟨"6-V-1", goldberg6V1 (1 / 2) (1 / 4) 2, 12, 0⟩,
+    ⟨"6-V-0", goldberg6V0 (1 / 2) (1 / 4), 11, 0⟩, ⟨"6-VI", goldberg6VI, 9, 3⟩, ⟨"6-VII", goldberg6VII 3 1, 12, 0⟩,
+    ⟨"6-VIII", goldberg6VIII 3 1 1, 11, 0⟩, ⟨"6-IX", goldberg6IX, 9, 3⟩, ⟨"6-X", goldberg6X 2 0 (1 / 3), 10, 0⟩,
+    ⟨"6-XI", goldberg6XI (1 / 3), 9, 3⟩, ⟨"6-XII", goldberg6XII, 12, 0⟩, ⟨"6-XIII", goldberg6XIII, 12, 0⟩,
+    ⟨"6-XIV", goldberg6XIV (-1 / 2), 12, 0⟩, ⟨"6-XV", goldberg6XV (1 / 2) 1 3, 12, 0⟩, ⟨"6-XVI", goldberg6XVI, 9, 3⟩,
+    ⟨"6-XVII", goldberg6XVII 1, 10, 0⟩, ⟨"6-XVIII", goldberg6XVIII 1 1 1 3 0, 12, 0⟩,
+    ⟨"6-XIX", goldberg6XIX 1 2 2 0 (1 / 2), 12, 0⟩, ⟨"6-XX", goldberg6XX, 9, 3⟩, ⟨"6-XX-0", goldberg6XX0 2, 9, 3⟩,
+    ⟨"6-XXI", goldberg6XXI 1, 12, 0⟩]
+
+
+/-- **the part of the cube in Goldberg's §4 (1977, p. 104)**, as written: "a vertex of the cube, the three vertices
+at the other ends of the face diagonals, and the center of the cube" (the cube `[-1, 1]³`, the vertex `(1, 1, 1)`) -/
+def cubeDiagonalPart : Set Space :=
+  convexHull ℝ {!₂[1, 1, 1], !₂[-1, -1, 1], !₂[-1, 1, -1], !₂[1, -1, -1], !₂[0, 0, 0]}
+
+/-- **the part of the truncated octahedron in Goldberg's §6 (1977, p. 105)**, as written: "the center and a vertex
+of the truncated octahedron, and the centers of the faces adjacent to this vertex" (the truncated octahedron with the
+corners `(0, ±1, ±2)` and their permutations, the vertex `(0, 1, 2)`) -/
+def truncOctPart : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[0, 1, 2], !₂[0, 0, 2], !₂[1, 1, 1], !₂[-1, 1, 1]}
 
 end GoldbergRevisited

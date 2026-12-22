@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.HexaXVI
 public import GoldbergRevisited.HexaWedge
+public import GoldbergRevisited.Direct
 
 @[expose] public section
 
@@ -44,13 +45,46 @@ theorem fillsSpace_half {Q P : Set Space} (hQ : FillsSpace Q) (hPc : IsCompact P
     show c ≤ inner ℝ N (σ w)
     rw [hfσ]; linarith
 
+/-- a property of pieces that passes from `Q` to `P` when `P` and its image under a proper isometry fill `Q` -/
+def SplitRule (F : Set Space → Prop) : Prop :=
+  ∀ ⦃Q P : Set Space⦄, F Q → ∀ σ : Space ≃ᵃⁱ[ℝ] Space, idet σ = 1 → IsCompact P → Convex ℝ P → P ⊆ Q →
+    σ '' P ⊆ Q → Q ⊆ P ∪ σ '' P → Disjoint (interior P) (interior (σ '' P)) → F P
+
+theorem splitRule_fill : SplitRule FillsSpace := fun _ _ hQ σ _ => fillsSpace_of_split2 hQ σ
+
+theorem splitRule_direct : SplitRule FillsSpaceDirect := fun _ _ hQ σ h => fillsSpaceDirect_of_split2 hQ σ h
+
+/-- **`fillsSpace_half` for any split rule**, with a proper involution -/
+theorem half_gen {F : Set Space → Prop} (split : SplitRule F) {Q P : Set Space} (hQ : F Q) (hPc : IsCompact P)
+    (hPv : Convex ℝ P) (σ : Space ≃ᵃⁱ[ℝ] Space) (hσ1 : idet σ = 1) {N : Space} (hN : N ≠ 0) (c : ℝ) (hPQ : P ⊆ Q)
+    (hσQ : σ '' Q = Q) (hσσ : ∀ z, σ (σ z) = z) (hfσ : ∀ z, inner ℝ N (σ z) = 2 * c - inner ℝ N z)
+    (hPf : ∀ z ∈ P, inner ℝ N z ≤ c) (hclip : Q ∩ {z | inner ℝ N z ≤ c} ⊆ P) : F P := by
+  refine split hQ σ hσ1 hPc hPv hPQ ?_ ?_ ?_
+  · rw [← hσQ]; exact image_mono hPQ
+  · intro z hz
+    rcases le_or_gt (inner ℝ N z) c with hzc | hzc
+    · exact Or.inl (hclip ⟨hz, hzc⟩)
+    · right
+      refine ⟨σ z, hclip ⟨?_, ?_⟩, hσσ z⟩
+      · rw [← hσQ]; exact mem_image_of_mem _ hz
+      · simp only [mem_ofPred_eq]; rw [hfσ]; linarith
+  · refine disjoint_interior_of_sides hN (c := c) hPf ?_
+    rintro _ ⟨w, hw, rfl⟩
+    have := hPf w hw
+    show c ≤ inner ℝ N (σ w)
+    rw [hfσ]; linarith
+
 /-- the half-turn about the axis `x = 0, y = z` of the clam -/
 def clamTurn : Fin 3 → Fin 3 → ℝ := ![![-1, 0, 0], ![0, 0, 1], ![0, 1, 0]]
 
 theorem clamTurn_ortho : OrthoR clamTurn := by simp only [OrthoR, clamTurn]; norm_num
 
-/-- **every member of Goldberg's 6-XVII fills space** (`t > 0`) -/
-theorem goldberg6XVII_fillsSpace {t : ℝ} (ht : 0 < t) : FillsSpace (goldberg6XVII t) := by
+theorem idet_clamTurn : idet (isoR clamTurn clamTurn_ortho 0) = 1 := by
+  rw [idet_isoR]; simp [rdet, clamTurn]
+
+/-- the half of the clam, for any split rule -/
+theorem g6XVII_gen {F : Set Space → Prop} (split : SplitRule F) (hQF : F goldberg6XVI) {t : ℝ} (ht : 0 < t) :
+    F (goldberg6XVII t) := by
   have ht2 : t + 2 ≠ 0 := by linarith
   set σ := isoR clamTurn clamTurn_ortho 0
   set N : Space := !₂[-1, -t, t]
@@ -74,8 +108,8 @@ theorem goldberg6XVII_fillsSpace {t : ℝ} (ht : 0 < t) : FillsSpace (goldberg6X
     rcases hv with rfl | rfl | rfl | rfl | rfl <;> simp
   have pm : ∀ v ∈ ({L₂, O, Pp, c₂, Qq, A} : Set Space), v ∈ goldberg6XVII t := fun v hv =>
     subset_convexHull ℝ _ hv
-  refine fillsSpace_half goldberg6XVI_fillsSpace (by rw [hP]; exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ))
-    hPv σ (N := N) (by intro h; have := congrArg (fun z : Space => z 0) h; simp [N] at this) 0 ?_ ?_ ?_ ?_ ?_ ?_
+  refine half_gen split hQF (by rw [hP]; exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ))
+    hPv σ idet_clamTurn (N := N) (by intro h; have := congrArg (fun z : Space => z 0) h; simp [N] at this) 0 ?_ ?_ ?_ ?_ ?_ ?_
   · -- the piece lies in the clam
     rw [hP]
     refine convexHull_min ?_ hQv
@@ -163,5 +197,9 @@ theorem goldberg6XVII_fillsSpace {t : ℝ} (ht : 0 < t) : FillsSpace (goldberg6X
       · rw [cross_eq_of hf (by rw [fc₂, fc₁]; linarith) (1 / 2)
           (by ext j; fin_cases j <;> simp [c₂, c₁] <;> norm_num) fM]
         exact pM
+
+/-- **every member of Goldberg's 6-XVII fills space** (`t > 0`) -/
+theorem goldberg6XVII_fillsSpace {t : ℝ} (ht : 0 < t) : FillsSpace (goldberg6XVII t) :=
+  g6XVII_gen splitRule_fill goldberg6XVI_fillsSpace ht
 
 end GoldbergRevisited

@@ -75,12 +75,15 @@ theorem interior_isometry_image (g : Space ≃ᵃⁱ[ℝ] Space) (S : Set Space)
     interior (g '' S) = g '' interior S := by
   rw [← AffineIsometryEquiv.coe_toHomeomorph, ← Homeomorph.image_interior]
 
-/-- **the split lemma**: if `Q` fills space and is the union of the isometric copies `τ j '' P` (`j < n`) of a
-compact convex set `P`, all inside `Q`, with pairwise disjoint interiors, then `P` fills space -/
-theorem fillsSpace_of_split {n : ℕ} {Q P : Set Space} (hQ : FillsSpace Q) (τ : Fin n → Space ≃ᵃⁱ[ℝ] Space)
+/-- **the split lemma, for a given tiling**: if the copies `g i '' Q` tile space and `Q` is the union of the
+isometric copies `τ j '' P` (`j < n`) of a compact convex set `P`, all inside `Q`, with pairwise disjoint interiors,
+then the copies `g i '' (τ j '' P)` tile space -/
+theorem isTiling_of_split {n : ℕ} {Q P : Set Space} {ι : Type} {g : ι → Space ≃ᵃⁱ[ℝ] Space} (hQ : IsTiling Q g)
+    (τ : Fin n → Space ≃ᵃⁱ[ℝ] Space)
     (hPc : IsCompact P) (hPv : Convex ℝ P) (hsub : ∀ j, τ j '' P ⊆ Q) (hcov : Q ⊆ ⋃ j, τ j '' P)
-    (hdis : Pairwise fun j k => Disjoint (interior (τ j '' P)) (interior (τ k '' P))) : FillsSpace P := by
-  obtain ⟨ι, g, ⟨_, _, hQi⟩, hι, hcovQ, hdisQ, hfinQ⟩ := hQ
+    (hdis : Pairwise fun j k => Disjoint (interior (τ j '' P)) (interior (τ k '' P))) :
+    IsTiling P (fun p : ι × Fin n => (τ p.2).trans (g p.1)) := by
+  obtain ⟨⟨_, _, hQi⟩, hι, hcovQ, hdisQ, hfinQ⟩ := hQ
   have hPi : (interior P).Nonempty := by
     by_contra h
     rw [not_nonempty_iff_eq_empty] at h
@@ -93,7 +96,7 @@ theorem fillsSpace_of_split {n : ℕ} {Q P : Set Space} (hQ : FillsSpace Q) (τ 
     intro i j
     rw [image_image]
     rfl
-  refine ⟨ι × Fin n, fun p => (τ p.2).trans (g p.1), ⟨hPc, hPv, hPi⟩, inferInstance, ?_, ?_, ?_⟩
+  refine ⟨⟨hPc, hPv, hPi⟩, inferInstance, ?_, ?_, ?_⟩
   · ext z
     simp only [mem_iUnion, mem_univ, iff_true]
     have hz : z ∈ ⋃ i, g i '' Q := hcovQ.symm ▸ mem_univ z
@@ -116,6 +119,14 @@ theorem fillsSpace_of_split {n : ℕ} {Q P : Set Space} (hQ : FillsSpace Q) (τ 
     dsimp only at hz
     rw [himg] at hz
     exact ⟨⟨z, image_mono (hsub j) hz, hzB⟩, mem_univ _⟩
+
+/-- **the split lemma**: if `Q` fills space and is the union of the isometric copies `τ j '' P` (`j < n`) of a
+compact convex set `P`, all inside `Q`, with pairwise disjoint interiors, then `P` fills space -/
+theorem fillsSpace_of_split {n : ℕ} {Q P : Set Space} (hQ : FillsSpace Q) (τ : Fin n → Space ≃ᵃⁱ[ℝ] Space)
+    (hPc : IsCompact P) (hPv : Convex ℝ P) (hsub : ∀ j, τ j '' P ⊆ Q) (hcov : Q ⊆ ⋃ j, τ j '' P)
+    (hdis : Pairwise fun j k => Disjoint (interior (τ j '' P)) (interior (τ k '' P))) : FillsSpace P := by
+  obtain ⟨ι, g, hg⟩ := hQ
+  exact ⟨_, _, isTiling_of_split hg τ hPc hPv hsub hcov hdis⟩
 
 /-- the split lemma for two pieces `P` and `σ '' P` -/
 theorem fillsSpace_of_split2 {Q P : Set Space} (hQ : FillsSpace Q) (σ : Space ≃ᵃⁱ[ℝ] Space) (hPc : IsCompact P)

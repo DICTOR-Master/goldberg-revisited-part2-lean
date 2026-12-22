@@ -3,7 +3,7 @@
 version: "v0.4"
 
 project:
-  name: "Goldberg's space-filling hexahedra: twenty-six entries, twenty-five from his 1977 table (one, 6-XX-0, reconstructed) and 6-XXI (1980), fill space, for all parameters in the stated ranges"
+  name: "Goldberg's space-filling hexahedra: twenty-six entries, twenty-five from his 1977 table (one, 6-XX-0, reconstructed) and 6-XXI (1980), fill space, for all parameters in the stated ranges; chirality and directly congruent copies; the counts of his table checked"
   description: >-
     Michael Goldberg's table of the known convex space-filling hexahedra
     (1977) has twenty-eight symbols, most of them families with free
@@ -36,6 +36,13 @@ project:
     space) and explicit coordinates, and the cuts k m >= X of 6-III beyond
     the wide face, by the half-turn route of 6-III-1. This formalises
     Theorem 1 of DICTO's paper #134 and the mirror arguments of its Section 3.
+    Version 3 formalises Proposition 6 (chirality, and tilings by directly
+    congruent copies: the ten chiral entries at the representatives of
+    Table 4, 6-XVII for every member, the sixteen achiral entries for every
+    member in the ranges of Theorem 1) and the counts of Theorem 2 (every
+    cell of Goldberg's table at the representatives: edges, vertices = edges
+    - 4, six faces, face type of the name; the correction of 6-XIV to 11
+    edges, with the printed 12 failing; three statements of his text).
   authors:
     - "DICTO"
   license: "Apache-2.0"
@@ -47,7 +54,7 @@ classification:
   msc2020: ["52C22", "52B10"]
 
 sources:
-  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part II: The Hexahedra (paper #134, Version 1, 9 December 2026; Theorem 1)"
+  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part II: The Hexahedra (paper #134, Version 1, 9 December 2026; Theorem 1, Proposition 6, Theorem 2)"
     authors:
       - "DICTO"
     id: "doi:10.5281/zenodo.24992921"
@@ -57,11 +64,14 @@ sources:
     note: >-
       Theorem 1 (all twenty-six rebuilt entries, for the ranges and routes
       of its Table 2) is formalised, and so are the members reached by the
-      mirror arguments of Section 3 and the cuts k >= X/m of 6-III. Not
-      formalised: that directly congruent copies suffice (Proposition 6,
-      exact certificates for one member of each family); Goldberg's fractions and
-      edge counts, the check of his table and text (Theorem 2), the
-      sixteen-faced solid as printed (Proposition 4), the parts of the
+      mirror arguments of Section 3 and the cuts k >= X/m of 6-III.
+      Version 3: Proposition 6 (chirality and directly congruent copies)
+      and the counts of Theorem 2 and Table 3 (every cell of the table, the
+      6-XIV correction, the 6-III cases of §3, the points of §4 and §6). Not
+      formalised: Goldberg's fractions (no parent solids or finite
+      dissections; the library bounds volumes from below only); the rows of
+      Table 3 that are not counts; the sixteen-faced solid as printed
+      (Proposition 4), the parts of the
       sixteen-faced cell (Proposition 3, except the congruence
       goldberg6XIII_eq used in the proof) and the TRD hexahedron (Corollary
       5), which rest on exact computation; the Dehn invariants.
@@ -82,8 +92,9 @@ sources:
       and the route of each proof. Theorem 1 of #134 is his claim for the
       rebuilt entries, stated for all parameters in the ranges of Table 2 and proved.
       6-XX-0 is not his construction (his text gives none); 6-XX-1 and
-      6-XX-2 are not included. His fractions and edge counts are not
-      formalised.
+      6-XX-2 are not included (the text gives no construction). His edge
+      counts and the face types of his names are checked for every entry
+      (goldberg_table, goldberg6XIV_edges); his fractions are not formalised.
     author_endorsement: "n/a"
   - title: "Several new space-filling polyhedra"
     authors:
@@ -169,15 +180,25 @@ status:
     -x0 < k m), goldberg6XA_fillsSpace, goldberg6XB_fillsSpace and
     goldberg6XC_fillsSpace (6-X with a > 1, a < -2, -2 < a < -1/2); and
     goldberg6IIIWide_fillsSpace (the cuts of 6-III beyond the wide face,
-    k m >= X). Not formalised: tilings by directly congruent copies only;
-    the 6-X cuts exactly at the mirror positions a = 1, -1/2, -2 (the open
+    k m >= X). Also formalised (version 3): Proposition 6, chirality and
+    tilings by directly congruent copies (goldberg6I_direct ...
+    goldberg6XXI_direct: the ten chiral entries at the representatives of
+    Table 4, 6-XVII for every t > 0, the sixteen achiral entries in the
+    ranges of Theorem 1, 6-VIII at a = 1 and 6-XIV at a = -1/2); the counts
+    of Theorem 2 (goldberg_table: every cell of every entry at the
+    representatives, except the edge count of 6-XIV; goldberg6XIV_edges:
+    11 edges and 7 vertices, the printed 12 fails; goldberg6III_cases,
+    cubeDiagonalPart_faces, truncOctPart_edges: statements of §3, §4, §6).
+    Not formalised: the chirality and the direct tilings of the chiral
+    families away from the representatives (except 6-XVII); the 6-X cuts exactly at the mirror positions a = 1, -1/2, -2 (the open
     ranges are Goldberg's, as for the stated members); the 6-VIII cut
     positions -1 <= a <= 0, which the paper does not claim as members; not
     discussed in the paper: the 6-XV
     cuts meeting the line of CF below C (zeta < 2a), which also halve 5-XII
-    into hexahedra; 6-XX-1 and 6-XX-2; Goldberg's fractions and edge
-    counts; the corrections of his table and text; Dehn invariants; whether
-    the list of space-filling hexahedra is complete (open).
+    into hexahedra; 6-XX-1 and 6-XX-2 (no construction in the text, so no
+    solid to state anything about); Goldberg's fractions; the rows of
+    Table 3 that are not counts; Dehn invariants; whether the list of
+    space-filling hexahedra is complete (open).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -194,7 +215,7 @@ automation:
         study data and checked in Lean by decide +kernel; plain Mathlib
         tactics otherwise.
       cost:
-        wall_time: "about two days (8-9 December 2026)"
+        wall_time: "about two days (8-9 December 2026); version 3 on 23 December 2026"
         spend_usd: "subscription-based"
         hardware: "local Linux workstation"
       prompting_notes: >-
@@ -239,8 +260,13 @@ fidelity:
     frame of Part I's 5-XII; members not stated are listed in status.scope.
     (5) FillsSpace allows any isometries,
     reflections included, and several Lean tilings use them (6-XIII is the
-    mirror image of a 6-VII piece); the paper's direct-copy statement
-    (Proposition 6) is not formalised.
+    mirror image of a 6-VII piece); the direct-copy statement of
+    Proposition 6 is the separate predicate FillsSpaceDirect. (6) The cells
+    of Goldberg's table are checked at the representatives of Table 4
+    (hexaTable, HexaCell.holds): edges are the exposed faces with two
+    extreme points, faces those with at least three; the face type is
+    checked where the name fixes it (quadrilateral prism: six faces with
+    four corners; double triangular pyramid: six with three).
 
 review:
   status: "self-assessed"
@@ -254,7 +280,13 @@ review:
     order; the cube [0, 1/2]^3 under Z^3 does not cover space; the hexagon
     lattice inequality with a wrong sign; the 6-XII sector inequality and the
     bisecting-plane inequality at points outside; the corner formula of
-    goldberg6VIII leaves the cube at a = -3 (ctrl_6VIII_formula_neg).
+    goldberg6VIII leaves the cube at a = -3 (ctrl_6VIII_formula_neg);
+    version 3: the printed edge count of 6-XIV fails (also in the compared
+    theorem goldberg6XIV_edges, and the 12 of §6 in truncOctPart_edges), a
+    face certificate with a wrong level is rejected, the chirality search
+    fails on the achiral 6-VI and 6-XII, and the direct check rejects the
+    6-I certificate with one motion replaced by a reflection
+    (HexaProp6Controls).
     Outside the repository, on the release commit: altered copies of the
     entry are rejected by the comparator (the 6-XI hypothesis m < 1 changed
     to m < 2; a corner of goldberg6VI moved; the 6-VIII hypothesis a < -1
@@ -352,6 +384,41 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Beyond the wide face; the half-turn route of 6-III-1 with the lateral direction along y."
+    - source: "#134 Proposition 6, the ten chiral entries"
+      lean: "GoldbergRevisited.Hexahedra.goldberg6I_direct"
+      module: "Challenge"
+      status: "proved"
+      note: "With goldberg6III1_direct, goldberg6III0_direct, goldberg6IV1_direct, goldberg6IV0_direct, goldberg6X_direct, goldberg6XV_direct, goldberg6XVIII_direct, goldberg6XIX_direct (the representatives of Table 4) and goldberg6XVII_direct (direct for every t > 0)."
+    - source: "#134 Proposition 6, the sixteen achiral entries"
+      lean: "GoldbergRevisited.Hexahedra.goldberg6II1_direct"
+      module: "Challenge"
+      status: "proved"
+      note: "With goldberg6II0_direct, goldberg6V1_direct, goldberg6V0_direct, goldberg6VI_direct, goldberg6VII_direct, goldberg6VIII_direct (a = 1), goldberg6IX_direct, goldberg6XI_direct, goldberg6XII_direct, goldberg6XIII_direct, goldberg6XIV_direct (a = -1/2), goldberg6XVI_direct, goldberg6XX_direct, goldberg6XX0_direct, goldberg6XXI_direct."
+    - source: "#134 Theorem 2, Goldberg's table (edge counts, vertices, faces, face types)"
+      lean: "GoldbergRevisited.Hexahedra.goldberg_table"
+      module: "Challenge"
+      status: "proved"
+      note: "Every row of hexaTable except 6-XIV, at the representatives of Table 4."
+    - source: "#134 Table 3, 6-XIV has 11 edges"
+      lean: "GoldbergRevisited.Hexahedra.goldberg6XIV_edges"
+      module: "Challenge"
+      status: "proved"
+      note: "11 edges and 7 vertices; the printed row with 12 edges fails."
+    - source: "#134 Table 3, section 3: the cuts k = X/m and k > X/m of 6-III"
+      lean: "GoldbergRevisited.Hexahedra.goldberg6III_cases"
+      module: "Challenge"
+      status: "proved"
+      note: "11 and 12 edges, at X, x0, H, m = 3, 2, 2, 2."
+    - source: "#134 Table 3, section 4: the five points span a tetrahedron"
+      lean: "GoldbergRevisited.Hexahedra.cubeDiagonalPart_faces"
+      module: "Challenge"
+      status: "proved"
+      note: "4 corners, 6 edges, 4 faces."
+    - source: "#134 Table 3, section 6: the five points give 9 edges"
+      lean: "GoldbergRevisited.Hexahedra.truncOctPart_edges"
+      module: "Challenge"
+      status: "proved"
+      note: "9 edges, 5 vertices, 6 faces; 12 edges fails."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

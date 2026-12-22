@@ -52,6 +52,18 @@ tiling in the sense of `IsTiling` -/
 def FillsSpace (P : Set Space) : Prop :=
   ∃ (ι : Type) (g : ι → Space ≃ᵃⁱ[ℝ] Space), IsTiling P g
 
+/-- **`P` fills space by directly congruent copies**: some tiling `IsTiling P g` in which every isometry `g i` is
+proper, that is, the linear part of `g i` has determinant `1` (rotations and translations and their compositions;
+no reflections, so every copy `g i '' P` is directly congruent to `P`) -/
+def FillsSpaceDirect (P : Set Space) : Prop :=
+  ∃ (ι : Type) (g : ι → Space ≃ᵃⁱ[ℝ] Space), IsTiling P g ∧
+    ∀ i, LinearMap.det ((g i).linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = 1
+
+/-- **`P` is achiral**: some isometry of determinant `-1` (a reflection, possibly composed with a motion) maps `P`
+onto itself; a piece that is not achiral is chiral -/
+def Achiral (P : Set Space) : Prop :=
+  ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧ σ '' P = P
+
 /-- the translation of space by the integer vector `x` -/
 noncomputable def intShift (x : Fin 3 → ℤ) : Space ≃ᵃⁱ[ℝ] Space :=
   AffineIsometryEquiv.constVAdd ℝ Space (WithLp.toLp 2 fun i => (x i : ℝ))
@@ -372,6 +384,63 @@ def goldberg6XVIIneg (t : ℝ) : Set Space :=
   convexHull ℝ {!₂[1, 0, 0], !₂[0, 0, 0], !₂[-t / (2 - t), 1 / (2 - t), 0], !₂[0, 0, 1 / 2],
     !₂[t / (2 - t), 0, 1 / (2 - t)], !₂[0, 1, 1]}
 
+/-! ## Faces, and the printed cells of Goldberg's table (paper #134, Theorem 2 and Proposition 6)
+
+`faceNum P k` counts the proper faces of a convex set with exactly `k` extreme points; for a convex polyhedron,
+`faceNum P 2` is its number of edges, `faceNum P k` (`k ≥ 3`) its number of faces with `k` corners, and
+`(P.extremePoints ℝ).ncard` its number of vertices. `HexaCell` records one entry of Goldberg's 1977 table at the
+representative member of the paper's Table 4, with the printed number of edges and the face type fixed by the printed
+name; `hexaTable` holds the twenty-six rebuilt entries as printed (6-XXI from 1980). -/
+
+/-- **the number of proper faces of `P` with exactly `k` corners**: the exposed subsets `F` of `P` (the points of `P`
+where some continuous linear functional takes its largest value over `P`), other than `P`, that contain exactly `k`
+extreme points of `P` -/
+noncomputable def faceNum (P : Set Space) (k : ℕ) : ℕ :=
+  {F : Set Space | IsExposed ℝ P F ∧ F ≠ P ∧ (F ∩ P.extremePoints ℝ).ncard = k}.ncard
+
+/-- **one entry of Goldberg's table**: the symbol, the piece (at the representative member), the printed number of
+edges, and the face type of the printed name (`4`: "quadrilateral prism", six quadrilaterals; `3`: "double triangular
+pyramid", six triangles; `0`: the name fixes no type) -/
+structure HexaCell where
+  sym : String
+  piece : Set Space
+  edges : ℕ
+  faceType : ℕ
+
+/-- **what the cells of an entry say**: the piece has the printed number of edges, four fewer vertices (1977, p. 99:
+"the number of vertices is always four less than the number of edges"), six faces, and six faces of the type of the
+name -/
+def HexaCell.holds (c : HexaCell) : Prop :=
+  faceNum c.piece 2 = c.edges ∧ (c.piece.extremePoints ℝ).ncard + 4 = c.edges ∧
+    ∑ k ∈ Finset.Icc 3 8, faceNum c.piece k = 6 ∧ (c.faceType = 0 ∨ faceNum c.piece c.faceType = 6)
+
+/-- **Goldberg's table as printed** (1977, pp. 100–103; 6-XXI: 1980), at the representatives of the paper's Table 4;
+6-XX-0 is our reconstruction, with Goldberg's caption -/
+def hexaTable : List HexaCell :=
+  [⟨"6-I", goldberg6I 4 5 3 1 2 1 1 3, 12, 4⟩, ⟨"6-II-1", goldberg6II1 2 1 (1 / 4) 3, 12, 0⟩,
+    ⟨"6-II-0", goldberg6II0 2 1 (1 / 4), 11, 0⟩, ⟨"6-III-1", goldberg6III1 3 2 2 2 (1 / 2), 12, 0⟩,
+    ⟨"6-III-0", goldberg6III0 3 2 2 2, 11, 0⟩, ⟨"6-IV-1", goldberg6IV1 (1 / 2) (1 / 4) 2, 12, 0⟩,
+    ⟨"6-IV-0", goldberg6IV0 (1 / 2) (1 / 4), 11, 0⟩, ⟨"6-V-1", goldberg6V1 (1 / 2) (1 / 4) 2, 12, 0⟩,
+    ⟨"6-V-0", goldberg6V0 (1 / 2) (1 / 4), 11, 0⟩, ⟨"6-VI", goldberg6VI, 9, 3⟩, ⟨"6-VII", goldberg6VII 3 1, 12, 0⟩,
+    ⟨"6-VIII", goldberg6VIII 3 1 1, 11, 0⟩, ⟨"6-IX", goldberg6IX, 9, 3⟩, ⟨"6-X", goldberg6X 2 0 (1 / 3), 10, 0⟩,
+    ⟨"6-XI", goldberg6XI (1 / 3), 9, 3⟩, ⟨"6-XII", goldberg6XII, 12, 0⟩, ⟨"6-XIII", goldberg6XIII, 12, 0⟩,
+    ⟨"6-XIV", goldberg6XIV (-1 / 2), 12, 0⟩, ⟨"6-XV", goldberg6XV (1 / 2) 1 3, 12, 0⟩, ⟨"6-XVI", goldberg6XVI, 9, 3⟩,
+    ⟨"6-XVII", goldberg6XVII 1, 10, 0⟩, ⟨"6-XVIII", goldberg6XVIII 1 1 1 3 0, 12, 0⟩,
+    ⟨"6-XIX", goldberg6XIX 1 2 2 0 (1 / 2), 12, 0⟩, ⟨"6-XX", goldberg6XX, 9, 3⟩, ⟨"6-XX-0", goldberg6XX0 2, 9, 3⟩,
+    ⟨"6-XXI", goldberg6XXI 1, 12, 0⟩]
+
+
+/-- **the part of the cube in Goldberg's §4 (1977, p. 104)**, as written: "a vertex of the cube, the three vertices
+at the other ends of the face diagonals, and the center of the cube" (the cube `[-1, 1]³`, the vertex `(1, 1, 1)`) -/
+def cubeDiagonalPart : Set Space :=
+  convexHull ℝ {!₂[1, 1, 1], !₂[-1, -1, 1], !₂[-1, 1, -1], !₂[1, -1, -1], !₂[0, 0, 0]}
+
+/-- **the part of the truncated octahedron in Goldberg's §6 (1977, p. 105)**, as written: "the center and a vertex
+of the truncated octahedron, and the centers of the faces adjacent to this vertex" (the truncated octahedron with the
+corners `(0, ±1, ±2)` and their permutations, the vertex `(0, 1, 2)`) -/
+def truncOctPart : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[0, 1, 2], !₂[0, 0, 2], !₂[1, 1, 1], !₂[-1, 1, 1]}
+
 -- END DEFINITIONS
 
 namespace Hexahedra
@@ -554,6 +623,166 @@ theorem goldberg6XI_fillsSpace_neg (m : ℝ) (hm0 : -1 < m) (hm1 : m < 0) :
 /-- **6-XVII with `t < 0` fills space** (the mirror image of the member `-t`) -/
 theorem goldberg6XVIIneg_fillsSpace (t : ℝ) (ht : t < 0) :
     FillsSpace (goldberg6XVIIneg t) := by
+  sorry
+
+/-! ## Proposition 6: chirality and directly congruent copies; Theorem 2: Goldberg's table -/
+
+/-- **6-I is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
+theorem goldberg6I_direct :
+    ¬ Achiral (goldberg6I 4 5 3 1 2 1 1 3) ∧ FillsSpaceDirect (goldberg6I 4 5 3 1 2 1 1 3) := by
+  sorry
+
+/-- **6-III-1 is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
+theorem goldberg6III1_direct :
+    ¬ Achiral (goldberg6III1 3 2 2 2 (1 / 2)) ∧ FillsSpaceDirect (goldberg6III1 3 2 2 2 (1 / 2)) := by
+  sorry
+
+/-- **6-III-0 is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
+theorem goldberg6III0_direct :
+    ¬ Achiral (goldberg6III0 3 2 2 2) ∧ FillsSpaceDirect (goldberg6III0 3 2 2 2) := by
+  sorry
+
+/-- **6-IV-1 is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
+theorem goldberg6IV1_direct :
+    ¬ Achiral (goldberg6IV1 (1 / 2) (1 / 4) 2) ∧ FillsSpaceDirect (goldberg6IV1 (1 / 2) (1 / 4) 2) := by
+  sorry
+
+/-- **6-IV-0 is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
+theorem goldberg6IV0_direct :
+    ¬ Achiral (goldberg6IV0 (1 / 2) (1 / 4)) ∧ FillsSpaceDirect (goldberg6IV0 (1 / 2) (1 / 4)) := by
+  sorry
+
+/-- **6-X is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
+theorem goldberg6X_direct :
+    ¬ Achiral (goldberg6X 2 0 (1 / 3)) ∧ FillsSpaceDirect (goldberg6X 2 0 (1 / 3)) := by
+  sorry
+
+/-- **6-XV is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
+theorem goldberg6XV_direct :
+    ¬ Achiral (goldberg6XV (1 / 2) 1 3) ∧ FillsSpaceDirect (goldberg6XV (1 / 2) 1 3) := by
+  sorry
+
+/-- **6-XVIII is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
+theorem goldberg6XVIII_direct :
+    ¬ Achiral (goldberg6XVIII 1 1 1 3 0) ∧ FillsSpaceDirect (goldberg6XVIII 1 1 1 3 0) := by
+  sorry
+
+/-- **6-XIX is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
+theorem goldberg6XIX_direct :
+    ¬ Achiral (goldberg6XIX 1 2 2 0 (1 / 2)) ∧ FillsSpaceDirect (goldberg6XIX 1 2 2 0 (1 / 2)) := by
+  sorry
+
+/-- **6-XVII is chiral (at `t = 1`), and every member fills space by directly congruent copies** -/
+theorem goldberg6XVII_direct :
+    ¬ Achiral (goldberg6XVII 1) ∧ ∀ t : ℝ, 0 < t → FillsSpaceDirect (goldberg6XVII t) := by
+  sorry
+
+/-- **6-II-1 is achiral, and fills space by directly congruent copies** -/
+theorem goldberg6II1_direct (p q s h : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) (hh : 2 * (s * p) < h) :
+    Achiral (goldberg6II1 p q s h) ∧ FillsSpaceDirect (goldberg6II1 p q s h) := by
+  sorry
+
+/-- **6-II-0 is achiral, and fills space by directly congruent copies** -/
+theorem goldberg6II0_direct (p q s : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) :
+    Achiral (goldberg6II0 p q s) ∧ FillsSpaceDirect (goldberg6II0 p q s) := by
+  sorry
+
+/-- **6-V-1 is achiral, and fills space by directly congruent copies** -/
+theorem goldberg6V1_direct (α β t : ℝ) (ht : |α| + |β| < t) :
+    Achiral (goldberg6V1 α β t) ∧ FillsSpaceDirect (goldberg6V1 α β t) := by
+  sorry
+
+/-- **6-V-0 is achiral, and fills space by directly congruent copies** -/
+theorem goldberg6V0_direct (α β : ℝ) (hα : 0 < α) (hβ : 0 < β) :
+    Achiral (goldberg6V0 α β) ∧ FillsSpaceDirect (goldberg6V0 α β) := by
+  sorry
+
+/-- **6-VI is achiral, and fills space by directly congruent copies** -/
+theorem goldberg6VI_direct :
+    Achiral (goldberg6VI) ∧ FillsSpaceDirect (goldberg6VI) := by
+  sorry
+
+/-- **6-VII is achiral, and fills space by directly congruent copies** -/
+theorem goldberg6VII_direct (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    Achiral (goldberg6VII r s) ∧ FillsSpaceDirect (goldberg6VII r s) := by
+  sorry
+
+/-- **6-VIII is achiral, and fills space by directly congruent copies** (`a = 1`) -/
+theorem goldberg6VIII_direct (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    Achiral (goldberg6VIII r s 1) ∧ FillsSpaceDirect (goldberg6VIII r s 1) := by
+  sorry
+
+/-- **6-IX is achiral, and fills space by directly congruent copies** -/
+theorem goldberg6IX_direct :
+    Achiral (goldberg6IX) ∧ FillsSpaceDirect (goldberg6IX) := by
+  sorry
+
+/-- **6-XI is achiral, and fills space by directly congruent copies** -/
+theorem goldberg6XI_direct (m : ℝ) (hm0 : 0 ≤ m) (hm1 : m < 1) :
+    Achiral (goldberg6XI m) ∧ FillsSpaceDirect (goldberg6XI m) := by
+  sorry
+
+/-- **6-XII is achiral, and fills space by directly congruent copies** -/
+theorem goldberg6XII_direct :
+    Achiral (goldberg6XII) ∧ FillsSpaceDirect (goldberg6XII) := by
+  sorry
+
+/-- **6-XIII is achiral, and fills space by directly congruent copies** -/
+theorem goldberg6XIII_direct :
+    Achiral (goldberg6XIII) ∧ FillsSpaceDirect (goldberg6XIII) := by
+  sorry
+
+/-- **6-XIV is achiral, and fills space by directly congruent copies** (`a = -1/2`) -/
+theorem goldberg6XIV_direct :
+    Achiral (goldberg6XIV (-1 / 2)) ∧ FillsSpaceDirect (goldberg6XIV (-1 / 2)) := by
+  sorry
+
+/-- **6-XVI is achiral, and fills space by directly congruent copies** -/
+theorem goldberg6XVI_direct :
+    Achiral (goldberg6XVI) ∧ FillsSpaceDirect (goldberg6XVI) := by
+  sorry
+
+/-- **6-XX is achiral, and fills space by directly congruent copies** -/
+theorem goldberg6XX_direct :
+    Achiral (goldberg6XX) ∧ FillsSpaceDirect (goldberg6XX) := by
+  sorry
+
+/-- **6-XX-0 is achiral, and fills space by directly congruent copies** -/
+theorem goldberg6XX0_direct (lam : ℝ) (hl : 0 < lam) :
+    Achiral (goldberg6XX0 lam) ∧ FillsSpaceDirect (goldberg6XX0 lam) := by
+  sorry
+
+/-- **6-XXI is achiral, and fills space by directly congruent copies** -/
+theorem goldberg6XXI_direct (lam : ℝ) (hl : 0 < lam) :
+    Achiral (goldberg6XXI lam) ∧ FillsSpaceDirect (goldberg6XXI lam) := by
+  sorry
+
+/-- **Theorem 2, Goldberg's table**: every cell of every entry holds at the representative of Table 4 (the printed number of edges, four fewer vertices, six faces, the face type of the name), except the edge count of 6-XIV -/
+theorem goldberg_table :
+    ∀ c ∈ hexaTable, c.sym ≠ "6-XIV" → c.holds := by
+  sorry
+
+/-- **the correction of 6-XIV**: 11 edges and 7 vertices; the printed 12 fails -/
+theorem goldberg6XIV_edges :
+    HexaCell.holds ⟨"6-XIV", goldberg6XIV (-1 / 2), 11, 0⟩ ∧
+      ∀ c ∈ hexaTable, c.sym = "6-XIV" → ¬ c.holds := by
+  sorry
+
+/-- **§3: the other two cases of the cut of the trapezoidal prism** (`k = X/m`: 11 edges; `k > X/m`: 12 edges) -/
+theorem goldberg6III_cases :
+    HexaCell.holds ⟨"6-III, k = X/m", goldberg6IIIWide 3 2 2 2 (3 / 2), 11, 0⟩ ∧
+      HexaCell.holds ⟨"6-III, k > X/m", goldberg6IIIWide 3 2 2 2 3, 12, 0⟩ := by
+  sorry
+
+/-- **§4: the five points span a tetrahedron**: 4 corners, 6 edges, 4 faces -/
+theorem cubeDiagonalPart_faces :
+    (cubeDiagonalPart.extremePoints ℝ).ncard = 4 ∧ faceNum cubeDiagonalPart 2 = 6 ∧
+      ∑ k ∈ Finset.Icc 3 8, faceNum cubeDiagonalPart k = 4 := by
+  sorry
+
+/-- **§6: the five points span a hexahedron with 9 edges**, not the 12 of the caption it is given for -/
+theorem truncOctPart_edges :
+    HexaCell.holds ⟨"§6", truncOctPart, 9, 0⟩ ∧ ¬ HexaCell.holds ⟨"§6", truncOctPart, 12, 0⟩ := by
   sorry
 
 end Hexahedra

@@ -299,8 +299,13 @@ theorem image_tetXI (a : ℝ) : hXI a '' tp oc dz (l0 a) (l1 a 0) = tp oc dz (l0
     fin_cases i <;> (ext j; fin_cases j <;>
       simp [isoR_coord, refl30, oc, l0, l1, dz, Equiv.swap_apply_def] <;> first | ring1 | linarith [h3'] | nlinarith [h3, h3'])
 
-/-- **5-XI: every member fills space** (`a > 0`, `0 < l < 1`) -/
-theorem g5XI_fillsSpace (a l : ℝ) (ha : 0 < a) (hl0 : 0 < l) (hl1 : l < 1) : FillsSpace (goldberg5XI a l) := by
+/-- **5-XI, the split**: the piece is compact and convex, it and its image under the half-turn `hXI a` about the
+axis X-X lie in the family-1 tetrahedron `tp oc dz (l0 a) (l1 a 0)`, cover it, and have disjoint interiors -/
+theorem g5XI_split (a l : ℝ) (ha : 0 < a) (hl0 : 0 < l) (hl1 : l < 1) :
+    IsCompact (goldberg5XI a l) ∧ Convex ℝ (goldberg5XI a l) ∧ goldberg5XI a l ⊆ tp oc dz (l0 a) (l1 a 0) ∧
+      hXI a '' goldberg5XI a l ⊆ tp oc dz (l0 a) (l1 a 0) ∧
+      tp oc dz (l0 a) (l1 a 0) ⊆ goldberg5XI a l ∪ hXI a '' goldberg5XI a l ∧
+      Disjoint (interior (goldberg5XI a l)) (interior (hXI a '' goldberg5XI a l)) := by
   have h3 := sqrt3_mul_self
   have h3' : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   set Q := tp oc dz (l0 a) (l1 a 0) with hQdef
@@ -328,7 +333,6 @@ theorem g5XI_fillsSpace (a l : ℝ) (ha : 0 < a) (hl0 : 0 < l) (hl1 : l < 1) : F
     simp only [fXI, E, hcdef]; simp; linear_combination (-(a * (1 / 4 - l)) / 4) * h3
   have fF : inner ℝ (nXI a l) F = c := by simp only [fXI, F, hcdef]; simp; ring
   have hal : 0 < a * l := mul_pos ha hl0
-  have hQ : FillsSpace Q := tp12_fillsSpace a 0 ha.le le_rfl (by linarith)
   have hQhull : Q = convexHull ℝ ({A, D} ∪ {C', D'}) := tetXI_eq a
   have hQv : Convex ℝ Q := convex_convexHull ℝ _
   have mA : A ∈ Q := by rw [hQhull]; exact subset_convexHull ℝ _ (by simp)
@@ -406,8 +410,7 @@ theorem g5XI_fillsSpace (a l : ℝ) (ha : 0 < a) (hl0 : 0 < l) (hl1 : l < 1) : F
     have := congrArg (fun z : Space => z 2) h0
     simp [nXI] at this
     linarith
-  refine fillsSpace_of_split2 hQ (hXI a) (by rw [hP]; exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ))
-    (convex_convexHull ℝ _) hPQ ?_ ?_ ?_
+  refine ⟨by rw [hP]; exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ), convex_convexHull ℝ _, hPQ, ?_, ?_, ?_⟩
   · rw [← hQQ]; exact image_mono hPQ
   · intro z hz
     rcases le_or_gt (inner ℝ (nXI a l) z) c with hzc | hzc
@@ -421,5 +424,10 @@ theorem g5XI_fillsSpace (a l : ℝ) (ha : 0 < a) (hl0 : 0 < l) (hl1 : l < 1) : F
     have := hPf w hw
     show c ≤ inner ℝ (nXI a l) (hXI a w)
     rw [hfh]; linarith
+
+/-- **5-XI: every member fills space** (`a > 0`, `0 < l < 1`) -/
+theorem g5XI_fillsSpace (a l : ℝ) (ha : 0 < a) (hl0 : 0 < l) (hl1 : l < 1) : FillsSpace (goldberg5XI a l) := by
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := g5XI_split a l ha hl0 hl1
+  exact fillsSpace_of_split2 (tp12_fillsSpace a 0 ha.le le_rfl (by linarith)) (hXI a) h1 h2 h3 h4 h5 h6
 
 end GoldbergRevisited

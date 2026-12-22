@@ -1,6 +1,6 @@
 # Goldberg's Space-Filling Hexahedra in Lean
 
-A Lean 4 / Mathlib formalisation of **Theorem 1 of DICTO's paper #134**, *Goldberg's Space-Fillers Revisited: Knowns
+A Lean 4 / Mathlib formalisation of **Theorem 1, Proposition 6 and the counts of Theorem 2 of DICTO's paper #134**, *Goldberg's Space-Fillers Revisited: Knowns
 and Unknowns. Part II: The Hexahedra* (Version 1, 9 December 2026,
 DICTO DOI: [10.5281/zenodo.24992921](https://doi.org/10.5281/zenodo.24992921); all versions
 [10.5281/zenodo.24992920](https://doi.org/10.5281/zenodo.24992920)).
@@ -25,6 +25,22 @@ with `m < 0`, 6-XVII with `t < 0`, 6-III-1 with `k < 0`, 6-X in the arcs outside
 partner by one lemma, `fillsSpace_isometry_image` (an isometric image, mirrors included, of a space-filler fills
 space), and an identification of corners in explicit coordinates; and the cuts `k ≥ X/m` of 6-III beyond the wide face,
 proved by the half-turn route of 6-III-1 (nine further compared theorems, 35 in all).
+
+**Version 3** formalises the paper's **Proposition 6** and the counts of its **Theorem 2**:
+
+* *Directly congruent copies* (`FillsSpaceDirect`: a tiling in which every isometry has determinant `1`) and
+  *chirality* (`Achiral`: some isometry of determinant `−1` maps the piece onto itself). The ten chiral entries (6-I,
+  6-III-1, 6-III-0, 6-IV-1, 6-IV-0, 6-X, 6-XV, 6-XVII, 6-XVIII, 6-XIX) are chiral at the representatives of Table 4 and
+  tile there with directly congruent copies alone (6-XVII for every `t > 0`); the other sixteen are achiral, for
+  every member (6-VIII at `a = 1`, 6-XIV at `a = −1/2`), and so tile with direct copies wherever they tile.
+* *Goldberg's table*: for every entry at the representative of Table 4, the printed number of edges, Goldberg's rule
+  "vertices = edges − 4", six faces and the face type of the name, read from the exposed faces of the exact piece;
+  every cell holds except the edge count of 6-XIV, which has 11 edges and 7 vertices (the printed 12 fails). Three
+  statements of the text: the five points of §4 span a tetrahedron (4 corners, 6 edges, 4 faces), the five points of
+  §6 span a solid with 9 edges, and the cuts `k = X/m` and `k > X/m` of the trapezoidal prism (§3) have 11 and 12
+  edges.
+
+31 further compared theorems, 66 in all.
 
 This entry extends DICTO's Part I entry ([goldberg-revisited-lean](https://github.com/DICTOR-Master/goldberg-revisited-lean),
 paper #129, registered on Palomar as PALOMAR-2026-12-06-000062): the library and the definitions of Part I are carried
@@ -102,11 +118,23 @@ give similar pieces (`(p, q, s)` and `(2p, 2q, s)` in 6-II-0).
 | 6-III-1, `k < 0` (mirror images) | `goldberg6III1_fillsSpace_neg` | `0 < x₀ < X`, `H, m > 0`, `−x₀ < km < 0`; the mirror `y ↦ −y` of the member `−k` |
 | Section 3: 6-X in the other arcs | `goldberg6XA_fillsSpace`, `goldberg6XB_fillsSpace`, `goldberg6XC_fillsSpace` | `a > 1` (mirror `x ↔ z` of the member `1/a`), `a < −2` (turn `(x, y, z) ↦ (y, z, x)` of the member `−1/(1 + a)`), `−2 < a < −1/2` (mirror `x ↔ y` of the member `−1 − a`) |
 | Sections 3, 4: 6-III cut beyond the wide face | `goldberg6IIIWide_fillsSpace` | `0 < x₀ < X`, `H, m > 0`, `km ≥ X` (at `km = X` 11 edges) |
+| Proposition 6: the ten chiral entries | `goldberg6I_direct`, `goldberg6III1_direct`, `goldberg6III0_direct`, `goldberg6IV1_direct`, `goldberg6IV0_direct`, `goldberg6X_direct`, `goldberg6XV_direct`, `goldberg6XVIII_direct`, `goldberg6XIX_direct`, `goldberg6XVII_direct` | the representatives of Table 4: not `Achiral`, and `FillsSpaceDirect`; 6-XVII direct for every `t > 0` |
+| Proposition 6: the sixteen achiral entries | `goldberg6II1_direct`, `goldberg6II0_direct`, `goldberg6V1_direct`, `goldberg6V0_direct`, `goldberg6VI_direct`, `goldberg6VII_direct`, `goldberg6VIII_direct`, `goldberg6IX_direct`, `goldberg6XI_direct`, `goldberg6XII_direct`, `goldberg6XIII_direct`, `goldberg6XIV_direct`, `goldberg6XVI_direct`, `goldberg6XX_direct`, `goldberg6XX0_direct`, `goldberg6XXI_direct` | `Achiral` and `FillsSpaceDirect` in the ranges of Theorem 1 (6-VIII at `a = 1`, 6-XIV at `a = −1/2`) |
+| Theorem 2: the cells of the table | `goldberg_table` | every row of `hexaTable` except 6-XIV: edges, vertices = edges − 4, six faces, face type |
+| Table 3: 6-XIV has 11 edges | `goldberg6XIV_edges` | 11 edges and 7 vertices hold; the printed row (12) fails |
+| Table 3, §3: the other two cuts of 6-III | `goldberg6III_cases` | `X, x₀, H, m = 3, 2, 2, 2`; `k = 3/2 = X/m`: 11 edges; `k = 3`: 12 edges |
+| Table 3, §4: the five points of the four-part division | `cubeDiagonalPart_faces` | 4 corners, 6 edges, 4 faces (a tetrahedron, not a hexahedron) |
+| Table 3, §6: the five points of the truncated octahedron | `truncOctPart_edges` | 9 edges (5 vertices, 6 faces); 12 fails |
 
-Not stated in Lean (paper, Section 5): that directly congruent copies suffice (`FillsSpace` allows reflections; the
-paper proves direct-copy tilings for one member of each family by exact certificates, Proposition 6); Goldberg's fractions and edge counts, Theorem 2 (the table and the text
-checked), Proposition 4 (the sixteen-faced solid as printed does not fill space) and Corollary 5 (the TRD hexahedron is
-6-II-0), which rest on exact computation outside Lean; the Dehn invariants.
+Not stated in Lean: Goldberg's fractions ("1/n of" a named parent). Each needs the parent solid (some of them only
+described in his text) and a theorem that `n` copies dissect it; the library bounds volumes from below only (the
+tetrahedra of a certificate), which proves a covering of space by a lattice of copies but gives no exact volume of a
+finite region, so a dissection of a parent needs an upper bound for its volume, which the library does not have. Also
+not stated: the rows of Table 3 that are not counts (§7, the cap height, is Proposition 4; §10, which pentahedron the
+union is; the two scope rows), Proposition 4 and Corollary 5 (the TRD hexahedron is 6-II-0), and the Dehn invariants.
+6-XX-1 and 6-XX-2 are not stated because there is nothing to state: the text gives only their captions (11 and 10
+edges, "¼ of square prism") and a drawing, no construction, so no solid can be defined; the paper claims nothing about
+them beyond the captions (its Figure 2 is a schematic, and whether they fill space is open there).
 
 Also not stated: the 6-X cuts exactly at the mirror positions `a = 1, −1/2, −2` (the open ranges are Goldberg's, as
 for the stated members); the 6-VIII cut positions `−1 ≤ a ≤ 0`, which the paper does not claim as members; and, not
@@ -142,11 +170,24 @@ The proofs are in the library `GoldbergRevisited`, which holds Part I's modules 
   `(−1, 1, 1)`, `(1, −1, 1)`, `(1, 1, −1)`, whose mirrored 6-VIII piece is 6-XIV. 6-XII
   uses the 24 rotations of the cube and the Voronoi cell of the body-centred cubic lattice (`HexaXII`).
 * The half lemma `fillsSpace_half` (6-XV, 6-XVII, 6-XIX): an involutive isometry of a space-filler that reverses the
-  cutting plane.
+  cutting plane; `half_gen` is the same argument for any property passed on by the split (`SplitRule`), so that with a
+  proper involution it also carries direct tilings (`splitRule_direct`; 6-XV and 6-XVII).
 * Certificates (6-II-0, 6-VI, 6-VII, 6-IX, 6-XVI, 6-XX, 6-XXI, the double pyramid of 6-XI), generated by
   `scripts/hexa_certs.py` (with `scripts/gen_certs.py` of Part I) from the study data, checked by `decide +kernel`, the
   large ones in parts. 6-XIII is the mirror image of a 6-VII piece (`goldberg6XIII_eq`).
-* `HexaControls`, `FamilyControls`, `PentaControls`: negative controls proved inside the library.
+* Proposition 6 (`Direct`, `DirectCerts`, `DirectPenta`, `Chiral`: Part I's tools for direct copies and chirality,
+  carried over; `HexaChiral`, `HexaAchiral`, `HexaDirect`, `HexaProp6`). Chirality: Part I's search over corner maps
+  keeping all distances, extended to seven and eight corners (`chk7`, `chk8`), decided by the kernel at the
+  representatives. Achirality: a reflection that permutes the corners of the piece for every parameter value
+  (`achiral_perm`), then `fillsSpaceDirect_of_achiral` turns every tiling of Theorem 1 into a direct one. Direct
+  tilings of the chiral representatives: certificates whose motions all have determinant `1` (`Cert.properOK`), and
+  the proper half-turns of 6-XV (from Part I's direct tiling of 5-XII) and 6-XVII (from the achiral clam).
+* Theorem 2 (`HexaFaces`, `HexaFaceData`): the faces of the convex hull of finitely many points are the hulls of the
+  sets of corners where some linear functional is largest (`toExposed_hull`, `faceNum_hull`, by Krein–Milman on the
+  exposed face); for each set of corners a certificate either gives the functional or excludes it by weights
+  (Motzkin's alternative), and the kernel counts (`faceNum_cert`, `vertices_cert`, `holds_of_cert`). The certificates
+  are generated by `scripts/gen_prop6.py` from the exact polytope.
+* `HexaControls`, `FamilyControls`, `PentaControls`, `HexaProp6Controls`: negative controls proved inside the library.
 
 The route of each theorem:
 
@@ -206,20 +247,21 @@ The route of each theorem:
 * **Reusable tools for space-fillers.** Truncated prisms over any polygon, lattice covering with real data, the volume
   route for pieces cut through an axis, and the half lemma, each with a negative control.
 * **The table checked against it.** The same exact rebuild finds one wrong edge count in the table (6-XIV has 11 edges,
-  not 12) and six misstatements in the text; one of them, the cap height of the sixteen-faced space-filler, gives as
+  not 12; proved here, `goldberg6XIV_edges`) and six misstatements in the text; one of them, the cap height of the sixteen-faced space-filler, gives as
   printed a solid with non-zero Dehn invariant (paper, Section 4).
 
 ## Files
 
-- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 35 compared theorems; read
+- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 66 compared theorems; read
   this first.
 - `Solution.lean`: the same definitions and statements with proofs.
 - `GoldbergRevisited/`: the proof library (see the proof account).
-- `comparator.json`: the 35 compared theorems and the permitted axioms.
+- `comparator.json`: the 66 compared theorems and the permitted axioms.
 - `formalization.yaml`: metadata (v0.4).
 - `scripts/`: `check-lean-sources.py`, `verify-comparator.sh`, `validate-formalization.rb` (Palomar template),
   `compare_statements.py` (the one definitions block), `gen_certs.py` and `hexa_certs.py` (certificate generators; read
-  the study data).
+  the study data), `gen_prop6.py` (the direct certificates, the chirality search data and the face certificates of
+  Proposition 6 and Theorem 2), `gen_direct_certs_penta.py` (Part I's generator of direct certificates).
 
 ## Build and check
 
