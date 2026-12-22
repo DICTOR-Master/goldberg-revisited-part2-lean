@@ -64,6 +64,12 @@ onto itself; a piece that is not achiral is chiral -/
 def Achiral (P : Set Space) : Prop :=
   ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧ σ '' P = P
 
+/-- **`n` copies of `P` fill `R`**: `n` isometric copies of `P` with pairwise disjoint interiors whose union is exactly
+`R` (Goldberg's "`P` is 1/n of `R`") -/
+def FilledBy (P : Set Space) (n : ℕ) (R : Set Space) : Prop :=
+  ∃ g : Fin n → Space ≃ᵃⁱ[ℝ] Space, (⋃ i, g i '' P) = R ∧
+    Pairwise fun i j => Disjoint (interior (g i '' P)) (interior (g j '' P))
+
 /-- the translation of space by the integer vector `x` -/
 noncomputable def intShift (x : Fin 3 → ℤ) : Space ≃ᵃⁱ[ℝ] Space :=
   AffineIsometryEquiv.constVAdd ℝ Space (WithLp.toLp 2 fun i => (x i : ℝ))
@@ -443,6 +449,107 @@ def truncOctPart : Set Space :=
 
 -- END DEFINITIONS
 
+/-- the truncated octahedron: the permutations of `(0, ±1, ±2)` -/
+def truncOct : Set Space :=
+  convexHull ℝ {!₂[-2, -1, 0], !₂[-2, 0, -1], !₂[-2, 0, 1], !₂[-2, 1, 0], !₂[-1, -2, 0], !₂[-1, 0, -2], !₂[-1, 0, 2],
+    !₂[-1, 2, 0], !₂[0, -2, -1], !₂[0, -2, 1], !₂[0, -1, -2], !₂[0, -1, 2], !₂[0, 1, -2], !₂[0, 1, 2],
+    !₂[0, 2, -1], !₂[0, 2, 1], !₂[1, -2, 0], !₂[1, 0, -2], !₂[1, 0, 2], !₂[1, 2, 0], !₂[2, -1, 0],
+    !₂[2, 0, -1], !₂[2, 0, 1], !₂[2, 1, 0]}
+
+/-- **Goldberg's fractions at the representatives of Table 4**: the entry, the piece, his count `n` and the parent of
+which the piece is `1/n` (1977, pp. 100–103), for the entries whose parent is a convex solid other than 5-XII and the
+clam (6-XV and 6-XVII are halves for every member). Each parent is given by its corners, as placed by the study's
+certificate -/
+def hexaParents : List (String × Set Space × ℕ × Set Space) := [
+  -- 6-II-1: the rhombic prism with parallel ends (a parallelepiped)
+  ("6-II-1", goldberg6II1 2 1 (1 / 4) 3, 2,
+    convexHull ℝ {!₂[-2, 0, -(1 / 2)], !₂[-2, 0, 11 / 2], !₂[0, -1, 0], !₂[0, -1, 6], !₂[0, 1, 0], !₂[0, 1, 6],
+      !₂[2, 0, 1 / 2], !₂[2, 0, 13 / 2]}),
+  -- 6-II-0: the rhombic prism with parallel ends (a parallelepiped)
+  ("6-II-0", goldberg6II0 2 1 (1 / 4), 2,
+    convexHull ℝ {!₂[-2, 0, -(1 / 2)], !₂[-2, 0, 3 / 2], !₂[0, -1, 0], !₂[0, -1, 2], !₂[0, 1, 0], !₂[0, 1, 2],
+      !₂[2, 0, 1 / 2], !₂[2, 0, 5 / 2]}),
+  -- 6-III-1: the isosceles trapezoidal prism
+  ("6-III-1", goldberg6III1 3 2 2 2 (1 / 2), 2,
+    convexHull ℝ {!₂[-3, -2, 2], !₂[-3, 2, 2], !₂[-2, -2, 0], !₂[-2, 2, 0], !₂[2, -2, 0], !₂[2, 2, 0], !₂[3, -2, 2],
+      !₂[3, 2, 2]}),
+  -- 6-III-0: the isosceles trapezoidal prism
+  ("6-III-0", goldberg6III0 3 2 2 2, 2,
+    convexHull ℝ {!₂[-3, -2, 2], !₂[-3, 2, 2], !₂[-2, -2, 0], !₂[-2, 2, 0], !₂[2, -2, 0], !₂[2, 2, 0], !₂[3, -2, 2],
+      !₂[3, 2, 2]}),
+  -- 6-IV-1: the square prism segment between a cut and its image four twists on
+  ("6-IV-1", goldberg6IV1 (1 / 2) (1 / 4) 2, 4,
+    convexHull ℝ {!₂[-1, -1, -(3 / 4)], !₂[-1, -1, 29 / 4], !₂[-1, 1, -(1 / 4)], !₂[-1, 1, 31 / 4], !₂[1, -1, 1 / 4],
+      !₂[1, -1, 33 / 4], !₂[1, 1, 3 / 4], !₂[1, 1, 35 / 4]}),
+  -- 6-IV-0: the square prism segment between a cut and its image four twists on
+  ("6-IV-0", goldberg6IV0 (1 / 2) (1 / 4), 4,
+    convexHull ℝ {!₂[-1, -1, -(3 / 4)], !₂[-1, -1, 13 / 4], !₂[-1, 1, -(1 / 4)], !₂[-1, 1, 15 / 4], !₂[1, -1, 1 / 4],
+      !₂[1, -1, 17 / 4], !₂[1, 1, 3 / 4], !₂[1, 1, 19 / 4]}),
+  -- 6-V-1: the square prism segment between a cut and its image two twists on
+  ("6-V-1", goldberg6V1 (1 / 2) (1 / 4) 2, 2,
+    convexHull ℝ {!₂[-1, -1, -(3 / 4)], !₂[-1, -1, 29 / 4], !₂[-1, 1, -(1 / 4)], !₂[-1, 1, 31 / 4], !₂[1, -1, 1 / 4],
+      !₂[1, -1, 33 / 4], !₂[1, 1, 3 / 4], !₂[1, 1, 35 / 4]}),
+  -- 6-V-0: the square prism segment between a cut and its image two twists on
+  ("6-V-0", goldberg6V0 (1 / 2) (1 / 4), 2,
+    convexHull ℝ {!₂[-1, -1, -(3 / 4)], !₂[-1, -1, 9 / 4], !₂[-1, 1, -(1 / 4)], !₂[-1, 1, 11 / 4], !₂[1, -1, 1 / 4],
+      !₂[1, -1, 13 / 4], !₂[1, 1, 3 / 4], !₂[1, 1, 15 / 4]}),
+  -- 6-VI: the cube
+  ("6-VI", goldberg6VI, 4,
+    convexHull ℝ {!₂[-1, -1, -1], !₂[-1, -1, 1], !₂[-1, 1, -1], !₂[-1, 1, 1], !₂[1, -1, -1], !₂[1, -1, 1],
+      !₂[1, 1, -1], !₂[1, 1, 1]}),
+  -- 6-VII: the rhombohedron
+  ("6-VII", goldberg6VII 3 1, 6,
+    convexHull ℝ {!₂[0, 0, 0], !₂[1, 1, 3], !₂[1, 3, 1], !₂[2, 4, 4], !₂[3, 1, 1], !₂[4, 2, 4], !₂[4, 4, 2],
+      !₂[5, 5, 5]}),
+  -- 6-VIII: the rhombohedron
+  ("6-VIII", goldberg6VIII 3 1 1, 6,
+    convexHull ℝ {!₂[0, 0, 0], !₂[1, 1, 3], !₂[1, 3, 1], !₂[2, 4, 4], !₂[3, 1, 1], !₂[4, 2, 4], !₂[4, 4, 2],
+      !₂[5, 5, 5]}),
+  -- 6-IX: the cube
+  ("6-IX", goldberg6IX, 12,
+    convexHull ℝ {!₂[-1, -1, -1], !₂[-1, -1, 1], !₂[-1, 1, -1], !₂[-1, 1, 1], !₂[1, -1, -1], !₂[1, -1, 1],
+      !₂[1, 1, -1], !₂[1, 1, 1]}),
+  -- 6-X: the cube
+  ("6-X", goldberg6X 2 0 (1 / 3), 3,
+    convexHull ℝ {!₂[0, 0, 0], !₂[0, 0, 2], !₂[0, 2, 0], !₂[0, 2, 2], !₂[2, 0, 0], !₂[2, 0, 2], !₂[2, 2, 0],
+      !₂[2, 2, 2]}),
+  -- 6-XI: the double pyramid of two cube pyramids (the space-filling octahedron)
+  ("6-XI", goldberg6XI (1 / 3), 4,
+    convexHull ℝ {!₂[-1, -1, 0], !₂[-1, 1, 0], !₂[0, 0, -1], !₂[0, 0, 1], !₂[1, -1, 0], !₂[1, 1, 0]}),
+  -- 6-XII: the truncated octahedron
+  ("6-XII", goldberg6XII, 24,
+    truncOct),
+  -- 6-XIII: the sixteen-faced space-filler
+  ("6-XIII", goldberg6XIII, 12,
+    convexHull ℝ {!₂[-(3 / 2), -(1 / 2), -(1 / 2)], !₂[-(3 / 2), 1 / 2, 1 / 2], !₂[-1, -1, -1], !₂[-1, 1, 1],
+      !₂[-(1 / 2), -(3 / 2), -(1 / 2)], !₂[-(1 / 2), -(1 / 2), -(3 / 2)], !₂[-(1 / 2), 1 / 2, 3 / 2],
+      !₂[-(1 / 2), 3 / 2, 1 / 2], !₂[1 / 2, -(3 / 2), 1 / 2], !₂[1 / 2, -(1 / 2), 3 / 2],
+      !₂[1 / 2, 1 / 2, -(3 / 2)], !₂[1 / 2, 3 / 2, -(1 / 2)], !₂[1, -1, 1], !₂[1, 1, -1],
+      !₂[3 / 2, -(1 / 2), 1 / 2], !₂[3 / 2, 1 / 2, -(1 / 2)]}),
+  -- 6-XIV: the sixteen-faced space-filler
+  ("6-XIV", goldberg6XIV (-1 / 2), 12,
+    convexHull ℝ {!₂[-(3 / 2), -(1 / 2), -(1 / 2)], !₂[-(3 / 2), 1 / 2, 1 / 2], !₂[-1, -1, -1], !₂[-1, 1, 1],
+      !₂[-(1 / 2), -(3 / 2), -(1 / 2)], !₂[-(1 / 2), -(1 / 2), -(3 / 2)], !₂[-(1 / 2), 1 / 2, 3 / 2],
+      !₂[-(1 / 2), 3 / 2, 1 / 2], !₂[1 / 2, -(3 / 2), 1 / 2], !₂[1 / 2, -(1 / 2), 3 / 2],
+      !₂[1 / 2, 1 / 2, -(3 / 2)], !₂[1 / 2, 3 / 2, -(1 / 2)], !₂[1, -1, 1], !₂[1, 1, -1],
+      !₂[3 / 2, -(1 / 2), 1 / 2], !₂[3 / 2, 1 / 2, -(1 / 2)]}),
+  -- 6-XVIII: the pentagonal prism
+  ("6-XVIII", goldberg6XVIII 1 1 1 3 0, 2,
+    convexHull ℝ {!₂[-1, 0, 0], !₂[-1, 0, 3], !₂[-1, 1, 0], !₂[-1, 1, 3], !₂[0, 2, 0], !₂[0, 2, 3], !₂[1, 0, 0],
+      !₂[1, 0, 3], !₂[1, 1, 0], !₂[1, 1, 3]}),
+  -- 6-XIX: the prism of isosceles triangular section
+  ("6-XIX", goldberg6XIX 1 2 2 0 (1 / 2), 2,
+    convexHull ℝ {!₂[-1, 0, 0], !₂[-1, 0, 2], !₂[0, 2, 0], !₂[0, 2, 2], !₂[1, 0, 0], !₂[1, 0, 2]}),
+  -- 6-XX: the diamond-seven
+  ("6-XX", goldberg6XX, 2,
+    convexHull ℝ {!₂[1, 2, 0], !₂[2, 1, 1], !₂[2, 3 / 2, 0], !₂[2, 5 / 2, 0], !₂[2, 3, 1], !₂[3, 2, 0]})
+]
+
+/-- **Goldberg's seven-cube cluster** (1980, p. 377): "a cube of edge 2 less one corner cube", here the cube
+`[0, 2]³` less the corner cube at `(2, 2, 2)` (the points with all three coordinates greater than `1` left out) -/
+def sevenCubeCluster : Set Space :=
+  {z | (∀ i, 0 ≤ z i ∧ z i ≤ 2) ∧ (z 0 ≤ 1 ∨ z 1 ≤ 1 ∨ z 2 ≤ 1)}
+
 namespace Hexahedra
 
 /-- **6-I: every prism over a convex quadrilateral fills space** -/
@@ -783,6 +890,28 @@ theorem cubeDiagonalPart_faces :
 /-- **§6: the five points span a hexahedron with 9 edges**, not the 12 of the caption it is given for -/
 theorem truncOctPart_edges :
     HexaCell.holds ⟨"§6", truncOctPart, 9, 0⟩ ∧ ¬ HexaCell.holds ⟨"§6", truncOctPart, 12, 0⟩ := by
+  sorry
+
+/-- **Goldberg's fractions** (Theorem 2): at the representatives of Table 4, `n` copies of each piece fill its parent,
+for every row of `hexaParents` -/
+theorem goldberg_fractions : ∀ r ∈ hexaParents, FilledBy r.2.1 r.2.2.1 r.2.2.2 := by
+  sorry
+
+/-- **6-XV is half of 5-XII**, for every member -/
+theorem goldberg6XV_half {a h ζ : ℝ} (ha : 0 < a) (hh : 0 < h) (hζ : 2 * a + h < ζ) :
+    FilledBy (goldberg6XV a h ζ) 2 (goldberg5XII a h) := by
+  sorry
+
+/-- **6-XVII is half of the clam 6-XVI**, for every member -/
+theorem goldberg6XVII_half {t : ℝ} (ht : 0 < t) : FilledBy (goldberg6XVII t) 2 goldberg6XVI := by
+  sorry
+
+/-- **6-XXI is a third of the seven-cube cluster** (1980; at `λ = 1`) -/
+theorem goldberg6XXI_third : FilledBy (goldberg6XXI 1) 3 sevenCubeCluster := by
+  sorry
+
+/-- **§6: the five points are not 1/24 of the truncated octahedron** (their solid has volume `1`, not `32/24`) -/
+theorem truncOctPart_not_fraction : ¬ FilledBy truncOctPart 24 truncOct := by
   sorry
 
 end Hexahedra

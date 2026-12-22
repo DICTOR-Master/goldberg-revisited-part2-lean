@@ -67,9 +67,10 @@ sources:
       mirror arguments of Section 3 and the cuts k >= X/m of 6-III.
       Version 3: Proposition 6 (chirality and directly congruent copies)
       and the counts of Theorem 2 and Table 3 (every cell of the table, the
-      6-XIV correction, the 6-III cases of §3, the points of §4 and §6). Not
-      formalised: Goldberg's fractions (no parent solids or finite
-      dissections; the library bounds volumes from below only); the rows of
+      6-XIV correction, the 6-III cases of §3, the points of §4 and §6),
+      and Goldberg's fractions (all 23: n copies fill the parent exactly,
+      FilledBy; 6-XV and 6-XVII for every member; the §6 points are not
+      1/24 of the truncated octahedron). Not formalised: the rows of
       Table 3 that are not counts; the sixteen-faced solid as printed
       (Proposition 4), the parts of the
       sixteen-faced cell (Proposition 3, except the congruence
@@ -94,7 +95,9 @@ sources:
       6-XX-0 is not his construction (his text gives none); 6-XX-1 and
       6-XX-2 are not included (the text gives no construction). His edge
       counts and the face types of his names are checked for every entry
-      (goldberg_table, goldberg6XIV_edges); his fractions are not formalised.
+      (goldberg_table, goldberg6XIV_edges), and so are his fractions
+      (goldberg_fractions, goldberg6XV_half, goldberg6XVII_half,
+      goldberg6XXI_third).
     author_endorsement: "n/a"
   - title: "Several new space-filling polyhedra"
     authors:
@@ -196,7 +199,7 @@ status:
     discussed in the paper: the 6-XV
     cuts meeting the line of CF below C (zeta < 2a), which also halve 5-XII
     into hexahedra; 6-XX-1 and 6-XX-2 (no construction in the text, so no
-    solid to state anything about); Goldberg's fractions; the rows of
+    solid to state anything about); the rows of
     Table 3 that are not counts; Dehn invariants; whether the list of
     space-filling hexahedra is complete (open).
   sorry_count: 0

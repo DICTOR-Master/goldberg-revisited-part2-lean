@@ -42,8 +42,8 @@ theorem prismE_hull (S : Set Space) : prismE '' convexHull ℝ S = convexHull �
 
 set_option maxHeartbeats 4000000 in
 /-- the half of 5-XII, for any split rule -/
-theorem g6XV_gen {F : Set Space → Prop} (split : SplitRule F) {a h ζ : ℝ} (ha : 0 < a) (hh : 0 < h)
-    (hζ : 2 * a + h < ζ) (hQF : F (goldberg5XII a h)) : F (goldberg6XV a h ζ) := by
+theorem g6XV_gen {F G : Set Space → Prop} (split : SplitRule2 F G) {a h ζ : ℝ} (ha : 0 < a) (hh : 0 < h)
+    (hζ : 2 * a + h < ζ) (hQF : F (goldberg5XII a h)) : G (goldberg6XV a h ζ) := by
   have h3 := sqrt3_mul_self
   set κ := ζ - (3 * a + h) / 2 with hκ
   set c := (3 * a + h) / 2 with hc

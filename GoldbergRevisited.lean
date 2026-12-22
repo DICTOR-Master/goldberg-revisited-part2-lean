@@ -10,3 +10,4 @@ public import GoldbergRevisited.PentaColumns
 public import GoldbergRevisited.PentaControls
 public import GoldbergRevisited.HexaProp6
 public import GoldbergRevisited.HexaProp6Controls
+public import GoldbergRevisited.HexaFillCerts

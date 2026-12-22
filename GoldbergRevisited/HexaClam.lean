@@ -46,19 +46,22 @@ theorem fillsSpace_half {Q P : Set Space} (hQ : FillsSpace Q) (hPc : IsCompact P
     rw [hfσ]; linarith
 
 /-- a property of pieces that passes from `Q` to `P` when `P` and its image under a proper isometry fill `Q` -/
-def SplitRule (F : Set Space → Prop) : Prop :=
+def SplitRule2 (F G : Set Space → Prop) : Prop :=
   ∀ ⦃Q P : Set Space⦄, F Q → ∀ σ : Space ≃ᵃⁱ[ℝ] Space, idet σ = 1 → IsCompact P → Convex ℝ P → P ⊆ Q →
-    σ '' P ⊆ Q → Q ⊆ P ∪ σ '' P → Disjoint (interior P) (interior (σ '' P)) → F P
+    σ '' P ⊆ Q → Q ⊆ P ∪ σ '' P → Disjoint (interior P) (interior (σ '' P)) → G P
+
+/-- a split rule that keeps its property -/
+abbrev SplitRule (F : Set Space → Prop) : Prop := SplitRule2 F F
 
 theorem splitRule_fill : SplitRule FillsSpace := fun _ _ hQ σ _ => fillsSpace_of_split2 hQ σ
 
 theorem splitRule_direct : SplitRule FillsSpaceDirect := fun _ _ hQ σ h => fillsSpaceDirect_of_split2 hQ σ h
 
 /-- **`fillsSpace_half` for any split rule**, with a proper involution -/
-theorem half_gen {F : Set Space → Prop} (split : SplitRule F) {Q P : Set Space} (hQ : F Q) (hPc : IsCompact P)
+theorem half_gen {F G : Set Space → Prop} (split : SplitRule2 F G) {Q P : Set Space} (hQ : F Q) (hPc : IsCompact P)
     (hPv : Convex ℝ P) (σ : Space ≃ᵃⁱ[ℝ] Space) (hσ1 : idet σ = 1) {N : Space} (hN : N ≠ 0) (c : ℝ) (hPQ : P ⊆ Q)
     (hσQ : σ '' Q = Q) (hσσ : ∀ z, σ (σ z) = z) (hfσ : ∀ z, inner ℝ N (σ z) = 2 * c - inner ℝ N z)
-    (hPf : ∀ z ∈ P, inner ℝ N z ≤ c) (hclip : Q ∩ {z | inner ℝ N z ≤ c} ⊆ P) : F P := by
+    (hPf : ∀ z ∈ P, inner ℝ N z ≤ c) (hclip : Q ∩ {z | inner ℝ N z ≤ c} ⊆ P) : G P := by
   refine split hQ σ hσ1 hPc hPv hPQ ?_ ?_ ?_
   · rw [← hσQ]; exact image_mono hPQ
   · intro z hz
@@ -83,8 +86,8 @@ theorem idet_clamTurn : idet (isoR clamTurn clamTurn_ortho 0) = 1 := by
   rw [idet_isoR]; simp [rdet, clamTurn]
 
 /-- the half of the clam, for any split rule -/
-theorem g6XVII_gen {F : Set Space → Prop} (split : SplitRule F) (hQF : F goldberg6XVI) {t : ℝ} (ht : 0 < t) :
-    F (goldberg6XVII t) := by
+theorem g6XVII_gen {F G : Set Space → Prop} (split : SplitRule2 F G) (hQF : F goldberg6XVI) {t : ℝ} (ht : 0 < t) :
+    G (goldberg6XVII t) := by
   have ht2 : t + 2 ≠ 0 := by linarith
   set σ := isoR clamTurn clamTurn_ortho 0
   set N : Space := !₂[-1, -t, t]

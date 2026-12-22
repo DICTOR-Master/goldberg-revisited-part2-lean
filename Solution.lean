@@ -21,6 +21,7 @@ public import GoldbergRevisited.HexaCube
 public import GoldbergRevisited.HexaRhombo
 public import GoldbergRevisited.HexaMirror
 public import GoldbergRevisited.HexaProp6
+public import GoldbergRevisited.HexaFillCerts
 
 @[expose] public section
 
@@ -393,6 +394,28 @@ theorem cubeDiagonalPart_faces :
 theorem truncOctPart_edges :
     HexaCell.holds ⟨"§6", truncOctPart, 9, 0⟩ ∧ ¬ HexaCell.holds ⟨"§6", truncOctPart, 12, 0⟩ := by
   exact _root_.GoldbergRevisited.Prop6.truncOctPart_edges
+
+/-- **Goldberg's fractions** (Theorem 2): at the representatives of Table 4, `n` copies of each piece fill its parent,
+for every row of `hexaParents` -/
+theorem goldberg_fractions : ∀ r ∈ hexaParents, FilledBy r.2.1 r.2.2.1 r.2.2.2 := by
+  exact _root_.GoldbergRevisited.hexa_fractions
+
+/-- **6-XV is half of 5-XII**, for every member -/
+theorem goldberg6XV_half {a h ζ : ℝ} (ha : 0 < a) (hh : 0 < h) (hζ : 2 * a + h < ζ) :
+    FilledBy (goldberg6XV a h ζ) 2 (goldberg5XII a h) := by
+  exact _root_.GoldbergRevisited.g6XV_filled ha hh hζ
+
+/-- **6-XVII is half of the clam 6-XVI**, for every member -/
+theorem goldberg6XVII_half {t : ℝ} (ht : 0 < t) : FilledBy (goldberg6XVII t) 2 goldberg6XVI := by
+  exact _root_.GoldbergRevisited.g6XVII_filled ht
+
+/-- **6-XXI is a third of the seven-cube cluster** (1980; at `λ = 1`) -/
+theorem goldberg6XXI_third : FilledBy (goldberg6XXI 1) 3 sevenCubeCluster := by
+  exact _root_.GoldbergRevisited.g6XXI_fill
+
+/-- **§6: the five points are not 1/24 of the truncated octahedron** (their solid has volume `1`, not `32/24`) -/
+theorem truncOctPart_not_fraction : ¬ FilledBy truncOctPart 24 truncOct := by
+  exact _root_.GoldbergRevisited.truncOctPart_not_filled
 
 end Hexahedra
 

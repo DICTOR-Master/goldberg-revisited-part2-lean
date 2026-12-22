@@ -19,3 +19,8 @@ README.md and formalization.yaml.
 - Table 3, §3: the cuts k = X/m and k > X/m of the trapezoidal prism have 11 and 12 edges :: structure :: goldberg6III_cases :: at X, x₀, H, m = 3, 2, 2, 2 with k = 3/2 and k = 3
 - Table 3, §4: the five points named for a part of the four-part division of the cube span a tetrahedron :: structure :: cubeDiagonalPart_faces :: the points exactly as written (4 corners, 6 edges, 4 faces)
 - Table 3, §6: the five points named for a part of the truncated octahedron span a solid with 9 edges :: impossibility :: truncOctPart_edges :: the points exactly as written (9 edges, 5 vertices, 6 faces; 12 edges fails)
+- Theorem 2: Goldberg's fractions at the representatives of Table 4: n copies of each piece fill its parent exactly :: construction :: goldberg_fractions :: 20 entries, each parent the hull of its corners, exact volume from its face fans
+- Theorem 2: 6-XV is half of 5-XII, for every member :: construction :: goldberg6XV_half :: a, h > 0, zeta > 2a + h
+- Theorem 2: 6-XVII is half of the clam 6-XVI, for every member :: construction :: goldberg6XVII_half :: t > 0
+- Theorem 2: 6-XXI is a third of the seven-cube cluster :: construction :: goldberg6XXI_third :: lambda = 1; the cube [0, 2]^3 less a corner cube
+- Table 3, §6: the five points are not 1/24 of the truncated octahedron :: impossibility :: truncOctPart_not_fraction :: volume 1 against 32

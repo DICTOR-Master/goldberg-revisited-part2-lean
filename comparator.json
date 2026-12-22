@@ -67,7 +67,12 @@
     "GoldbergRevisited.Hexahedra.goldberg6XIV_edges",
     "GoldbergRevisited.Hexahedra.goldberg6III_cases",
     "GoldbergRevisited.Hexahedra.cubeDiagonalPart_faces",
-    "GoldbergRevisited.Hexahedra.truncOctPart_edges"
+    "GoldbergRevisited.Hexahedra.truncOctPart_edges",
+    "GoldbergRevisited.Hexahedra.goldberg_fractions",
+    "GoldbergRevisited.Hexahedra.goldberg6XV_half",
+    "GoldbergRevisited.Hexahedra.goldberg6XVII_half",
+    "GoldbergRevisited.Hexahedra.goldberg6XXI_third",
+    "GoldbergRevisited.Hexahedra.truncOctPart_not_fraction"
   ],
   "definition_names": [],
   "permitted_axioms": [
