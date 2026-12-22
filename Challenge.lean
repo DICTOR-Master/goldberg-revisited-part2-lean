@@ -20,6 +20,12 @@ below and in `GoldbergRevisited/Statement.lean`). 6-XX-0 is our reconstruction (
 6-XX-1 and 6-XX-2 are not included (no construction in the text). The definitions block also contains the Part I
 definitions (the pentahedra), unchanged, because the Part II proofs use the Part I library (5-XII is the parent of
 6-XV).
+
+**Version 2: the members reached by mirror arguments** (paper, Section 3). `goldberg6VIIIneg` (6-VIII with `a < -1`),
+`goldberg6XA`, `goldberg6XB`, `goldberg6XC` (6-X in the arcs `a > 1`, `a < -2`, `-2 < a < -1/2`) and `goldberg6XVIIneg`
+(6-XVII with `t < 0`) are the same cuts as their parent definitions, with the corners they have in those ranges; 6-XI
+with `m < 0` and 6-III-1 with `k < 0` keep their definitions. `goldberg6IIIWide` is the cut of the trapezoidal prism of
+6-III beyond its wide face (`k m ≥ X`). `fillsSpace_isometry_image` is the one lemma the mirror arguments use.
 -/
 
 namespace GoldbergRevisited
@@ -316,6 +322,56 @@ def goldberg6XXI (lam : ℝ) : Set Space :=
     !₂[5 * lam / 3 + 1 / 3, 5 * lam / 3 + 1 / 3, 5 * lam / 3 - 2 / 3],
     !₂[4 * lam / 3 - 1 / 3, 4 * lam / 3 + 2 / 3, 4 * lam / 3 - 1 / 3]}
 
+/-- Goldberg's 6-III cut beyond the wide face (1977 §3, named in the text, not in the table): the trapezoidal prism
+of `goldberg6III1` cut through its axis by the plane `x = k y` with `k m ≥ X`, the part `x ≥ k y` (12 edges for
+`k m > X`; for `k m = X` the plane passes through the diagonal of the wide face, two corners coincide and the piece
+has 11 edges) -/
+def goldberg6IIIWide (X x₀ H m k : ℝ) : Set Space :=
+  convexHull ℝ {!₂[x₀, -m, 0], !₂[-x₀, -m, 0], !₂[-X, -m, H], !₂[X, -m, H], !₂[x₀, x₀ / k, 0], !₂[-x₀, -(x₀ / k), 0],
+    !₂[-X, -(X / k), H], !₂[X, X / k, H]}
+
+/-- Goldberg's 6-VIII for `a < -1`: the same cut as `goldberg6VIII r s a` (first half-plane through
+`d = (1, a, -1 - a)`, the part from it to its turn by 120 degrees); for `a < -1` the half-planes meet other faces, and
+the corners are these (the corner formula of `goldberg6VIII` holds for `a > 0` only) -/
+def goldberg6VIIIneg (r s a : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[r, s, s], !₂[r + s / 2, r / 2 + s, 3 * s / 2],
+    !₂[(a * r + a * s / 2 + r / 2 - s / 2) / a, (a * r / 2 + a * s - r / 2 + s / 2) / a, 3 * s / 2],
+    !₂[r + s / 2, 3 * s / 2, r / 2 + s],
+    !₂[(a * r / 2 + a * s - r / 2 + s / 2) / a, 3 * s / 2, (a * r + a * s / 2 + r / 2 - s / 2) / a],
+    !₂[r / 2 + s, r / 2 + s, r / 2 + s]}
+
+/-- Goldberg's 6-X in the arc `a > 1`: the same cut as `goldberg6X r s a` (first half-plane through
+`d = (1, a, -1 - a)`, the part from it to its turn by 120 degrees), with the corners it has for `a > 1` -/
+def goldberg6XA (r s a : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[s, r, s], !₂[2 * s, r + s, r + s],
+    !₂[3 * s * (1 + a) / (1 + 2 * a), (2 * r + s + a * r + 2 * a * s) / (1 + 2 * a),
+      (r + 2 * s + 2 * a * r + a * s) / (1 + 2 * a)],
+    !₂[r + 2 * s, r + 2 * s, r + 2 * s],
+    !₂[(2 * r + s + a * r + 2 * a * s) / (1 + 2 * a), (r + 2 * s + 2 * a * r + a * s) / (1 + 2 * a),
+      3 * s * (1 + a) / (1 + 2 * a)]}
+
+/-- Goldberg's 6-X in the arc `a < -2`: the same cut as `goldberg6X r s a`, with the corners it has for `a < -2` -/
+def goldberg6XB (r s a : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[r, s, s], !₂[r + s, 2 * s, r + s],
+    !₂[(-r + s + a * r + 2 * a * s) / (1 + 2 * a), 3 * a * s / (1 + 2 * a),
+      (r - s + 2 * a * r + a * s) / (1 + 2 * a)],
+    !₂[r + 2 * s, r + 2 * s, r + 2 * s],
+    !₂[(r - s + 2 * a * r + a * s) / (1 + 2 * a), (-r + s + a * r + 2 * a * s) / (1 + 2 * a),
+      3 * a * s / (1 + 2 * a)]}
+
+/-- Goldberg's 6-X in the arc `-2 < a < -1/2`: the same cut as `goldberg6X r s a`, with the corners it has there -/
+def goldberg6XC (r s a : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[r, s, s], !₂[r + s, r + s, 2 * s],
+    !₂[(-r + s - 2 * a * r - a * s) / (1 - a), (r - s - a * r - 2 * a * s) / (1 - a), -(3 * a * s) / (1 - a)],
+    !₂[r + 2 * s, r + 2 * s, r + 2 * s],
+    !₂[(r - s - a * r - 2 * a * s) / (1 - a), -(3 * a * s) / (1 - a), (-r + s - 2 * a * r - a * s) / (1 - a)]}
+
+/-- Goldberg's 6-XVII for `t < 0`: the clam cut through its axis by the plane with normal `(1, t, -t)`, the part on
+the side of `(1, 0, 0)` (for `t < 0` the plane crosses the other two edges, and the corners are these) -/
+def goldberg6XVIIneg (t : ℝ) : Set Space :=
+  convexHull ℝ {!₂[1, 0, 0], !₂[0, 0, 0], !₂[-t / (2 - t), 1 / (2 - t), 0], !₂[0, 0, 1 / 2],
+    !₂[t / (2 - t), 0, 1 / (2 - t)], !₂[0, 1, 1]}
+
 -- END DEFINITIONS
 
 namespace Hexahedra
@@ -451,6 +507,53 @@ theorem goldberg6XX0_fillsSpace (lam : ℝ) (hl : 0 < lam) :
 /-- **6-XXI (1980) fills space** -/
 theorem goldberg6XXI_fillsSpace (lam : ℝ) (hl : 0 < lam) :
     FillsSpace (goldberg6XXI lam) := by
+  sorry
+
+/-- **the one lemma of the mirror arguments**: an isometric image (mirrors included) of a space-filler fills space -/
+theorem fillsSpace_isometry_image (g : Space ≃ᵃⁱ[ℝ] Space) (P : Set Space) (hP : FillsSpace P) :
+    FillsSpace (g '' P) := by
+  sorry
+
+/-- **6-III-1 with `k < 0` fills space** (the mirror image of the member `-k`) -/
+theorem goldberg6III1_fillsSpace_neg (X x₀ H m k : ℝ) (hx : 0 < x₀) (hX : x₀ < X) (hH : 0 < H) (hm : 0 < m)
+    (hk : k < 0) (hkm : -x₀ < k * m) :
+    FillsSpace (goldberg6III1 X x₀ H m k) := by
+  sorry
+
+/-- **the cuts of 6-III beyond the wide face (`k m ≥ X`) fill space** -/
+theorem goldberg6IIIWide_fillsSpace (X x₀ H m k : ℝ) (hx : 0 < x₀) (hX : x₀ < X) (hH : 0 < H) (hm : 0 < m)
+    (hk : X ≤ k * m) :
+    FillsSpace (goldberg6IIIWide X x₀ H m k) := by
+  sorry
+
+/-- **6-VIII with `a < -1` fills space** (the mirror image of the member `-1 - a`) -/
+theorem goldberg6VIIIneg_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : a < -1) :
+    FillsSpace (goldberg6VIIIneg r s a) := by
+  sorry
+
+/-- **6-X with `a > 1` fills space** (the mirror image of the member `1 / a`) -/
+theorem goldberg6XA_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : 1 < a) :
+    FillsSpace (goldberg6XA r s a) := by
+  sorry
+
+/-- **6-X with `a < -2` fills space** (a turn of the member `-1 / (1 + a)` about the 3-fold axis) -/
+theorem goldberg6XB_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : a < -2) :
+    FillsSpace (goldberg6XB r s a) := by
+  sorry
+
+/-- **6-X with `-2 < a < -1/2` fills space** (the mirror image of the member `-1 - a`) -/
+theorem goldberg6XC_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha0 : -2 < a) (ha1 : a < -1 / 2) :
+    FillsSpace (goldberg6XC r s a) := by
+  sorry
+
+/-- **6-XI with `-1 < m < 0` fills space** (the mirror image of the member `-m`) -/
+theorem goldberg6XI_fillsSpace_neg (m : ℝ) (hm0 : -1 < m) (hm1 : m < 0) :
+    FillsSpace (goldberg6XI m) := by
+  sorry
+
+/-- **6-XVII with `t < 0` fills space** (the mirror image of the member `-t`) -/
+theorem goldberg6XVIIneg_fillsSpace (t : ℝ) (ht : t < 0) :
+    FillsSpace (goldberg6XVIIneg t) := by
   sorry
 
 end Hexahedra

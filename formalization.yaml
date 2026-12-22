@@ -28,8 +28,14 @@ project:
     the sectors of the cutting planes, with enough volume); and a half
     lemma for pieces cut off by a plane that an involutive symmetry of the
     parent reverses. The definitions and library of DICTO's Part I entry
-    (paper #129, the pentahedra) are carried over unchanged. This
-    formalises Theorem 1 of DICTO's paper #134.
+    (paper #129, the pentahedra) are carried over unchanged. Version 2 adds
+    the members reached by the mirror arguments of the paper's Section 3
+    (6-VIII with a < -1, 6-XI with m < 0, 6-XVII with t < 0, 6-III-1 with
+    k < 0, 6-X in the arcs outside -1/2 < a < 1), each from its partner by
+    one lemma (an isometric image, mirrors included, of a space-filler fills
+    space) and explicit coordinates, and the cuts k m >= X of 6-III beyond
+    the wide face, by the half-turn route of 6-III-1. This formalises
+    Theorem 1 of DICTO's paper #134 and the mirror arguments of its Section 3.
   authors:
     - "DICTO"
   license: "Apache-2.0"
@@ -50,10 +56,10 @@ sources:
     relationship: "formalizes"
     note: >-
       Theorem 1 (all twenty-six rebuilt entries, for the ranges and routes
-      of its Table 2) is formalised. Not
+      of its Table 2) is formalised, and so are the members reached by the
+      mirror arguments of Section 3 and the cuts k >= X/m of 6-III. Not
       formalised: that directly congruent copies suffice (Proposition 6,
-      exact certificates for one member of each family); the members reached
-      only by the mirror arguments of Section 3; Goldberg's fractions and
+      exact certificates for one member of each family); Goldberg's fractions and
       edge counts, the check of his table and text (Theorem 2), the
       sixteen-faced solid as printed (Proposition 4), the parts of the
       sixteen-faced cell (Proposition 3, except the congruence
@@ -154,13 +160,22 @@ status:
     goldberg6XVII_fillsSpace, goldberg6XVIII_fillsSpace,
     goldberg6XIX_fillsSpace, goldberg6XX_fillsSpace,
     goldberg6XX0_fillsSpace, goldberg6XXI_fillsSpace; namespace
-    GoldbergRevisited.Hexahedra). Not formalised: tilings by directly
-    congruent copies only; the members reached only by mirror arguments
-    (6-VIII with a < -1, 6-XI with m < 0, 6-XVII with t < 0) and the cuts
-    k >= X/m of 6-III; also, not discussed in the paper: 6-III-1 with k < 0
-    (mirror images), the 6-X cuts in the other arcs between mirror planes
-    (mirror images) and the 6-XV cuts meeting the line of CF below C
-    (zeta < 2a), which also halve 5-XII into hexahedra; 6-XX-1 and 6-XX-2; Goldberg's fractions and edge
+    GoldbergRevisited.Hexahedra). Also formalised (version 2): the one lemma
+    of the mirror arguments, fillsSpace_isometry_image (an isometric image,
+    mirrors included, of a space-filler fills space), and the members it
+    reaches: goldberg6VIIIneg_fillsSpace (6-VIII, a < -1),
+    goldberg6XI_fillsSpace_neg (6-XI, -1 < m < 0), goldberg6XVIIneg_fillsSpace
+    (6-XVII, t < 0), goldberg6III1_fillsSpace_neg (6-III-1, k < 0,
+    -x0 < k m), goldberg6XA_fillsSpace, goldberg6XB_fillsSpace and
+    goldberg6XC_fillsSpace (6-X with a > 1, a < -2, -2 < a < -1/2); and
+    goldberg6IIIWide_fillsSpace (the cuts of 6-III beyond the wide face,
+    k m >= X). Not formalised: tilings by directly congruent copies only;
+    the 6-X cuts exactly at the mirror positions a = 1, -1/2, -2 (the open
+    ranges are Goldberg's, as for the stated members); the 6-VIII cut
+    positions -1 <= a <= 0, which the paper does not claim as members; not
+    discussed in the paper: the 6-XV
+    cuts meeting the line of CF below C (zeta < 2a), which also halve 5-XII
+    into hexahedra; 6-XX-1 and 6-XX-2; Goldberg's fractions and edge
     counts; the corrections of his table and text; Dehn invariants; whether
     the list of space-filling hexahedra is complete (open).
   sorry_count: 0
@@ -203,11 +218,19 @@ fidelity:
     of the paper (Goldberg's open ranges where he gives them; 6-III-1 also
     at k = 0, 6-XI also at m = 0, where it is congruent to 6-IX), and the 11-edge members
     6-II-0, 6-III-0, 6-IV-0 and 6-V-0 are stated as their own entries. (2)
-    6-VIII is stated for a > 0 only: the members with a < -1 are mirror
-    images of stated members (coordinate exchanges are symmetries of the
-    rhombohedron), argued in the paper and not stated in Lean; likewise
-    6-XI with m < 0 and 6-XVII with t < 0. The range -1/2 < a < 1 of 6-X is
-    the arc of cut positions between two mirror planes. (3) 6-XX-0 is our
+    goldberg6VIII is stated for a > 0; its corner formula does not give the
+    cut for a < -1 (control ctrl_6VIII_formula_neg), so the members with
+    a < -1 are the separate definition goldberg6VIIIneg (the same cut, with
+    the corners it has there), proved as the mirror x <-> y of the member
+    -1 - a; likewise goldberg6XVIIneg (t < 0, mirror y <-> z of the member
+    -t) and goldberg6XA, goldberg6XB, goldberg6XC for 6-X in the arcs a > 1,
+    a < -2, -2 < a < -1/2 (the mirror x <-> z of the member 1/a, the turn
+    (x, y, z) -> (y, z, x) of the member -1/(1 + a), the mirror x <-> y of
+    the member -1 - a); 6-XI with -1 < m < 0 and 6-III-1 with k < 0 keep
+    the corner formulas of goldberg6XI and goldberg6III1. The range
+    -1/2 < a < 1 of 6-X is the arc of cut positions between two mirror
+    planes. The cuts of 6-III beyond the wide face are goldberg6IIIWide
+    (k m >= X; at k m = X two of its eight corners coincide). (3) 6-XX-0 is our
     reconstruction (6-XX scaled by lam > 0 along its right-angle edge; lam = 1
     is 6-XX), not Goldberg's construction. The entries are not claimed
     pairwise distinct: besides the cases above, 6-XIII and 6-XIV are mirror
@@ -230,10 +253,15 @@ review:
     diag(1, 2, 1) is not an isometry; the prism lemmas with heights out of
     order; the cube [0, 1/2]^3 under Z^3 does not cover space; the hexagon
     lattice inequality with a wrong sign; the 6-XII sector inequality and the
-    bisecting-plane inequality at points outside; outside the repository, on the release
-    commit: two altered copies of the entry are rejected by the comparator
-    (the 6-XI hypothesis m < 1 changed to m < 2; a corner of goldberg6VI
-    moved), and six Lean files that must fail do fail. The paper has not had human peer review.
+    bisecting-plane inequality at points outside; the corner formula of
+    goldberg6VIII leaves the cube at a = -3 (ctrl_6VIII_formula_neg).
+    Outside the repository, on the release commit: altered copies of the
+    entry are rejected by the comparator (the 6-XI hypothesis m < 1 changed
+    to m < 2; a corner of goldberg6VI moved; the 6-VIII hypothesis a < -1
+    changed to a < 0; a corner of goldberg6XVIIneg moved), and the Lean
+    files that must fail do fail (among them the 6-VIII identification with
+    the partner a in place of -1 - a, and the wide cut with x0 <= k m in
+    place of X <= k m). The paper has not had human peer review.
 
 alignment:
   namespace: "GoldbergRevisited.Hexahedra"
@@ -288,6 +316,42 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Every stretch lam > 0 along the 3-fold axis."
+
+    - source: "#134 Section 3, the one lemma of the mirror arguments"
+      lean: "GoldbergRevisited.Hexahedra.fillsSpace_isometry_image"
+      module: "Challenge"
+      status: "proved"
+      note: "An isometric image, mirrors included, of a space-filler fills space (library fillsSpace_image)."
+    - source: "#134 Section 3, 6-VIII with a < -1"
+      lean: "GoldbergRevisited.Hexahedra.goldberg6VIIIneg_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "The mirror x <-> y of the member -1 - a."
+    - source: "#134 Section 3, 6-XI with m < 0"
+      lean: "GoldbergRevisited.Hexahedra.goldberg6XI_fillsSpace_neg"
+      module: "Challenge"
+      status: "proved"
+      note: "-1 < m < 0; the mirror x <-> y of the member -m."
+    - source: "#134 Section 3, 6-XVII with t < 0"
+      lean: "GoldbergRevisited.Hexahedra.goldberg6XVIIneg_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "The mirror y <-> z of the member -t."
+    - source: "#134 Section 3, 6-X in the other arcs"
+      lean: "GoldbergRevisited.Hexahedra.goldberg6XA_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "With goldberg6XB_fillsSpace and goldberg6XC_fillsSpace: a > 1, a < -2, -2 < a < -1/2."
+    - source: "6-III-1 with k < 0 (mirror images)"
+      lean: "GoldbergRevisited.Hexahedra.goldberg6III1_fillsSpace_neg"
+      module: "Challenge"
+      status: "proved"
+      note: "-x0 < k m < 0; the mirror y -> -y of the member -k."
+    - source: "#134 Sections 3 and 4, the cuts k >= X/m of 6-III"
+      lean: "GoldbergRevisited.Hexahedra.goldberg6IIIWide_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "Beyond the wide face; the half-turn route of 6-III-1 with the lateral direction along y."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

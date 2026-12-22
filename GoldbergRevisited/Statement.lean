@@ -175,6 +175,11 @@ whose countably many isometric copies cover space, have pairwise disjoint interi
 * `goldberg6XXI lam` (6-XXI, frustum of a rhombic pyramid; 1980, Fig. 4): the cube of edge 2 less a corner cube
   (seven unit cubes), compressed or expanded by the factor `lam` along its 3-fold axis `x = y = z`, cut by three
   half-planes through the axis and edges; one of the three parts.
+* Version 2, the members reached by mirror arguments (paper, Section 3), each the same cut as its parent definition
+  with the corners it has in its range: `goldberg6VIIIneg r s a` (6-VIII, `a < -1`), `goldberg6XA r s a`,
+  `goldberg6XB r s a`, `goldberg6XC r s a` (6-X in the arcs `a > 1`, `a < -2`, `-2 < a < -1/2`),
+  `goldberg6XVIIneg t` (6-XVII, `t < 0`); and `goldberg6IIIWide X x₀ H m k`, the cut `x = k y` of the trapezoidal
+  prism of 6-III beyond its wide face (`k m ≥ X`; 1977 §3, named in the text, not drawn in the table).
 -/
 
 namespace GoldbergRevisited
@@ -470,5 +475,55 @@ def goldberg6XXI (lam : ℝ) : Set Space :=
     !₂[4 * lam / 3 + 2 / 3, 4 * lam / 3 - 1 / 3, 4 * lam / 3 - 1 / 3],
     !₂[5 * lam / 3 + 1 / 3, 5 * lam / 3 + 1 / 3, 5 * lam / 3 - 2 / 3],
     !₂[4 * lam / 3 - 1 / 3, 4 * lam / 3 + 2 / 3, 4 * lam / 3 - 1 / 3]}
+
+/-- Goldberg's 6-III cut beyond the wide face (1977 §3, named in the text, not in the table): the trapezoidal prism
+of `goldberg6III1` cut through its axis by the plane `x = k y` with `k m ≥ X`, the part `x ≥ k y` (12 edges for
+`k m > X`; for `k m = X` the plane passes through the diagonal of the wide face, two corners coincide and the piece
+has 11 edges) -/
+def goldberg6IIIWide (X x₀ H m k : ℝ) : Set Space :=
+  convexHull ℝ {!₂[x₀, -m, 0], !₂[-x₀, -m, 0], !₂[-X, -m, H], !₂[X, -m, H], !₂[x₀, x₀ / k, 0], !₂[-x₀, -(x₀ / k), 0],
+    !₂[-X, -(X / k), H], !₂[X, X / k, H]}
+
+/-- Goldberg's 6-VIII for `a < -1`: the same cut as `goldberg6VIII r s a` (first half-plane through
+`d = (1, a, -1 - a)`, the part from it to its turn by 120 degrees); for `a < -1` the half-planes meet other faces, and
+the corners are these (the corner formula of `goldberg6VIII` holds for `a > 0` only) -/
+def goldberg6VIIIneg (r s a : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[r, s, s], !₂[r + s / 2, r / 2 + s, 3 * s / 2],
+    !₂[(a * r + a * s / 2 + r / 2 - s / 2) / a, (a * r / 2 + a * s - r / 2 + s / 2) / a, 3 * s / 2],
+    !₂[r + s / 2, 3 * s / 2, r / 2 + s],
+    !₂[(a * r / 2 + a * s - r / 2 + s / 2) / a, 3 * s / 2, (a * r + a * s / 2 + r / 2 - s / 2) / a],
+    !₂[r / 2 + s, r / 2 + s, r / 2 + s]}
+
+/-- Goldberg's 6-X in the arc `a > 1`: the same cut as `goldberg6X r s a` (first half-plane through
+`d = (1, a, -1 - a)`, the part from it to its turn by 120 degrees), with the corners it has for `a > 1` -/
+def goldberg6XA (r s a : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[s, r, s], !₂[2 * s, r + s, r + s],
+    !₂[3 * s * (1 + a) / (1 + 2 * a), (2 * r + s + a * r + 2 * a * s) / (1 + 2 * a),
+      (r + 2 * s + 2 * a * r + a * s) / (1 + 2 * a)],
+    !₂[r + 2 * s, r + 2 * s, r + 2 * s],
+    !₂[(2 * r + s + a * r + 2 * a * s) / (1 + 2 * a), (r + 2 * s + 2 * a * r + a * s) / (1 + 2 * a),
+      3 * s * (1 + a) / (1 + 2 * a)]}
+
+/-- Goldberg's 6-X in the arc `a < -2`: the same cut as `goldberg6X r s a`, with the corners it has for `a < -2` -/
+def goldberg6XB (r s a : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[r, s, s], !₂[r + s, 2 * s, r + s],
+    !₂[(-r + s + a * r + 2 * a * s) / (1 + 2 * a), 3 * a * s / (1 + 2 * a),
+      (r - s + 2 * a * r + a * s) / (1 + 2 * a)],
+    !₂[r + 2 * s, r + 2 * s, r + 2 * s],
+    !₂[(r - s + 2 * a * r + a * s) / (1 + 2 * a), (-r + s + a * r + 2 * a * s) / (1 + 2 * a),
+      3 * a * s / (1 + 2 * a)]}
+
+/-- Goldberg's 6-X in the arc `-2 < a < -1/2`: the same cut as `goldberg6X r s a`, with the corners it has there -/
+def goldberg6XC (r s a : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[r, s, s], !₂[r + s, r + s, 2 * s],
+    !₂[(-r + s - 2 * a * r - a * s) / (1 - a), (r - s - a * r - 2 * a * s) / (1 - a), -(3 * a * s) / (1 - a)],
+    !₂[r + 2 * s, r + 2 * s, r + 2 * s],
+    !₂[(r - s - a * r - 2 * a * s) / (1 - a), -(3 * a * s) / (1 - a), (-r + s - 2 * a * r - a * s) / (1 - a)]}
+
+/-- Goldberg's 6-XVII for `t < 0`: the clam cut through its axis by the plane with normal `(1, t, -t)`, the part on
+the side of `(1, 0, 0)` (for `t < 0` the plane crosses the other two edges, and the corners are these) -/
+def goldberg6XVIIneg (t : ℝ) : Set Space :=
+  convexHull ℝ {!₂[1, 0, 0], !₂[0, 0, 0], !₂[-t / (2 - t), 1 / (2 - t), 0], !₂[0, 0, 1 / 2],
+    !₂[t / (2 - t), 0, 1 / (2 - t)], !₂[0, 1, 1]}
 
 end GoldbergRevisited

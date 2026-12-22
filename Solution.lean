@@ -19,6 +19,7 @@ public import GoldbergRevisited.HexaTriPrism
 public import GoldbergRevisited.HexaColumn
 public import GoldbergRevisited.HexaCube
 public import GoldbergRevisited.HexaRhombo
+public import GoldbergRevisited.HexaMirror
 
 @[expose] public section
 
@@ -38,6 +39,12 @@ below and in `GoldbergRevisited/Statement.lean`). 6-XX-0 is our reconstruction (
 6-XX-1 and 6-XX-2 are not included (no construction in the text). The definitions block also contains the Part I
 definitions (the pentahedra), unchanged, because the Part II proofs use the Part I library (5-XII is the parent of
 6-XV).
+
+**Version 2: the members reached by mirror arguments** (paper, Section 3). `goldberg6VIIIneg` (6-VIII with `a < -1`),
+`goldberg6XA`, `goldberg6XB`, `goldberg6XC` (6-X in the arcs `a > 1`, `a < -2`, `-2 < a < -1/2`) and `goldberg6XVIIneg`
+(6-XVII with `t < 0`) are the same cuts as their parent definitions, with the corners they have in those ranges; 6-XI
+with `m < 0` and 6-III-1 with `k < 0` keep their definitions. `goldberg6IIIWide` is the cut of the trapezoidal prism of
+6-III beyond its wide face (`k m ≥ X`). `fillsSpace_isometry_image` is the one lemma the mirror arguments use.
 -/
 
 namespace GoldbergRevisited
@@ -178,6 +185,53 @@ theorem goldberg6XX0_fillsSpace (lam : ℝ) (hl : 0 < lam) :
 theorem goldberg6XXI_fillsSpace (lam : ℝ) (hl : 0 < lam) :
     FillsSpace (goldberg6XXI lam) := by
   apply _root_.GoldbergRevisited.goldberg6XXI_fillsSpace <;> assumption
+
+/-- **the one lemma of the mirror arguments**: an isometric image (mirrors included) of a space-filler fills space -/
+theorem fillsSpace_isometry_image (g : Space ≃ᵃⁱ[ℝ] Space) (P : Set Space) (hP : FillsSpace P) :
+    FillsSpace (g '' P) := by
+  exact _root_.GoldbergRevisited.fillsSpace_image g hP
+
+/-- **6-III-1 with `k < 0` fills space** (the mirror image of the member `-k`) -/
+theorem goldberg6III1_fillsSpace_neg (X x₀ H m k : ℝ) (hx : 0 < x₀) (hX : x₀ < X) (hH : 0 < H) (hm : 0 < m)
+    (hk : k < 0) (hkm : -x₀ < k * m) :
+    FillsSpace (goldberg6III1 X x₀ H m k) := by
+  exact _root_.GoldbergRevisited.goldberg6III1_neg_fillsSpace X x₀ H m k hx hX hH hm hk hkm
+
+/-- **the cuts of 6-III beyond the wide face (`k m ≥ X`) fill space** -/
+theorem goldberg6IIIWide_fillsSpace (X x₀ H m k : ℝ) (hx : 0 < x₀) (hX : x₀ < X) (hH : 0 < H) (hm : 0 < m)
+    (hk : X ≤ k * m) :
+    FillsSpace (goldberg6IIIWide X x₀ H m k) := by
+  exact _root_.GoldbergRevisited.goldberg6IIIWide_fillsSpace X x₀ H m k hx hX hH hm hk
+
+/-- **6-VIII with `a < -1` fills space** (the mirror image of the member `-1 - a`) -/
+theorem goldberg6VIIIneg_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : a < -1) :
+    FillsSpace (goldberg6VIIIneg r s a) := by
+  exact _root_.GoldbergRevisited.goldberg6VIIIneg_fillsSpace h1 h2 ha
+
+/-- **6-X with `a > 1` fills space** (the mirror image of the member `1 / a`) -/
+theorem goldberg6XA_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : 1 < a) :
+    FillsSpace (goldberg6XA r s a) := by
+  exact _root_.GoldbergRevisited.goldberg6XA_fillsSpace h1 h2 ha
+
+/-- **6-X with `a < -2` fills space** (a turn of the member `-1 / (1 + a)` about the 3-fold axis) -/
+theorem goldberg6XB_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : a < -2) :
+    FillsSpace (goldberg6XB r s a) := by
+  exact _root_.GoldbergRevisited.goldberg6XB_fillsSpace h1 h2 ha
+
+/-- **6-X with `-2 < a < -1/2` fills space** (the mirror image of the member `-1 - a`) -/
+theorem goldberg6XC_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha0 : -2 < a) (ha1 : a < -1 / 2) :
+    FillsSpace (goldberg6XC r s a) := by
+  exact _root_.GoldbergRevisited.goldberg6XC_fillsSpace h1 h2 ha0 ha1
+
+/-- **6-XI with `-1 < m < 0` fills space** (the mirror image of the member `-m`) -/
+theorem goldberg6XI_fillsSpace_neg (m : ℝ) (hm0 : -1 < m) (hm1 : m < 0) :
+    FillsSpace (goldberg6XI m) := by
+  exact _root_.GoldbergRevisited.goldberg6XI_neg_fillsSpace hm0 hm1
+
+/-- **6-XVII with `t < 0` fills space** (the mirror image of the member `-t`) -/
+theorem goldberg6XVIIneg_fillsSpace (t : ℝ) (ht : t < 0) :
+    FillsSpace (goldberg6XVIIneg t) := by
+  exact _root_.GoldbergRevisited.goldberg6XVIIneg_fillsSpace ht
 
 end Hexahedra
 

@@ -20,6 +20,12 @@ non-empty interior, countably many isometric copies, cover, pairwise disjoint in
 Goldberg's hexahedra fill space (sources in the paper, Section 7). Question answered: does each rebuilt entry of
 Goldberg's hexahedra table fill space, for all parameters in the stated ranges? Yes.
 
+**Version 2** adds the members reached by the mirror arguments of the paper's Section 3 (6-VIII with `a < −1`, 6-XI
+with `m < 0`, 6-XVII with `t < 0`, 6-III-1 with `k < 0`, 6-X in the arcs outside `−1/2 < a < 1`), each proved from its
+partner by one lemma, `fillsSpace_isometry_image` (an isometric image, mirrors included, of a space-filler fills
+space), and an identification of corners in explicit coordinates; and the cuts `k ≥ X/m` of 6-III beyond the wide face,
+proved by the half-turn route of 6-III-1 (nine further compared theorems, 35 in all).
+
 This entry extends DICTO's Part I entry ([goldberg-revisited-lean](https://github.com/DICTOR-Master/goldberg-revisited-lean),
 paper #129, registered on Palomar as PALOMAR-2026-12-06-000062): the library and the definitions of Part I are carried
 over unchanged, and the Part II definitions follow them in the same definitions block.
@@ -52,8 +58,9 @@ theorem goldberg6XV_fillsSpace (a h ζ : ℝ) (ha : 0 < a) (hh : 0 < h) (hζ : 2
     FillsSpace (goldberg6XV a h ζ)
 ```
 
-26 compared theorems (namespace `GoldbergRevisited.Hexahedra`): one `FillsSpace` statement for each rebuilt entry,
-for all parameters in the stated ranges. The entries are not claimed pairwise distinct: for example 6-XX-0 at `λ = 1`
+35 compared theorems (namespace `GoldbergRevisited.Hexahedra`): one `FillsSpace` statement for each rebuilt entry,
+for all parameters in the stated ranges (26), the lemma `fillsSpace_isometry_image`, and eight statements for the
+mirrored members and the cuts of 6-III beyond the wide face. The entries are not claimed pairwise distinct: for example 6-XX-0 at `λ = 1`
 is 6-XX, 6-XI at `m = 0` is congruent to 6-IX, 6-XIII and 6-XIV are mirror images of members of 6-VII and 6-VIII, and
 6-IV-1 with `α = β = 0`, `t = 2` is 6-V-1 with `α = β = 0`, `t = 1`; within a family, different parameter values can
 give similar pieces (`(p, q, s)` and `(2p, 2q, s)` in 6-II-0).
@@ -88,17 +95,23 @@ give similar pieces (`(p, q, s)` and `(2p, 2q, s)` in 6-II-0).
 | 6-XX (and 6-XX-0-s, the same piece) | `goldberg6XX_fillsSpace` | none |
 | 6-XX-0 (our reconstruction) | `goldberg6XX0_fillsSpace` | scale `λ > 0` along `y` (`λ = 1` gives 6-XX) |
 | 6-XXI (1980) | `goldberg6XXI_fillsSpace` | stretch `λ > 0` along `x = y = z` |
+| Section 3: the one lemma of the mirror arguments | `fillsSpace_isometry_image` | any isometry `g`, any space-filler `P` |
+| Section 3: 6-VIII, `a < −1` | `goldberg6VIIIneg_fillsSpace` | `r, s` as 6-VII; `a < −1`; the mirror `x ↔ y` of the member `−1 − a` |
+| Section 3: 6-XI, `m < 0` | `goldberg6XI_fillsSpace_neg` | `−1 < m < 0`; the mirror `x ↔ y` of the member `−m` |
+| Section 3: 6-XVII, `t < 0` | `goldberg6XVIIneg_fillsSpace` | `t < 0`; the mirror `y ↔ z` of the member `−t` |
+| 6-III-1, `k < 0` (mirror images) | `goldberg6III1_fillsSpace_neg` | `0 < x₀ < X`, `H, m > 0`, `−x₀ < km < 0`; the mirror `y ↦ −y` of the member `−k` |
+| Section 3: 6-X in the other arcs | `goldberg6XA_fillsSpace`, `goldberg6XB_fillsSpace`, `goldberg6XC_fillsSpace` | `a > 1` (mirror `x ↔ z` of the member `1/a`), `a < −2` (turn `(x, y, z) ↦ (y, z, x)` of the member `−1/(1 + a)`), `−2 < a < −1/2` (mirror `x ↔ y` of the member `−1 − a`) |
+| Sections 3, 4: 6-III cut beyond the wide face | `goldberg6IIIWide_fillsSpace` | `0 < x₀ < X`, `H, m > 0`, `km ≥ X` (at `km = X` 11 edges) |
 
 Not stated in Lean (paper, Section 5): that directly congruent copies suffice (`FillsSpace` allows reflections; the
-paper proves direct-copy tilings for one member of each family by exact certificates, Proposition 6); the members
-reached only by the mirror arguments of the paper's Section 3 (6-VIII with `a < −1`, 6-XI with `m < 0`, 6-XVII with
-`t < 0`) and the cuts `k ≥ X/m` of 6-III; Goldberg's fractions and edge counts, Theorem 2 (the table and the text
+paper proves direct-copy tilings for one member of each family by exact certificates, Proposition 6); Goldberg's fractions and edge counts, Theorem 2 (the table and the text
 checked), Proposition 4 (the sixteen-faced solid as printed does not fill space) and Corollary 5 (the TRD hexahedron is
 6-II-0), which rest on exact computation outside Lean; the Dehn invariants.
 
-Also not stated, and not discussed in the paper: 6-III-1 with `k < 0` (mirror images under `y ↦ −y` of stated
-members); the 6-X cuts in the other arcs between mirror planes (mirror images of stated members); the 6-XV cuts meeting
-the line of `CF` below `C` (`ζ < 2a`), which also halve 5-XII into hexahedra.
+Also not stated: the 6-X cuts exactly at the mirror positions `a = 1, −1/2, −2` (the open ranges are Goldberg's, as
+for the stated members); the 6-VIII cut positions `−1 ≤ a ≤ 0`, which the paper does not claim as members; and, not
+discussed in the paper, the 6-XV cuts meeting the line of `CF` below `C` (`ζ < 2a`), which also halve 5-XII into
+hexahedra.
 
 ## Proof account
 
@@ -106,7 +119,7 @@ The proofs are in the library `GoldbergRevisited`, which holds Part I's modules 
 `Hexa*`:
 
 * `Statement` holds every definition of `Challenge.lean`, its whole definitions block copied verbatim (Part I's block,
-  then the 26 Part II piece definitions); `scripts/compare_statements.py` checks this.
+  then the 32 Part II piece definitions); `scripts/compare_statements.py` checks this.
 * From Part I: exact certificates checked by Lean's kernel (`Cert.tiles`), conjugation of a certificate by a linear map
   commuting with the linear parts of its motions (`Cert.tiles_conj`), here with `diag(p, q, sp)`, the circulant map and
   `diag(1, λ, 1)`; the split lemma; truncated triangular prisms.
@@ -170,6 +183,20 @@ The route of each theorem:
 * 6-XXI (`HexaXXI`): certificate for `λ = 1`, carried by the stretch along `x = y = z`, the circulant map
   `iiiMap ((λ + 2)/3) ((λ − 1)/3)` (`Cert.tiles_conj`).
 
+* The mirrored members (`HexaMirror`): `fillsSpace_image` (`Transfer`) carries a tiling by an isometry; each member
+  is identified, corner by corner in exact coordinates, with the image of its partner: 6-XI with `m < 0`
+  (`goldberg6XI_neg_eq`, mirror `x ↔ y`, partner `−m`), 6-XVII with `t < 0` (`goldberg6XVIIneg_eq`, mirror `y ↔ z`,
+  partner `−t`), 6-III-1 with `k < 0` (`goldberg6III1_neg_eq`, mirror `y ↦ −y`, partner `−k`), 6-VIII with `a < −1`
+  (`goldberg6VIIIneg_eq`, mirror `x ↔ y`, partner `−1 − a`), 6-X with `a > 1`, `a < −2`, `−2 < a < −1/2`
+  (`goldberg6XA_eq`, `goldberg6XB_eq`, `goldberg6XC_eq`: mirror `x ↔ z` with partner `1/a`, the turn about the 3-fold
+  axis with partner `−1/(1 + a)`, mirror `x ↔ y` with partner `−1 − a`). The corner formulas of `goldberg6VIII`,
+  `goldberg6X` and `goldberg6XVII` do not give the cut outside their ranges (control `ctrl_6VIII_formula_neg`), so
+  these members have their own definitions; 6-XI and 6-III-1 keep theirs.
+* 6-III beyond the wide face (`HexaMirror`, `goldberg6IIIWide_fillsSpace`): the piece `x ≥ k y` with `k m ≥ X` is the
+  truncated prism along `y` over the trapezoid in the plane `y = 0`, between `y = −m` and `y = x/k` (`g6IIIW_eq`); the
+  half-turn about the `z`-axis carries it onto the part between `y = x/k` and `y = m`, and the two make the
+  trapezoidal prism, which fills space by `g6III_prism` (`g6IIIW_full`, `g6IIIW_half`, by `pr_stack2_fillsSpace`).
+
 `Solution.lean` restates each theorem of `Challenge.lean` word for word and proves it from the library.
 
 ## Why it is of interest
@@ -184,11 +211,11 @@ The route of each theorem:
 
 ## Files
 
-- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 26 compared theorems; read
+- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 35 compared theorems; read
   this first.
 - `Solution.lean`: the same definitions and statements with proofs.
 - `GoldbergRevisited/`: the proof library (see the proof account).
-- `comparator.json`: the 26 compared theorems and the permitted axioms.
+- `comparator.json`: the 35 compared theorems and the permitted axioms.
 - `formalization.yaml`: metadata (v0.4).
 - `scripts/`: `check-lean-sources.py`, `verify-comparator.sh`, `validate-formalization.rb` (Palomar template),
   `compare_statements.py` (the one definitions block), `gen_certs.py` and `hexa_certs.py` (certificate generators; read
@@ -213,10 +240,12 @@ claims are rejected: a corner of 6-VI moved outside the cube (the separation che
 conjugate of a quarter-turn by `diag(1, 2, 1)` is not an isometry, the prism lemmas with heights out of order, the cube
 `[0, 1/2]³` under `ℤ³` (the volume hypothesis of `lattice_cover` cannot be dropped), the hexagon lattice inequality
 with a wrong sign, the sector inequality of 6-XII at a point outside the sector, and the bisecting-plane inequality of
-the body-centred cubic lattice at a point outside the truncated octahedron. Controls run outside the repository on the release commit (not part of the build): two altered copies of the entry
-are rejected by the comparator (the hypothesis `m < 1` of the 6-XI statement changed to `m < 2`: "theorem statement do
-not match"; a corner of the definition `goldberg6VI` moved: "Const does not match"), and six Lean files that must fail
-do fail (listed in the submission note).
+the body-centred cubic lattice at a point outside the truncated octahedron; in `HexaMirror`, the corner formula of
+`goldberg6VIII` leaves the cube at `a = −3` (`ctrl_6VIII_formula_neg`). Controls run outside the repository on the
+release commit (not part of the build): altered copies of the entry are rejected by the comparator (the hypothesis
+`m < 1` of the 6-XI statement changed to `m < 2`; a corner of the definition `goldberg6VI` moved; the hypothesis
+`a < −1` of the 6-VIII mirror statement changed to `a < 0`; a corner of `goldberg6XVIIneg` moved), and the Lean files
+that must fail do fail (listed in the submission note).
 
 Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
