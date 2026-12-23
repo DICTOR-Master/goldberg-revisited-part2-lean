@@ -3,7 +3,7 @@
 version: "v0.4"
 
 project:
-  name: "Goldberg's space-filling hexahedra: twenty-six entries, twenty-five from his 1977 table (one, 6-XX-0, reconstructed) and 6-XXI (1980), fill space, for all parameters in the stated ranges; chirality and directly congruent copies; the counts of his table checked"
+  name: "Goldberg's space-filling hexahedra: twenty-six entries, twenty-five from his 1977 table (one, 6-XX-0, reconstructed) and 6-XXI (1980), fill space, for all parameters in the stated ranges; chirality and directly congruent copies; the counts and fractions of his table checked"
   description: >-
     Michael Goldberg's table of the known convex space-filling hexahedra
     (1977) has twenty-eight symbols, most of them families with free
@@ -39,10 +39,13 @@ project:
     Version 3 formalises Proposition 6 (chirality, and tilings by directly
     congruent copies: the ten chiral entries at the representatives of
     Table 4, 6-XVII for every member, the sixteen achiral entries for every
-    member in the ranges of Theorem 1) and the counts of Theorem 2 (every
+    member in the ranges of Theorem 1 (6-VIII at a = 1 and 6-XIV at a = -1/2
+    only)) and the counts of Theorem 2 (every
     cell of Goldberg's table at the representatives: edges, vertices = edges
     - 4, six faces, face type of the name; the correction of 6-XIV to 11
-    edges, with the printed 12 failing; three statements of his text).
+    edges, with the printed 12 failing; three statements of his text), and
+    his fractions (n copies of the piece fill its parent exactly, for all 23
+    entries that carry one).
   authors:
     - "DICTO"
   license: "Apache-2.0"
@@ -191,7 +194,12 @@ status:
     of Theorem 2 (goldberg_table: every cell of every entry at the
     representatives, except the edge count of 6-XIV; goldberg6XIV_edges:
     11 edges and 7 vertices, the printed 12 fails; goldberg6III_cases,
-    cubeDiagonalPart_faces, truncOctPart_edges: statements of §3, §4, §6).
+    cubeDiagonalPart_faces, truncOctPart_edges: statements of §3, §4, §6);
+    Goldberg's fractions (goldberg_fractions: n copies fill the parent
+    exactly, 20 entries at the representatives; goldberg6XV_half and
+    goldberg6XVII_half: halves for every member; goldberg6XXI_third: a third
+    of the seven-cube cluster; truncOctPart_not_fraction: the five points of
+    §6 are not 1/24 of the truncated octahedron).
     Not formalised: the chirality and the direct tilings of the chiral
     families away from the representatives (except 6-XVII); the 6-X cuts exactly at the mirror positions a = 1, -1/2, -2 (the open
     ranges are Goldberg's, as for the stated members); the 6-VIII cut
@@ -422,6 +430,16 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "9 edges, 5 vertices, 6 faces; 12 edges fails."
+    - source: "#134 Theorem 2, Goldberg's fractions (Table 4, Region checked)"
+      lean: "GoldbergRevisited.Hexahedra.goldberg_fractions"
+      module: "Challenge"
+      status: "proved"
+      note: "Every row of hexaParents: 20 entries at the representatives of Table 4, n copies fill the parent exactly (FilledBy). With goldberg6XV_half (half of 5-XII) and goldberg6XVII_half (half of the clam), for every member, and goldberg6XXI_third (a third of the seven-cube cluster, lambda = 1)."
+    - source: "#134 Table 3, section 6: the five points are not 1/24 of the truncated octahedron"
+      lean: "GoldbergRevisited.Hexahedra.truncOctPart_not_fraction"
+      module: "Challenge"
+      status: "proved"
+      note: "Their solid has volume 1, the truncated octahedron 32, so 24 copies cannot fill it."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

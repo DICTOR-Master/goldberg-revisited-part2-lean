@@ -601,7 +601,6 @@ corners `(0, ±1, ±2)` and their permutations, the vertex `(0, 1, 2)`) -/
 def truncOctPart : Set Space :=
   convexHull ℝ {!₂[0, 0, 0], !₂[0, 1, 2], !₂[0, 0, 2], !₂[1, 1, 1], !₂[-1, 1, 1]}
 
-
 /-- the truncated octahedron: the permutations of `(0, ±1, ±2)` -/
 def truncOct : Set Space :=
   convexHull ℝ {!₂[-2, -1, 0], !₂[-2, 0, -1], !₂[-2, 0, 1], !₂[-2, 1, 0], !₂[-1, -2, 0], !₂[-1, 0, -2], !₂[-1, 0, 2],

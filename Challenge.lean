@@ -26,6 +26,14 @@ definitions (the pentahedra), unchanged, because the Part II proofs use the Part
 (6-XVII with `t < 0`) are the same cuts as their parent definitions, with the corners they have in those ranges; 6-XI
 with `m < 0` and 6-III-1 with `k < 0` keep their definitions. `goldberg6IIIWide` is the cut of the trapezoidal prism of
 6-III beyond its wide face (`k m ≥ X`). `fillsSpace_isometry_image` is the one lemma the mirror arguments use.
+
+**Version 3: Proposition 6, the counts and the fractions of Theorem 2.** `FillsSpaceDirect P`: some tiling by `P` in
+which every isometry has determinant `1`; `Achiral P`: some isometry of determinant `-1` maps `P` onto itself.
+`faceNum P k` counts the faces of `P` with `k` corners (edges for `k = 2`), and `hexaTable` lists Goldberg's printed cells (edges, face
+type) at the representatives of Table 4. `FilledBy P n R`: `n` isometric copies of `P` with pairwise disjoint
+interiors whose union is exactly `R` (Goldberg's "`P` is 1/n of `R`"); `hexaParents` lists the entries with their
+counts and parents (each parent the hull of its corners), `sevenCubeCluster` is the seven-cube cluster of 6-XXI and
+`truncOct` the truncated octahedron.
 -/
 
 namespace GoldbergRevisited
@@ -447,8 +455,6 @@ corners `(0, ±1, ±2)` and their permutations, the vertex `(0, 1, 2)`) -/
 def truncOctPart : Set Space :=
   convexHull ℝ {!₂[0, 0, 0], !₂[0, 1, 2], !₂[0, 0, 2], !₂[1, 1, 1], !₂[-1, 1, 1]}
 
--- END DEFINITIONS
-
 /-- the truncated octahedron: the permutations of `(0, ±1, ±2)` -/
 def truncOct : Set Space :=
   convexHull ℝ {!₂[-2, -1, 0], !₂[-2, 0, -1], !₂[-2, 0, 1], !₂[-2, 1, 0], !₂[-1, -2, 0], !₂[-1, 0, -2], !₂[-1, 0, 2],
@@ -549,6 +555,8 @@ def hexaParents : List (String × Set Space × ℕ × Set Space) := [
 `[0, 2]³` less the corner cube at `(2, 2, 2)` (the points with all three coordinates greater than `1` left out) -/
 def sevenCubeCluster : Set Space :=
   {z | (∀ i, 0 ≤ z i ∧ z i ≤ 2) ∧ (z 0 ≤ 1 ∨ z 1 ≤ 1 ∨ z 2 ≤ 1)}
+
+-- END DEFINITIONS
 
 namespace Hexahedra
 

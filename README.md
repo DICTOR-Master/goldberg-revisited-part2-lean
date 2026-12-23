@@ -40,7 +40,13 @@ proved by the half-turn route of 6-III-1 (nine further compared theorems, 35 in 
   §6 span a solid with 9 edges, and the cuts `k = X/m` and `k > X/m` of the trapezoidal prism (§3) have 11 and 12
   edges.
 
-31 further compared theorems, 66 in all.
+* *Goldberg's fractions* (`FilledBy`: `n` isometric copies of the piece with pairwise disjoint interiors whose union
+  is exactly the parent): 20 entries at the representatives of Table 4, each parent given by its corners with its exact
+  volume (`goldberg_fractions`); 6-XV as half of 5-XII and 6-XVII as half of the clam, for every member; 6-XXI
+  (`λ = 1`) as a third of the seven-cube cluster; and the control: the five points of §6 are not 1/24 of the truncated
+  octahedron (their solid has volume `1`, not `32/24`).
+
+36 further compared theorems, 71 in all.
 
 This entry extends DICTO's Part I entry ([goldberg-revisited-lean](https://github.com/DICTOR-Master/goldberg-revisited-lean),
 paper #129, registered on Palomar as PALOMAR-2026-12-06-000062): the library and the definitions of Part I are carried
@@ -74,9 +80,10 @@ theorem goldberg6XV_fillsSpace (a h ζ : ℝ) (ha : 0 < a) (hh : 0 < h) (hζ : 2
     FillsSpace (goldberg6XV a h ζ)
 ```
 
-35 compared theorems (namespace `GoldbergRevisited.Hexahedra`): one `FillsSpace` statement for each rebuilt entry,
-for all parameters in the stated ranges (26), the lemma `fillsSpace_isometry_image`, and eight statements for the
-mirrored members and the cuts of 6-III beyond the wide face. The entries are not claimed pairwise distinct: for example 6-XX-0 at `λ = 1`
+71 compared theorems (namespace `GoldbergRevisited.Hexahedra`): one `FillsSpace` statement for each rebuilt entry,
+for all parameters in the stated ranges (26), the lemma `fillsSpace_isometry_image`, eight statements for the
+mirrored members and the cuts of 6-III beyond the wide face, the 26 statements of Proposition 6, the 5 statements of
+the counts of Theorem 2 and the 5 statements of the fractions. The entries are not claimed pairwise distinct: for example 6-XX-0 at `λ = 1`
 is 6-XX, 6-XI at `m = 0` is congruent to 6-IX, 6-XIII and 6-XIV are mirror images of members of 6-VII and 6-VIII, and
 6-IV-1 with `α = β = 0`, `t = 2` is 6-V-1 with `α = β = 0`, `t = 1`; within a family, different parameter values can
 give similar pieces (`(p, q, s)` and `(2p, 2q, s)` in 6-II-0).
@@ -267,16 +274,17 @@ The route of each theorem:
 
 ## Files
 
-- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 66 compared theorems; read
+- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 71 compared theorems; read
   this first.
 - `Solution.lean`: the same definitions and statements with proofs.
 - `GoldbergRevisited/`: the proof library (see the proof account).
-- `comparator.json`: the 66 compared theorems and the permitted axioms.
+- `comparator.json`: the 71 compared theorems and the permitted axioms.
 - `formalization.yaml`: metadata (v0.4).
 - `scripts/`: `check-lean-sources.py`, `verify-comparator.sh`, `validate-formalization.rb` (Palomar template),
   `compare_statements.py` (the one definitions block), `gen_certs.py` and `hexa_certs.py` (certificate generators; read
   the study data), `gen_prop6.py` (the direct certificates, the chirality search data and the face certificates of
-  Proposition 6 and Theorem 2), `gen_direct_certs_penta.py` (Part I's generator of direct certificates).
+  Proposition 6 and Theorem 2), `gen_fill.py` (the fraction certificates of Theorem 2), `gen_direct_certs_penta.py`
+  (Part I's generator of direct certificates).
 
 ## Build and check
 
@@ -292,7 +300,8 @@ Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. `scripts/verify
 `Classical.choice`, `Quot.sound` only; no `sorry` outside `Challenge.lean`, no `native_decide`. The heaviest modules
 (Part I's `Penta5VII`, `Penta5VI0`) need about 13 GB of memory to build; build them one at a time on smaller machines.
 
-Controls in the library (lemmas in `HexaControls`, `FamilyControls`, `PentaControls`, proved in the build). Changed
+Controls in the library (lemmas in `HexaControls`, `FamilyControls`, `PentaControls`, `HexaProp6Controls`, proved in
+the build). Changed
 claims are rejected: a corner of 6-VI moved outside the cube (the separation check fails), the
 conjugate of a quarter-turn by `diag(1, 2, 1)` is not an isometry, the prism lemmas with heights out of order, the cube
 `[0, 1/2]³` under `ℤ³` (the volume hypothesis of `lattice_cover` cannot be dropped), the hexagon lattice inequality
@@ -302,7 +311,7 @@ the body-centred cubic lattice at a point outside the truncated octahedron; in `
 release commit (not part of the build): altered copies of the entry are rejected by the comparator (the hypothesis
 `m < 1` of the 6-XI statement changed to `m < 2`; a corner of the definition `goldberg6VI` moved; the hypothesis
 `a < −1` of the 6-VIII mirror statement changed to `a < 0`; a corner of `goldberg6XVIIneg` moved), and the Lean files
-that must fail do fail (listed in the submission note).
+that must fail do fail (listed in formalization.yaml, section review).
 
 Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
