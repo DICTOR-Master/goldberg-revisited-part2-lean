@@ -24,7 +24,9 @@ Goldberg's hexahedra table fill space, for all parameters in the stated ranges? 
 with `m < 0`, 6-XVII with `t < 0`, 6-III-1 with `k < 0`, 6-X in the arcs outside `−1/2 < a < 1`), each proved from its
 partner by one lemma, `fillsSpace_isometry_image` (an isometric image, mirrors included, of a space-filler fills
 space), and an identification of corners in explicit coordinates; and the cuts `k ≥ X/m` of 6-III beyond the wide face,
-proved by the half-turn route of 6-III-1 (nine further compared theorems, 35 in all).
+proved by the half-turn route of 6-III-1 (nine further compared theorems). Seven more compared statements (`*_image`) give each mirrored
+member as the image of its partner, with the mirrors written as point maps; that the cut beyond the wide face is the
+truncated trapezoidal prism (`g6IIIW_eq`) and the control `ctrl_6VIII_formula_neg` are lemmas of the library, not compared.
 
 **Version 3** formalises the paper's **Proposition 6** and the counts of its **Theorem 2**:
 
@@ -46,7 +48,7 @@ proved by the half-turn route of 6-III-1 (nine further compared theorems, 35 in 
   (`λ = 1`) as a third of the seven-cube cluster; and the control: the five points of §6 are not 1/24 of the truncated
   octahedron (their solid has volume `1`, not `32/24`).
 
-36 further compared theorems, 71 in all.
+36 further compared theorems; 78 in all with the seven `*_image` statements.
 
 This entry extends DICTO's Part I entry ([goldberg-revisited-lean](https://github.com/DICTOR-Master/goldberg-revisited-lean),
 paper #129, registered on Palomar as PALOMAR-2026-12-06-000062): the library and the definitions of Part I are carried
@@ -80,10 +82,11 @@ theorem goldberg6XV_fillsSpace (a h ζ : ℝ) (ha : 0 < a) (hh : 0 < h) (hζ : 2
     FillsSpace (goldberg6XV a h ζ)
 ```
 
-71 compared theorems (namespace `GoldbergRevisited.Hexahedra`): one `FillsSpace` statement for each rebuilt entry,
+78 compared theorems (namespace `GoldbergRevisited.Hexahedra`): one `FillsSpace` statement for each rebuilt entry,
 for all parameters in the stated ranges (26), the lemma `fillsSpace_isometry_image`, eight statements for the
 mirrored members and the cuts of 6-III beyond the wide face, the 26 statements of Proposition 6, the 5 statements of
-the counts of Theorem 2 and the 5 statements of the fractions. The entries are not claimed pairwise distinct: for example 6-XX-0 at `λ = 1`
+the counts of Theorem 2 and the 5 statements of the fractions, and seven `*_image` statements: each mirrored member is the image of its partner
+under the stated mirror or turn. The entries are not claimed pairwise distinct: for example 6-XX-0 at `λ = 1`
 is 6-XX, 6-XI at `m = 0` is congruent to 6-IX, 6-XIII and 6-XIV are mirror images of members of 6-VII and 6-VIII, and
 6-IV-1 with `α = β = 0`, `t = 2` is 6-V-1 with `α = β = 0`, `t = 1`; within a family, different parameter values can
 give similar pieces (`(p, q, s)` and `(2p, 2q, s)` in 6-II-0).
@@ -124,6 +127,7 @@ give similar pieces (`(p, q, s)` and `(2p, 2q, s)` in 6-II-0).
 | Section 3: 6-XVII, `t < 0` | `goldberg6XVIIneg_fillsSpace` | `t < 0`; the mirror `y ↔ z` of the member `−t` |
 | 6-III-1, `k < 0` (mirror images) | `goldberg6III1_fillsSpace_neg` | `0 < x₀ < X`, `H, m > 0`, `−x₀ < km < 0`; the mirror `y ↦ −y` of the member `−k` |
 | Section 3: 6-X in the other arcs | `goldberg6XA_fillsSpace`, `goldberg6XB_fillsSpace`, `goldberg6XC_fillsSpace` | `a > 1` (mirror `x ↔ z` of the member `1/a`), `a < −2` (turn `(x, y, z) ↦ (y, z, x)` of the member `−1/(1 + a)`), `−2 < a < −1/2` (mirror `x ↔ y` of the member `−1 − a`) |
+| Section 3: the mirror identifications | `goldberg6XI_neg_image`, `goldberg6XVIIneg_image`, `goldberg6III1_neg_image`, `goldberg6VIIIneg_image`, `goldberg6XA_image`, `goldberg6XB_image`, `goldberg6XC_image` | each mirrored hull equals the image of its partner under the stated mirror or turn, written as a point map |
 | Sections 3, 4: 6-III cut beyond the wide face | `goldberg6IIIWide_fillsSpace` | `0 < x₀ < X`, `H, m > 0`, `km ≥ X` (at `km = X` 11 edges) |
 | Proposition 6: the ten chiral entries | `goldberg6I_direct`, `goldberg6III1_direct`, `goldberg6III0_direct`, `goldberg6IV1_direct`, `goldberg6IV0_direct`, `goldberg6X_direct`, `goldberg6XV_direct`, `goldberg6XVIII_direct`, `goldberg6XIX_direct`, `goldberg6XVII_direct` | the representatives of Table 4: not `Achiral`, and `FillsSpaceDirect`; 6-XVII direct for every `t > 0` |
 | Proposition 6: the sixteen achiral entries | `goldberg6II1_direct`, `goldberg6II0_direct`, `goldberg6V1_direct`, `goldberg6V0_direct`, `goldberg6VI_direct`, `goldberg6VII_direct`, `goldberg6VIII_direct`, `goldberg6IX_direct`, `goldberg6XI_direct`, `goldberg6XII_direct`, `goldberg6XIII_direct`, `goldberg6XIV_direct`, `goldberg6XVI_direct`, `goldberg6XX_direct`, `goldberg6XX0_direct`, `goldberg6XXI_direct` | `Achiral` and `FillsSpaceDirect` in the ranges of Theorem 1 (6-VIII at `a = 1`, 6-XIV at `a = −1/2`) |
@@ -152,7 +156,8 @@ edges, "¼ of square prism") and a drawing, no construction, so no solid can be 
 them beyond the captions (its Figure 2 is a schematic, and whether they fill space is open there).
 
 Also not stated: the 6-X cuts exactly at the mirror positions `a = 1, −1/2, −2` (the open ranges are Goldberg's, as
-for the stated members); the 6-VIII cut positions `−1 ≤ a ≤ 0`, which the paper does not claim as members; and, not
+for the stated members); the 6-VIII cut positions `−1 ≤ a ≤ 0`, which the paper does not claim as members; the cuts of the 6-III prism with
+`x₀ < km < X`, which have seven faces and are not hexahedra, and the mirror images `km ≤ −x₀` of the stated cuts; and, not
 discussed in the paper, the 6-XV cuts meeting the line of `CF` below `C` (`ζ < 2a`), which also halve 5-XII into
 hexahedra.
 
@@ -274,11 +279,11 @@ The route of each theorem:
 
 ## Files
 
-- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 71 compared theorems; read
+- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 78 compared theorems; read
   this first.
 - `Solution.lean`: the same definitions and statements with proofs.
 - `GoldbergRevisited/`: the proof library (see the proof account).
-- `comparator.json`: the 71 compared theorems and the permitted axioms.
+- `comparator.json`: the 78 compared theorems and the permitted axioms.
 - `formalization.yaml`: metadata (v0.4).
 - `scripts/`: `check-lean-sources.py`, `verify-comparator.sh`, `validate-formalization.rb` (Palomar template),
   `compare_statements.py` (the one definitions block), `gen_certs.py` and `hexa_certs.py` (certificate generators; read

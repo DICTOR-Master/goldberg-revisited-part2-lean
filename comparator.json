@@ -72,7 +72,14 @@
     "GoldbergRevisited.Hexahedra.goldberg6XV_half",
     "GoldbergRevisited.Hexahedra.goldberg6XVII_half",
     "GoldbergRevisited.Hexahedra.goldberg6XXI_third",
-    "GoldbergRevisited.Hexahedra.truncOctPart_not_fraction"
+    "GoldbergRevisited.Hexahedra.truncOctPart_not_fraction",
+    "GoldbergRevisited.Hexahedra.goldberg6XI_neg_image",
+    "GoldbergRevisited.Hexahedra.goldberg6XVIIneg_image",
+    "GoldbergRevisited.Hexahedra.goldberg6III1_neg_image",
+    "GoldbergRevisited.Hexahedra.goldberg6VIIIneg_image",
+    "GoldbergRevisited.Hexahedra.goldberg6XA_image",
+    "GoldbergRevisited.Hexahedra.goldberg6XB_image",
+    "GoldbergRevisited.Hexahedra.goldberg6XC_image"
   ],
   "definition_names": [],
   "permitted_axioms": [

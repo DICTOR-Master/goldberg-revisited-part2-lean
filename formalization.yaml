@@ -161,6 +161,9 @@ related_formalizations:
       predicate, motions, tilings) and its library (the prism, covering,
       volume and half routes, the circulant transfer) are carried over
       unchanged, and 5-XII of Part I is used as the parent of 6-XV.
+  - id: "PALOMAR-2026-12-19-000331"
+    relationship: "other"
+    note: "DICTO's Part III entry (goldberg-revisited-part3-lean, Goldberg's heptahedra, paper #135), the next part of the same series, built on the same definition of filling space."
 
 status:
   scope: >-
@@ -199,11 +202,17 @@ status:
     exactly, 20 entries at the representatives; goldberg6XV_half and
     goldberg6XVII_half: halves for every member; goldberg6XXI_third: a third
     of the seven-cube cluster; truncOctPart_not_fraction: the five points of
-    §6 are not 1/24 of the truncated octahedron).
+    §6 are not 1/24 of the truncated octahedron); and seven statements giving each
+    mirrored member as the image of its partner, the mirrors written as point
+    maps (goldberg6XI_neg_image, goldberg6XVIIneg_image, goldberg6III1_neg_image,
+    goldberg6VIIIneg_image, goldberg6XA_image, goldberg6XB_image,
+    goldberg6XC_image).
     Not formalised: the chirality and the direct tilings of the chiral
     families away from the representatives (except 6-XVII); the 6-X cuts exactly at the mirror positions a = 1, -1/2, -2 (the open
     ranges are Goldberg's, as for the stated members); the 6-VIII cut
-    positions -1 <= a <= 0, which the paper does not claim as members; not
+    positions -1 <= a <= 0, which the paper does not claim as members; the
+    cuts of the 6-III prism with x0 < k m < X, which have seven faces and are
+    not hexahedra, and the mirror images k m <= -x0 of the stated cuts; not
     discussed in the paper: the 6-XV
     cuts meeting the line of CF below C (zeta < 2a), which also halve 5-XII
     into hexahedra; 6-XX-1 and 6-XX-2 (no construction in the text, so no
