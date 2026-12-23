@@ -36,7 +36,14 @@
     "GoldbergRevisited.Hexahedra.goldberg6XB_fillsSpace",
     "GoldbergRevisited.Hexahedra.goldberg6XC_fillsSpace",
     "GoldbergRevisited.Hexahedra.goldberg6XI_fillsSpace_neg",
-    "GoldbergRevisited.Hexahedra.goldberg6XVIIneg_fillsSpace"
+    "GoldbergRevisited.Hexahedra.goldberg6XVIIneg_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6XI_neg_image",
+    "GoldbergRevisited.Hexahedra.goldberg6XVIIneg_image",
+    "GoldbergRevisited.Hexahedra.goldberg6III1_neg_image",
+    "GoldbergRevisited.Hexahedra.goldberg6VIIIneg_image",
+    "GoldbergRevisited.Hexahedra.goldberg6XA_image",
+    "GoldbergRevisited.Hexahedra.goldberg6XB_image",
+    "GoldbergRevisited.Hexahedra.goldberg6XC_image"
   ],
   "definition_names": [],
   "permitted_axioms": [

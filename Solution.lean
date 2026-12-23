@@ -233,6 +233,42 @@ theorem goldberg6XVIIneg_fillsSpace (t : ℝ) (ht : t < 0) :
     FillsSpace (goldberg6XVIIneg t) := by
   exact _root_.GoldbergRevisited.goldberg6XVIIneg_fillsSpace ht
 
+/-- **6-XI with `m` and `-m`**: `goldberg6XI m` is the mirror `x ↔ y` of `goldberg6XI (-m)` -/
+theorem goldberg6XI_neg_image (m : ℝ) :
+    goldberg6XI m = (fun p : Space => !₂[p 1, p 0, p 2]) '' goldberg6XI (-m) := by
+  exact _root_.GoldbergRevisited.goldberg6XI_neg_image m
+
+/-- **6-XVII with `t < 0` as an image**: `goldberg6XVIIneg t` is the mirror `y ↔ z` of `goldberg6XVII (-t)` -/
+theorem goldberg6XVIIneg_image (t : ℝ) :
+    goldberg6XVIIneg t = (fun p : Space => !₂[p 0, p 2, p 1]) '' goldberg6XVII (-t) := by
+  exact _root_.GoldbergRevisited.goldberg6XVIIneg_image t
+
+/-- **6-III-1 with `k` and `-k`**: `goldberg6III1 X x₀ H m k` is the mirror `y ↦ -y` of the cut with `-k` -/
+theorem goldberg6III1_neg_image (X x₀ H m k : ℝ) :
+    goldberg6III1 X x₀ H m k = (fun p : Space => !₂[p 0, -p 1, p 2]) '' goldberg6III1 X x₀ H m (-k) := by
+  exact _root_.GoldbergRevisited.goldberg6III1_neg_image X x₀ H m k
+
+/-- **6-VIII with `a < -1` as an image**: `goldberg6VIIIneg r s a` is the mirror `x ↔ y` of the member `-1 - a` -/
+theorem goldberg6VIIIneg_image (r s a : ℝ) (ha : a ≠ 0) :
+    goldberg6VIIIneg r s a = (fun p : Space => !₂[p 1, p 0, p 2]) '' goldberg6VIII r s (-1 - a) := by
+  exact _root_.GoldbergRevisited.goldberg6VIIIneg_image r s a ha
+
+/-- **6-X with `a > 1` as an image**: `goldberg6XA r s a` is the mirror `x ↔ z` of the member `1 / a` -/
+theorem goldberg6XA_image (r s a : ℝ) (ha : 1 < a) :
+    goldberg6XA r s a = (fun p : Space => !₂[p 2, p 1, p 0]) '' goldberg6X r s (1 / a) := by
+  exact _root_.GoldbergRevisited.goldberg6XA_image r s a ha
+
+/-- **6-X with `a < -2` as an image**: `goldberg6XB r s a` is the turn `(x, y, z) ↦ (y, z, x)` of the member
+`-1 / (1 + a)` -/
+theorem goldberg6XB_image (r s a : ℝ) (ha : a < -2) :
+    goldberg6XB r s a = (fun p : Space => !₂[p 1, p 2, p 0]) '' goldberg6X r s (-1 / (1 + a)) := by
+  exact _root_.GoldbergRevisited.goldberg6XB_image r s a ha
+
+/-- **6-X with `-2 < a < -1/2` as an image**: `goldberg6XC r s a` is the mirror `x ↔ y` of the member `-1 - a` -/
+theorem goldberg6XC_image (r s a : ℝ) (ha0 : -2 < a) (ha1 : a < -1 / 2) :
+    goldberg6XC r s a = (fun p : Space => !₂[p 1, p 0, p 2]) '' goldberg6X r s (-1 - a) := by
+  exact _root_.GoldbergRevisited.goldberg6XC_image r s a ha0 ha1
+
 end Hexahedra
 
 end GoldbergRevisited
