@@ -11,3 +11,9 @@ public import GoldbergRevisited.PentaControls
 public import GoldbergRevisited.HexaProp6
 public import GoldbergRevisited.HexaProp6Controls
 public import GoldbergRevisited.HexaFillCerts
+public import GoldbergRevisited.HexaXX1
+public import GoldbergRevisited.HexaXX2
+public import GoldbergRevisited.HexaXXDirect
+public import GoldbergRevisited.HexaXX0Link
+public import GoldbergRevisited.HexaCutScope
+public import GoldbergRevisited.HexaCutHull

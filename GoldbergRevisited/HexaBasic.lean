@@ -12,7 +12,7 @@ public import GoldbergRevisited.CubePyramid
 * `cornerSet_cons`, `cornerSet_nil`: the corner set of a list, point by point (any length).
 * `Mot.yBlockOK`, `Mot.linR_diagL_yBlock`: a motion whose matrix maps the `y`-axis to itself and the `xz`-plane to
   itself commutes with every diagonal map `diag(d, μ, d)`, so a checked certificate is carried by such a map
-  (`Cert.tiles_conj`) — used for our reconstruction 6-XX-0, the stretch of 6-XX along `y`.
+  (`Cert.tiles_conj`) — used for 6-XX-0, the stretch of 6-XX along `y`.
 * `Cert.reachOK_of`, `Cert.check_of_parts`: the reach check split by direction and the separation check by rows,
   so that each kernel evaluation of a large certificate stays small (the soundness is `Cert.check_of_rows`).
 * `pt3_eq`: two points of space are equal when their coordinates are.

@@ -22,6 +22,10 @@ public import GoldbergRevisited.HexaRhombo
 public import GoldbergRevisited.HexaMirror
 public import GoldbergRevisited.HexaProp6
 public import GoldbergRevisited.HexaFillCerts
+public import GoldbergRevisited.HexaXX2
+public import GoldbergRevisited.HexaXXDirect
+public import GoldbergRevisited.HexaXX0Link
+public import GoldbergRevisited.HexaCutHull
 
 @[expose] public section
 
@@ -37,8 +41,9 @@ is countable; the copies `g i '' P` cover space; they have pairwise disjoint int
 three entries from "Several new space-filling polyhedra", Geom. Dedicata 5 (1976) 517–523, and 6-XXI from "Some
 overlooked convex polyhedral space-fillers", Geom. Dedicata 9 (1980) 375–379. Each piece is the convex hull of its
 corners, rebuilt from Goldberg's constructions, each family with its free parameters (descriptions in the definitions
-below and in `GoldbergRevisited/Statement.lean`). 6-XX-0 is our reconstruction (the text gives no construction for it);
-6-XX-1 and 6-XX-2 are not included (no construction in the text). The definitions block also contains the Part I
+below and in `GoldbergRevisited/Statement.lean`). The text gives no construction for 6-XX-0, 6-XX-1 and 6-XX-2;
+they are rebuilt from Goldberg's drawings and captions (Version 2): 6-XX-0 is the end member `a = H` of 6-XX-1, up to
+a similarity (`goldberg6XX0_eq_image`, `goldberg6XX0_map_dist`). The definitions block also contains the Part I
 definitions (the pentahedra), unchanged, because the Part II proofs use the Part I library (5-XII is the parent of
 6-XV).
 
@@ -178,7 +183,7 @@ theorem goldberg6XX_fillsSpace :
     FillsSpace (goldberg6XX) := by
   exact _root_.GoldbergRevisited.goldberg6XX_fillsSpace
 
-/-- **6-XX-0, our reconstruction (not Goldberg's construction) fills space** -/
+/-- **6-XX-0 fills space** (rebuilt from the drawing and caption) -/
 theorem goldberg6XX0_fillsSpace (lam : ℝ) (hl : 0 < lam) :
     FillsSpace (goldberg6XX0 lam) := by
   apply _root_.GoldbergRevisited.goldberg6XX0_fillsSpace <;> assumption
@@ -452,6 +457,148 @@ theorem goldberg6XB_image (r s a : ℝ) (ha : a < -2) :
 theorem goldberg6XC_image (r s a : ℝ) (ha0 : -2 < a) (ha1 : a < -1 / 2) :
     goldberg6XC r s a = (fun p : Space => !₂[p 1, p 0, p 2]) '' goldberg6X r s (-1 - a) := by
   exact _root_.GoldbergRevisited.goldberg6XC_image r s a ha0 ha1
+
+/-- **6-XX-1 (rebuilt from the drawing) fills space**, every member `H > 0`, `H/2 ≤ a ≤ H` -/
+theorem goldberg6XX1_fillsSpace (a H : ℝ) (hH : 0 < H) (h1 : H ≤ 2 * a) (h2 : a ≤ H) :
+    FillsSpace (goldberg6XX1 a H) := by
+  apply _root_.GoldbergRevisited.goldberg6XX1_fillsSpace <;> assumption
+
+/-- **6-XX-2 (rebuilt from the drawing) fills space**, every member `k, h > 0` -/
+theorem goldberg6XX2_fillsSpace (k h : ℝ) (hk : 0 < k) (hh : 0 < h) :
+    FillsSpace (goldberg6XX2 k h) := by
+  apply _root_.GoldbergRevisited.goldberg6XX2_fillsSpace <;> assumption
+
+/-- **6-XX-1 is achiral, and fills space by directly congruent copies**, every member -/
+theorem goldberg6XX1_direct (a H : ℝ) (hH : 0 < H) (h1 : H ≤ 2 * a) (h2 : a ≤ H) :
+    Achiral (goldberg6XX1 a H) ∧ FillsSpaceDirect (goldberg6XX1 a H) := by
+  exact _root_.GoldbergRevisited.goldberg6XX1_achiral_direct hH h1 h2
+
+/-- **6-XX-2 fills space by directly congruent copies** (its tiling uses proper motions only), every member -/
+theorem goldberg6XX2_direct (k h : ℝ) (hk : 0 < k) (hh : 0 < h) : FillsSpaceDirect (goldberg6XX2 k h) := by
+  exact _root_.GoldbergRevisited.goldberg6XX2_fillsSpaceDirect' hk hh
+
+/-- **6-XX-0 is the end member `a = H` of 6-XX-1**: 6-XX-0 with stretch `√2 H` is the image of 6-XX-1 with `a = H`
+under the point map `x ↦ (-x₀ + x₁, √2 H - √2 x₂, 1 - x₀ - x₁)` -/
+theorem goldberg6XX0_eq_image (H : ℝ) :
+    goldberg6XX0 (Real.sqrt 2 * H) = (fun x : Space => !₂[-x 0 + x 1, Real.sqrt 2 * H - Real.sqrt 2 * x 2, 1 - x 0 - x 1]) ''
+      goldberg6XX1 H H := by
+  rw [_root_.GoldbergRevisited.goldberg6XX0_eq_image]
+  congr 1
+  funext x
+  exact xx0Map_apply H x
+
+/-- the point map of `goldberg6XX0_eq_image` multiplies every distance by `√2`: it is a similarity -/
+theorem goldberg6XX0_map_dist (H : ℝ) (x y : Space) :
+    dist (!₂[-x 0 + x 1, Real.sqrt 2 * H - Real.sqrt 2 * x 2, 1 - x 0 - x 1] : Space)
+      (!₂[-y 0 + y 1, Real.sqrt 2 * H - Real.sqrt 2 * y 2, 1 - y 0 - y 1]) = Real.sqrt 2 * dist x y := by
+  rw [← xx0Map_apply, ← xx0Map_apply]
+  exact xx0Map_dist H x y
+
+/-- **the cut scope** (6-VII/6-VIII): among the positions `-1 < a < 0` (the half-planes cut the small triangles) the part has at most six faces only for `a = -1/2` -/
+theorem cutPiece_isInter_six_iff (a : ℝ) (h1 : -1 < a) (h0 : a < 0) :
+    IsInter 6 (cutPiece a) ↔ a = -1 / 2 := by
+  exact _root_.GoldbergRevisited.cutPiece_isInter_six_iff h1 h0
+
+/-- every position `-1 < a < 0` gives at most seven faces -/
+theorem cutPiece_cut_seven (a : ℝ) (h1 : -1 < a) (h0 : a < 0) :
+    IsInter 7 (cutPiece a) := by
+  exact _root_.GoldbergRevisited.cutPiece_cut_seven h1 h0
+
+/-- at `a = -1/2` exactly six faces -/
+theorem cutPiece_mid :
+    IsInter 6 (cutPiece (-1 / 2)) ∧ ¬ IsInter 5 (cutPiece (-1 / 2)) := by
+  exact _root_.GoldbergRevisited.cutPiece_mid
+
+/-- for `a > 0` (no small triangle cut) exactly six faces -/
+theorem cutPiece_noncut (a : ℝ) (h0 : 0 < a) :
+    IsInter 6 (cutPiece a) ∧ ¬ IsInter 5 (cutPiece a) := by
+  exact _root_.GoldbergRevisited.cutPiece_noncut h0
+
+/-- at the boundary position `a = 0` exactly six faces -/
+theorem cutPiece_zero :
+    IsInter 6 (cutPiece 0) ∧ ¬ IsInter 5 (cutPiece 0) := by
+  exact _root_.GoldbergRevisited.cutPiece_zero
+
+/-- at the boundary position `a = -1` exactly six faces -/
+theorem cutPiece_neg_one :
+    IsInter 6 (cutPiece (-1)) ∧ ¬ IsInter 5 (cutPiece (-1)) := by
+  exact _root_.GoldbergRevisited.cutPiece_neg_one
+
+/-- **the cut scope in every nondegenerate trigonal rhombohedron** (with `r, s = -1, 1`: 6-XIII/6-XIV) -/
+theorem rhombCut_isInter_six_iff (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha1 : -1 < a) (ha0 : a < 0) :
+    IsInter 6 (rhombCut r s a) ↔ a = -1 / 2 := by
+  rw [rhombCut_eq r s h1 h2]; exact rhombPiece_isInter_six_iff r s h1 h2 ha1 ha0
+
+/-- in every rhombohedron, every position `-1 < a < 0` gives at most seven faces -/
+theorem rhombCut_cut_seven (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha1 : -1 < a) (ha0 : a < 0) :
+    IsInter 7 (rhombCut r s a) := by
+  rw [rhombCut_eq r s h1 h2]; exact rhombPiece_cut_seven r s h1 h2 ha1 ha0
+
+/-- in every rhombohedron, at `a = -1/2` exactly six faces -/
+theorem rhombCut_mid (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    IsInter 6 (rhombCut r s (-1 / 2)) ∧ ¬ IsInter 5 (rhombCut r s (-1 / 2)) := by
+  rw [rhombCut_eq r s h1 h2]; exact rhombPiece_mid r s h1 h2
+
+/-- in every rhombohedron, for `a > 0` exactly six faces -/
+theorem rhombCut_noncut (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : 0 < a) :
+    IsInter 6 (rhombCut r s a) ∧ ¬ IsInter 5 (rhombCut r s a) := by
+  rw [rhombCut_eq r s h1 h2]; exact rhombPiece_noncut r s h1 h2 ha
+
+/-- in every rhombohedron, at `a = 0` exactly six faces -/
+theorem rhombCut_zero (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    IsInter 6 (rhombCut r s 0) ∧ ¬ IsInter 5 (rhombCut r s 0) := by
+  rw [rhombCut_eq r s h1 h2]; exact rhombPiece_zero r s h1 h2
+
+/-- in every rhombohedron, at `a = -1` exactly six faces -/
+theorem rhombCut_neg_one (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    IsInter 6 (rhombCut r s (-1)) ∧ ¬ IsInter 5 (rhombCut r s (-1)) := by
+  rw [rhombCut_eq r s h1 h2]; exact rhombPiece_neg_one r s h1 h2
+
+/-- **6-VII is the part at `a = -1/2`** -/
+theorem goldberg6VII_eq_rhombCut (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    goldberg6VII r s = rhombCut r s (-1 / 2) := by
+  rw [rhombCut_eq r s h1 h2, rhombPiece_half_eq]
+
+/-- **6-XIII is the mirror image (`y ↔ z`) of the part at `a = -1/2` in the rhombohedron `r, s = -1, 1`** -/
+theorem goldberg6XIII_eq_rhombCut :
+    goldberg6XIII = (fun p : Space => !₂[p 0, p 2, p 1]) '' rhombCut (-1) 1 (-1 / 2) := by
+  rw [rhombCut_eq (-1) 1 (by norm_num) (by norm_num), goldberg6XIII_eq_rhomb]
+  congr 1
+  funext p
+  ext i; fin_cases i <;> simp [isoR_coord, swapYZ]
+
+/-- **6-VII has exactly six faces** -/
+theorem goldberg6VII_six (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    IsInter 6 (goldberg6VII r s) ∧ ¬ IsInter 5 (goldberg6VII r s) := by
+  exact _root_.GoldbergRevisited.goldberg6VII_six r s h1 h2
+
+/-- **6-XIII has exactly six faces** -/
+theorem goldberg6XIII_six :
+    IsInter 6 goldberg6XIII ∧ ¬ IsInter 5 goldberg6XIII := by
+  exact _root_.GoldbergRevisited.goldberg6XIII_six
+
+/-- **6-VIII is the part for `a > 0`** -/
+theorem goldberg6VIII_eq_rhombCut (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : 0 < a) :
+    goldberg6VIII r s a = rhombCut r s a := by
+  rw [rhombCut_eq r s h1 h2, rhombPiece_pos_eq r s h1 h2 ha]
+
+/-- **6-XIV is the mirror image (`y ↔ z`) of the part for `b = -a/(1+a) > 0` in the rhombohedron `r, s = -1, 1`** -/
+theorem goldberg6XIV_eq_rhombCut (a : ℝ) (ha0 : -1 < a) (ha1 : a < 0) :
+    goldberg6XIV a = (fun p : Space => !₂[p 0, p 2, p 1]) '' rhombCut (-1) 1 (-a / (1 + a)) := by
+  rw [rhombCut_eq (-1) 1 (by norm_num) (by norm_num), goldberg6XIV_eq_rhomb ha0 ha1]
+  congr 1
+  funext p
+  ext i; fin_cases i <;> simp [isoR_coord, swapYZ]
+
+/-- **6-VIII has exactly six faces** -/
+theorem goldberg6VIII_six (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : 0 < a) :
+    IsInter 6 (goldberg6VIII r s a) ∧ ¬ IsInter 5 (goldberg6VIII r s a) := by
+  exact _root_.GoldbergRevisited.goldberg6VIII_six r s h1 h2 ha
+
+/-- **6-XIV has exactly six faces** -/
+theorem goldberg6XIV_six (a : ℝ) (ha0 : -1 < a) (ha1 : a < 0) :
+    IsInter 6 (goldberg6XIV a) ∧ ¬ IsInter 5 (goldberg6XIV a) := by
+  exact _root_.GoldbergRevisited.goldberg6XIV_six ha0 ha1
 
 end Hexahedra
 

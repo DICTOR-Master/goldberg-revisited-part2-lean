@@ -15,11 +15,12 @@ one long edge, halved by the plane through the long diagonal of its rhombus face
 eight copies per period of the body-centred cubic lattice spanned by `(2, 0, 0)`, `(0, 2, 0)`, `(1, 1, 1)`.
 Certificate `hxxCert` (`scripts/hexa_certs.py`), checked by `decide +kernel`.
 
-**6-XX-0, our reconstruction.** The 1977 text gives no construction for 6-XX-0 (table p. 103: "double triangular
+**6-XX-0, rebuilt from the drawing.** The 1977 text gives no construction for 6-XX-0 (table p. 103: "double triangular
 pyramid, 9 edges, 1/4 of square prism"). We take 6-XX stretched by `lam` along `y`, its right-angle edge. Every
 motion of the certificate maps the `y`-axis to itself and the `xz`-plane to itself (`Mot.yBlockOK`), so each commutes
-with `diag(1, lam, 1)`, and `Cert.tiles_conj` carries the tiling to every `lam ≠ 0` (stated for `lam > 0`). Goldberg's
-"1/4 of square prism" is not reproduced.
+with `diag(1, lam, 1)`, and `Cert.tiles_conj` carries the tiling to every `lam ≠ 0` (stated for `lam > 0`). It is the end
+member `a = H` of 6-XX-1 up to a similarity (`goldberg6XX0_eq_image`, `HexaXX0Link`), so Goldberg's "1/4 of square
+prism" holds for it (`goldberg6XX1_fillsSpace`: four copies fill the square prism).
 -/
 
 namespace GoldbergRevisited
@@ -74,7 +75,7 @@ theorem hxxCert_piece : hxxCert.piece = goldberg6XX := by
 theorem goldberg6XX_fillsSpace : FillsSpace goldberg6XX :=
   hxxCert_piece ▸ Cert.fillsSpace hxxCert_check
 
-/-! ## 6-XX-0 (our reconstruction): the stretch along `y` -/
+/-! ## 6-XX-0 (rebuilt from the drawing): the stretch along `y` -/
 
 /-- the stretch `diag(1, lam, 1)` -/
 noncomputable def xxMap (lam : ℝ) (hl : 0 < lam) : Space ≃L[ℝ] Space :=
@@ -100,7 +101,7 @@ theorem xxMap_piece (lam : ℝ) (hl : 0 < lam) : xxMap lam hl '' hxxCert.piece =
   repeat' first | apply insert_eq_of | apply singleton_eq_of | apply pt3_eq
   all_goals (push_cast; ring)
 
-/-- **every member of our 6-XX-0 fills space** (`lam > 0`; the reconstruction is ours, not Goldberg's) -/
+/-- **every member of our 6-XX-0 fills space** (`lam > 0`; rebuilt from his drawing and caption) -/
 theorem goldberg6XX0_fillsSpace (lam : ℝ) (hl : 0 < lam) : FillsSpace (goldberg6XX0 lam) := by
   have h := Cert.tiles_conj hxxCert_check (xxMap lam hl) (fun k z => by
     rw [xxMap, diagE_apply, diagE_apply]

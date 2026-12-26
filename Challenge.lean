@@ -16,8 +16,9 @@ is countable; the copies `g i '' P` cover space; they have pairwise disjoint int
 three entries from "Several new space-filling polyhedra", Geom. Dedicata 5 (1976) 517–523, and 6-XXI from "Some
 overlooked convex polyhedral space-fillers", Geom. Dedicata 9 (1980) 375–379. Each piece is the convex hull of its
 corners, rebuilt from Goldberg's constructions, each family with its free parameters (descriptions in the definitions
-below and in `GoldbergRevisited/Statement.lean`). 6-XX-0 is our reconstruction (the text gives no construction for it);
-6-XX-1 and 6-XX-2 are not included (no construction in the text). The definitions block also contains the Part I
+below and in `GoldbergRevisited/Statement.lean`). The text gives no construction for 6-XX-0, 6-XX-1 and 6-XX-2;
+they are rebuilt from Goldberg's drawings and captions (Version 2): 6-XX-0 is the end member `a = H` of 6-XX-1, up to
+a similarity (`goldberg6XX0_eq_image`, `goldberg6XX0_map_dist`). The definitions block also contains the Part I
 definitions (the pentahedra), unchanged, because the Part II proofs use the Part I library (5-XII is the parent of
 6-XV).
 
@@ -285,12 +286,15 @@ def goldberg6XII : Set Space :=
   convexHull ℝ {!₂[0, 0, 0], !₂[0, 1, 2], !₂[0, 0, 2], !₂[1, 1, 1], !₂[-1, 1, 1], !₂[1 / 2, 1 / 2, 2],
     !₂[-1 / 2, 1 / 2, 2], !₂[0, 3 / 2, 3 / 2]}
 
-/-- Goldberg's 6-XIII (ungulated quadrilateral pyramid, 1/12 of the 16-faced space-filler) -/
+/-- Goldberg's 6-XIII as his text names it (ungulated quadrilateral pyramid, 1/12 of the 16-faced space-filler; the
+piece whose half-planes cut the small triangles, 12 edges); his drawings (1977, p. 102) give this symbol to the 11-edge
+piece and 6-XIV to this one -/
 def goldberg6XIII : Set Space :=
   convexHull ℝ {!₂[1 / 2, 3 / 2, -1 / 2], !₂[-1 / 2, 3 / 2, 1 / 2], !₂[1, 1, -1 / 2], !₂[-1 / 2, 1, 1],
     !₂[1 / 2, 1 / 2, 1 / 2], !₂[1, 1, -1], !₂[-1, 1, 1], !₂[0, 0, 0]}
 
-/-- Goldberg's 6-XIV (ungulated quadrilateral pyramid, 11 edges, 1/12 of the 16-faced space-filler): the seven-faced
+/-- Goldberg's 6-XIV as his text names it (ungulated quadrilateral pyramid, 11 edges, 1/12 of the 16-faced
+space-filler; his drawings, 1977 p. 102, give this symbol to the 12-edge piece and 6-XIII to this one): the seven-faced
 part over one hexagon cut by half-planes from `d = (-1, 1 + a, -a)` not cutting the small triangles (`d` in the
 edge basis of the parent rhombohedron `(-1, 1, 1)`, `(1, -1, 1)`, `(1, 1, -1)`, before the swap of `y` and `z`; in the
 coordinates below the first half-plane passes through the corner `(3/2, a + 1/2, -a - 1/2)`) -/
@@ -333,8 +337,8 @@ def goldberg6XIX (w c L dx e : ℝ) : Set Space :=
 def goldberg6XX : Set Space :=
   convexHull ℝ {!₂[-1, 0, 0], !₂[1, 0, 0], !₂[0, 0, 1], !₂[0, 1, 1], !₂[0, 1 / 2, 0]}
 
-/-- 6-XX-0, **our reconstruction** (no construction in Goldberg's text): 6-XX scaled by `lam` along `y` (`lam = 1` is
-6-XX) -/
+/-- 6-XX-0, rebuilt from the drawing and caption (no construction in Goldberg's text): 6-XX scaled by `lam` along `y`
+(`lam = 1` is 6-XX); the end member `a = H` of 6-XX-1 (`goldberg6XX0_eq_image`) -/
 def goldberg6XX0 (lam : ℝ) : Set Space :=
   convexHull ℝ {!₂[-1, 0, 0], !₂[1, 0, 0], !₂[0, 0, 1], !₂[0, lam, 1], !₂[0, lam / 2, 0]}
 
@@ -429,7 +433,7 @@ def HexaCell.holds (c : HexaCell) : Prop :=
     ∑ k ∈ Finset.Icc 3 8, faceNum c.piece k = 6 ∧ (c.faceType = 0 ∨ faceNum c.piece c.faceType = 6)
 
 /-- **Goldberg's table as printed** (1977, pp. 100–103; 6-XXI: 1980), at the representatives of the paper's Table 4;
-6-XX-0 is our reconstruction, with Goldberg's caption -/
+6-XX-0 rebuilt from the drawing, with Goldberg's caption -/
 def hexaTable : List HexaCell :=
   [⟨"6-I", goldberg6I 4 5 3 1 2 1 1 3, 12, 4⟩, ⟨"6-II-1", goldberg6II1 2 1 (1 / 4) 3, 12, 0⟩,
     ⟨"6-II-0", goldberg6II0 2 1 (1 / 4), 11, 0⟩, ⟨"6-III-1", goldberg6III1 3 2 2 2 (1 / 2), 12, 0⟩,
@@ -556,407 +560,367 @@ def hexaParents : List (String × Set Space × ℕ × Set Space) := [
 def sevenCubeCluster : Set Space :=
   {z | (∀ i, 0 ≤ z i ∧ z i ≤ 2) ∧ (z 0 ≤ 1 ∨ z 1 ≤ 1 ∨ z 2 ≤ 1)}
 
+/-- Goldberg's 6-XX-1 (1977 p. 103), rebuilt from the drawing and caption (no construction in the text): in the
+square prism `[0,1]² × [0,H]`, corners `(0,0,H)`, `(1,0,H)`, `(0,1,H)`, `(0,0,H-a)`, `(1,0,a)`, `(0,1,a)` and the centre
+`(1/2,1/2,H/2)`; range `H > 0`, `H/2 ≤ a ≤ H` -/
+def goldberg6XX1 (a H : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, H], !₂[1, 0, H], !₂[0, 1, H], !₂[0, 0, H - a], !₂[1, 0, a], !₂[0, 1, a],
+    !₂[1 / 2, 1 / 2, H / 2]}
+
+/-- Goldberg's 6-XX-2 (1977 p. 103), rebuilt from the drawing and caption (no construction in the text): corners
+`B = (0,0,0)`, `L = (1,0,-k)`, `R = (0,1,k)`, `A = (0,0,k+h)`, `L' = (1,0,k)`, `D = (1/2,1/2,k+h/2)`; range `k, h > 0` -/
+def goldberg6XX2 (k h : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, -k], !₂[0, 1, k], !₂[0, 0, h + k], !₂[1, 0, k], !₂[1 / 2, 1 / 2, h / 2 + k]}
+
+/-- the functional `p ↦ n · p` -/
+def ndot (n : Fin 3 → ℝ) (p : Space) : ℝ := n 0 * p 0 + n 1 * p 1 + n 2 * p 2
+
+/-- `P` is the intersection of `k` closed half-spaces (trivial ones allowed): a convex polyhedron with exactly `k`
+faces is `IsInter k` and not `IsInter (k - 1)` -/
+def IsInter (k : ℕ) (P : Set Space) : Prop :=
+  ∃ (n : Fin k → Fin 3 → ℝ) (c : Fin k → ℝ), P = {p | ∀ i, ndot (n i) p ≤ c i}
+
+/-- the cuts of 6-VII/6-VIII and 6-XIII/6-XIV (Goldberg 1977 §4, §7), in the edge basis of the rhombohedron: the half
+cube `0 ≤ x, y, z ≤ 1`, `x + y + z ≤ 3/2` between the half-plane through the axis `x = y = z` along `d = (1, a, -1 - a)`
+and its turn by 120 degrees -/
+def cutPiece (a : ℝ) : Set Space :=
+  {p | 0 ≤ p 0 ∧ 0 ≤ p 1 ∧ 0 ≤ p 2 ∧ p 0 ≤ 1 ∧ p 1 ≤ 1 ∧ p 2 ≤ 1 ∧ p 0 + p 1 + p 2 ≤ 3 / 2 ∧
+    0 ≤ (-1 - 2 * a) * p 0 + (2 + a) * p 1 + (a - 1) * p 2 ∧
+    (a - 1) * p 0 + (-1 - 2 * a) * p 1 + (2 + a) * p 2 ≤ 0}
+
+/-- the same cut in the rhombohedron with edge vectors `(r, s, s)`, `(s, r, s)`, `(s, s, r)` -/
+def rhombCut (r s a : ℝ) : Set Space :=
+  (fun p : Space => !₂[r * p 0 + s * p 1 + s * p 2, s * p 0 + r * p 1 + s * p 2, s * p 0 + s * p 1 + r * p 2]) ''
+    cutPiece a
+
 -- END DEFINITIONS
+
 
 namespace Hexahedra
 
 /-- **6-I: every prism over a convex quadrilateral fills space** -/
 theorem goldberg6I_fillsSpace (b₁ c₁ c₂ d₁ d₂ e₁ e₂ e₃ : ℝ) (hb : 0 < b₁) (hc : 0 < c₂) (hd : 0 < d₂)
     (hC : 0 < (c₁ - b₁) * (d₂ - c₂) - c₂ * (d₁ - c₁)) (hD : 0 < c₁ * d₂ - c₂ * d₁) (he : e₃ ≠ 0) :
-    FillsSpace (goldberg6I b₁ c₁ c₂ d₁ d₂ e₁ e₂ e₃) := by
-  sorry
-
+    FillsSpace (goldberg6I b₁ c₁ c₂ d₁ d₂ e₁ e₂ e₃) := by sorry
 /-- **6-II-1 fills space** -/
 theorem goldberg6II1_fillsSpace (p q s h : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) (hh : 2 * (s * p) < h) :
-    FillsSpace (goldberg6II1 p q s h) := by
-  sorry
-
+    FillsSpace (goldberg6II1 p q s h) := by sorry
 /-- **6-II-0 fills space** -/
 theorem goldberg6II0_fillsSpace (p q s : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) :
-    FillsSpace (goldberg6II0 p q s) := by
-  sorry
-
+    FillsSpace (goldberg6II0 p q s) := by sorry
 /-- **6-III-1 fills space** -/
 theorem goldberg6III1_fillsSpace (X x₀ H m k : ℝ) (hx : 0 < x₀) (hX : x₀ < X) (hH : 0 < H) (hm : 0 < m) (hk : 0 ≤ k)
     (hkm : k * m < x₀) :
-    FillsSpace (goldberg6III1 X x₀ H m k) := by
-  sorry
-
+    FillsSpace (goldberg6III1 X x₀ H m k) := by sorry
 /-- **6-III-0 fills space** -/
 theorem goldberg6III0_fillsSpace (X x₀ H m : ℝ) (hx : 0 < x₀) (hX : x₀ < X) (hH : 0 < H) (hm : 0 < m) :
-    FillsSpace (goldberg6III0 X x₀ H m) := by
-  sorry
-
+    FillsSpace (goldberg6III0 X x₀ H m) := by sorry
 /-- **6-IV-1 fills space** -/
 theorem goldberg6IV1_fillsSpace (α β t : ℝ) (ht : |α + β| + |α - β| < t) :
-    FillsSpace (goldberg6IV1 α β t) := by
-  sorry
-
+    FillsSpace (goldberg6IV1 α β t) := by sorry
 /-- **6-IV-0 fills space** -/
 theorem goldberg6IV0_fillsSpace (α β : ℝ) (hβ : 0 < β) (hαβ : β < α) :
-    FillsSpace (goldberg6IV0 α β) := by
-  sorry
-
+    FillsSpace (goldberg6IV0 α β) := by sorry
 /-- **6-V-1 fills space** -/
 theorem goldberg6V1_fillsSpace (α β t : ℝ) (ht : |α| + |β| < t) :
-    FillsSpace (goldberg6V1 α β t) := by
-  sorry
-
+    FillsSpace (goldberg6V1 α β t) := by sorry
 /-- **6-V-0 fills space** -/
 theorem goldberg6V0_fillsSpace (α β : ℝ) (hα : 0 < α) (hβ : 0 < β) :
-    FillsSpace (goldberg6V0 α β) := by
-  sorry
-
+    FillsSpace (goldberg6V0 α β) := by sorry
 /-- **6-VI fills space** -/
 theorem goldberg6VI_fillsSpace :
-    FillsSpace (goldberg6VI) := by
-  sorry
-
+    FillsSpace (goldberg6VI) := by sorry
 /-- **6-VII: for every nondegenerate trigonal rhombohedron (`r ≠ s`, `r + 2 s ≠ 0`), its specified one-sixth piece
 `goldberg6VII r s` fills space** -/
 theorem goldberg6VII_fillsSpace (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
-    FillsSpace (goldberg6VII r s) := by
-  sorry
-
+    FillsSpace (goldberg6VII r s) := by sorry
 /-- **6-VIII fills space** -/
 theorem goldberg6VIII_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : 0 < a) :
-    FillsSpace (goldberg6VIII r s a) := by
-  sorry
-
+    FillsSpace (goldberg6VIII r s a) := by sorry
 /-- **6-IX fills space** -/
 theorem goldberg6IX_fillsSpace :
-    FillsSpace (goldberg6IX) := by
-  sorry
-
+    FillsSpace (goldberg6IX) := by sorry
 /-- **6-X fills space** -/
 theorem goldberg6X_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha0 : -1 / 2 < a) (ha1 : a < 1) :
-    FillsSpace (goldberg6X r s a) := by
-  sorry
-
+    FillsSpace (goldberg6X r s a) := by sorry
 /-- **6-XI fills space** -/
 theorem goldberg6XI_fillsSpace (m : ℝ) (hm0 : 0 ≤ m) (hm1 : m < 1) :
-    FillsSpace (goldberg6XI m) := by
-  sorry
-
+    FillsSpace (goldberg6XI m) := by sorry
 /-- **6-XII fills space** -/
 theorem goldberg6XII_fillsSpace :
-    FillsSpace (goldberg6XII) := by
-  sorry
-
+    FillsSpace (goldberg6XII) := by sorry
 /-- **6-XIII fills space** -/
 theorem goldberg6XIII_fillsSpace :
-    FillsSpace (goldberg6XIII) := by
-  sorry
-
+    FillsSpace (goldberg6XIII) := by sorry
 /-- **6-XIV fills space** -/
 theorem goldberg6XIV_fillsSpace (a : ℝ) (ha0 : -1 < a) (ha1 : a < 0) :
-    FillsSpace (goldberg6XIV a) := by
-  sorry
-
+    FillsSpace (goldberg6XIV a) := by sorry
 /-- **6-XV fills space** -/
 theorem goldberg6XV_fillsSpace (a h ζ : ℝ) (ha : 0 < a) (hh : 0 < h) (hζ : 2 * a + h < ζ) :
-    FillsSpace (goldberg6XV a h ζ) := by
-  sorry
-
+    FillsSpace (goldberg6XV a h ζ) := by sorry
 /-- **6-XVI (the clam) fills space** -/
 theorem goldberg6XVI_fillsSpace :
-    FillsSpace (goldberg6XVI) := by
-  sorry
-
+    FillsSpace (goldberg6XVI) := by sorry
 /-- **6-XVII fills space** -/
 theorem goldberg6XVII_fillsSpace (t : ℝ) (ht : 0 < t) :
-    FillsSpace (goldberg6XVII t) := by
-  sorry
-
+    FillsSpace (goldberg6XVII t) := by sorry
 /-- **6-XVIII fills space** -/
 theorem goldberg6XVIII_fillsSpace (w b c L dx : ℝ) (hw : 0 < w) (hb : 0 < b) (hc : 0 < c) (hL : 0 < L) :
-    FillsSpace (goldberg6XVIII w b c L dx) := by
-  sorry
-
+    FillsSpace (goldberg6XVIII w b c L dx) := by sorry
 /-- **6-XIX fills space** -/
 theorem goldberg6XIX_fillsSpace (w c L dx e : ℝ) (hw : 0 < w) (hc : 0 < c) (hL : 0 < L) (he : 0 < e) (hew : e < w) :
-    FillsSpace (goldberg6XIX w c L dx e) := by
-  sorry
-
+    FillsSpace (goldberg6XIX w c L dx e) := by sorry
 /-- **6-XX fills space** -/
 theorem goldberg6XX_fillsSpace :
-    FillsSpace (goldberg6XX) := by
-  sorry
-
-/-- **6-XX-0, our reconstruction (not Goldberg's construction) fills space** -/
+    FillsSpace (goldberg6XX) := by sorry
+/-- **6-XX-0 fills space** (rebuilt from the drawing and caption) -/
 theorem goldberg6XX0_fillsSpace (lam : ℝ) (hl : 0 < lam) :
-    FillsSpace (goldberg6XX0 lam) := by
-  sorry
-
+    FillsSpace (goldberg6XX0 lam) := by sorry
 /-- **6-XXI (1980) fills space** -/
 theorem goldberg6XXI_fillsSpace (lam : ℝ) (hl : 0 < lam) :
-    FillsSpace (goldberg6XXI lam) := by
-  sorry
-
+    FillsSpace (goldberg6XXI lam) := by sorry
 /-- **the one lemma of the mirror arguments**: an isometric image (mirrors included) of a space-filler fills space -/
 theorem fillsSpace_isometry_image (g : Space ≃ᵃⁱ[ℝ] Space) (P : Set Space) (hP : FillsSpace P) :
-    FillsSpace (g '' P) := by
-  sorry
-
+    FillsSpace (g '' P) := by sorry
 /-- **6-III-1 with `k < 0` fills space** (the mirror image of the member `-k`) -/
 theorem goldberg6III1_fillsSpace_neg (X x₀ H m k : ℝ) (hx : 0 < x₀) (hX : x₀ < X) (hH : 0 < H) (hm : 0 < m)
     (hk : k < 0) (hkm : -x₀ < k * m) :
-    FillsSpace (goldberg6III1 X x₀ H m k) := by
-  sorry
-
+    FillsSpace (goldberg6III1 X x₀ H m k) := by sorry
 /-- **the cuts of 6-III beyond the wide face (`k m ≥ X`) fill space** -/
 theorem goldberg6IIIWide_fillsSpace (X x₀ H m k : ℝ) (hx : 0 < x₀) (hX : x₀ < X) (hH : 0 < H) (hm : 0 < m)
     (hk : X ≤ k * m) :
-    FillsSpace (goldberg6IIIWide X x₀ H m k) := by
-  sorry
-
+    FillsSpace (goldberg6IIIWide X x₀ H m k) := by sorry
 /-- **6-VIII with `a < -1` fills space** (the mirror image of the member `-1 - a`) -/
 theorem goldberg6VIIIneg_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : a < -1) :
-    FillsSpace (goldberg6VIIIneg r s a) := by
-  sorry
-
+    FillsSpace (goldberg6VIIIneg r s a) := by sorry
 /-- **6-X with `a > 1` fills space** (the mirror image of the member `1 / a`) -/
 theorem goldberg6XA_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : 1 < a) :
-    FillsSpace (goldberg6XA r s a) := by
-  sorry
-
+    FillsSpace (goldberg6XA r s a) := by sorry
 /-- **6-X with `a < -2` fills space** (a turn of the member `-1 / (1 + a)` about the 3-fold axis) -/
 theorem goldberg6XB_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : a < -2) :
-    FillsSpace (goldberg6XB r s a) := by
-  sorry
-
+    FillsSpace (goldberg6XB r s a) := by sorry
 /-- **6-X with `-2 < a < -1/2` fills space** (the mirror image of the member `-1 - a`) -/
 theorem goldberg6XC_fillsSpace (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha0 : -2 < a) (ha1 : a < -1 / 2) :
-    FillsSpace (goldberg6XC r s a) := by
-  sorry
-
+    FillsSpace (goldberg6XC r s a) := by sorry
 /-- **6-XI with `-1 < m < 0` fills space** (the mirror image of the member `-m`) -/
 theorem goldberg6XI_fillsSpace_neg (m : ℝ) (hm0 : -1 < m) (hm1 : m < 0) :
-    FillsSpace (goldberg6XI m) := by
-  sorry
-
+    FillsSpace (goldberg6XI m) := by sorry
 /-- **6-XVII with `t < 0` fills space** (the mirror image of the member `-t`) -/
 theorem goldberg6XVIIneg_fillsSpace (t : ℝ) (ht : t < 0) :
-    FillsSpace (goldberg6XVIIneg t) := by
-  sorry
+    FillsSpace (goldberg6XVIIneg t) := by sorry
 
 /-! ## Proposition 6: chirality and directly congruent copies; Theorem 2: Goldberg's table -/
 
 /-- **6-I is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
 theorem goldberg6I_direct :
-    ¬ Achiral (goldberg6I 4 5 3 1 2 1 1 3) ∧ FillsSpaceDirect (goldberg6I 4 5 3 1 2 1 1 3) := by
-  sorry
-
+    ¬ Achiral (goldberg6I 4 5 3 1 2 1 1 3) ∧ FillsSpaceDirect (goldberg6I 4 5 3 1 2 1 1 3) := by sorry
 /-- **6-III-1 is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
 theorem goldberg6III1_direct :
-    ¬ Achiral (goldberg6III1 3 2 2 2 (1 / 2)) ∧ FillsSpaceDirect (goldberg6III1 3 2 2 2 (1 / 2)) := by
-  sorry
-
+    ¬ Achiral (goldberg6III1 3 2 2 2 (1 / 2)) ∧ FillsSpaceDirect (goldberg6III1 3 2 2 2 (1 / 2)) := by sorry
 /-- **6-III-0 is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
 theorem goldberg6III0_direct :
-    ¬ Achiral (goldberg6III0 3 2 2 2) ∧ FillsSpaceDirect (goldberg6III0 3 2 2 2) := by
-  sorry
-
+    ¬ Achiral (goldberg6III0 3 2 2 2) ∧ FillsSpaceDirect (goldberg6III0 3 2 2 2) := by sorry
 /-- **6-IV-1 is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
 theorem goldberg6IV1_direct :
-    ¬ Achiral (goldberg6IV1 (1 / 2) (1 / 4) 2) ∧ FillsSpaceDirect (goldberg6IV1 (1 / 2) (1 / 4) 2) := by
-  sorry
-
+    ¬ Achiral (goldberg6IV1 (1 / 2) (1 / 4) 2) ∧ FillsSpaceDirect (goldberg6IV1 (1 / 2) (1 / 4) 2) := by sorry
 /-- **6-IV-0 is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
 theorem goldberg6IV0_direct :
-    ¬ Achiral (goldberg6IV0 (1 / 2) (1 / 4)) ∧ FillsSpaceDirect (goldberg6IV0 (1 / 2) (1 / 4)) := by
-  sorry
-
+    ¬ Achiral (goldberg6IV0 (1 / 2) (1 / 4)) ∧ FillsSpaceDirect (goldberg6IV0 (1 / 2) (1 / 4)) := by sorry
 /-- **6-X is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
 theorem goldberg6X_direct :
-    ¬ Achiral (goldberg6X 2 0 (1 / 3)) ∧ FillsSpaceDirect (goldberg6X 2 0 (1 / 3)) := by
-  sorry
-
+    ¬ Achiral (goldberg6X 2 0 (1 / 3)) ∧ FillsSpaceDirect (goldberg6X 2 0 (1 / 3)) := by sorry
 /-- **6-XV is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
 theorem goldberg6XV_direct :
-    ¬ Achiral (goldberg6XV (1 / 2) 1 3) ∧ FillsSpaceDirect (goldberg6XV (1 / 2) 1 3) := by
-  sorry
-
+    ¬ Achiral (goldberg6XV (1 / 2) 1 3) ∧ FillsSpaceDirect (goldberg6XV (1 / 2) 1 3) := by sorry
 /-- **6-XVIII is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
 theorem goldberg6XVIII_direct :
-    ¬ Achiral (goldberg6XVIII 1 1 1 3 0) ∧ FillsSpaceDirect (goldberg6XVIII 1 1 1 3 0) := by
-  sorry
-
+    ¬ Achiral (goldberg6XVIII 1 1 1 3 0) ∧ FillsSpaceDirect (goldberg6XVIII 1 1 1 3 0) := by sorry
 /-- **6-XIX is chiral, and fills space by directly congruent copies** (the representative of Table 4) -/
 theorem goldberg6XIX_direct :
-    ¬ Achiral (goldberg6XIX 1 2 2 0 (1 / 2)) ∧ FillsSpaceDirect (goldberg6XIX 1 2 2 0 (1 / 2)) := by
-  sorry
-
+    ¬ Achiral (goldberg6XIX 1 2 2 0 (1 / 2)) ∧ FillsSpaceDirect (goldberg6XIX 1 2 2 0 (1 / 2)) := by sorry
 /-- **6-XVII is chiral (at `t = 1`), and every member fills space by directly congruent copies** -/
 theorem goldberg6XVII_direct :
-    ¬ Achiral (goldberg6XVII 1) ∧ ∀ t : ℝ, 0 < t → FillsSpaceDirect (goldberg6XVII t) := by
-  sorry
-
+    ¬ Achiral (goldberg6XVII 1) ∧ ∀ t : ℝ, 0 < t → FillsSpaceDirect (goldberg6XVII t) := by sorry
 /-- **6-II-1 is achiral, and fills space by directly congruent copies** -/
 theorem goldberg6II1_direct (p q s h : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) (hh : 2 * (s * p) < h) :
-    Achiral (goldberg6II1 p q s h) ∧ FillsSpaceDirect (goldberg6II1 p q s h) := by
-  sorry
-
+    Achiral (goldberg6II1 p q s h) ∧ FillsSpaceDirect (goldberg6II1 p q s h) := by sorry
 /-- **6-II-0 is achiral, and fills space by directly congruent copies** -/
 theorem goldberg6II0_direct (p q s : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) :
-    Achiral (goldberg6II0 p q s) ∧ FillsSpaceDirect (goldberg6II0 p q s) := by
-  sorry
-
+    Achiral (goldberg6II0 p q s) ∧ FillsSpaceDirect (goldberg6II0 p q s) := by sorry
 /-- **6-V-1 is achiral, and fills space by directly congruent copies** -/
 theorem goldberg6V1_direct (α β t : ℝ) (ht : |α| + |β| < t) :
-    Achiral (goldberg6V1 α β t) ∧ FillsSpaceDirect (goldberg6V1 α β t) := by
-  sorry
-
+    Achiral (goldberg6V1 α β t) ∧ FillsSpaceDirect (goldberg6V1 α β t) := by sorry
 /-- **6-V-0 is achiral, and fills space by directly congruent copies** -/
 theorem goldberg6V0_direct (α β : ℝ) (hα : 0 < α) (hβ : 0 < β) :
-    Achiral (goldberg6V0 α β) ∧ FillsSpaceDirect (goldberg6V0 α β) := by
-  sorry
-
+    Achiral (goldberg6V0 α β) ∧ FillsSpaceDirect (goldberg6V0 α β) := by sorry
 /-- **6-VI is achiral, and fills space by directly congruent copies** -/
 theorem goldberg6VI_direct :
-    Achiral (goldberg6VI) ∧ FillsSpaceDirect (goldberg6VI) := by
-  sorry
-
+    Achiral (goldberg6VI) ∧ FillsSpaceDirect (goldberg6VI) := by sorry
 /-- **6-VII is achiral, and fills space by directly congruent copies** -/
 theorem goldberg6VII_direct (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
-    Achiral (goldberg6VII r s) ∧ FillsSpaceDirect (goldberg6VII r s) := by
-  sorry
-
+    Achiral (goldberg6VII r s) ∧ FillsSpaceDirect (goldberg6VII r s) := by sorry
 /-- **6-VIII is achiral, and fills space by directly congruent copies** (`a = 1`) -/
 theorem goldberg6VIII_direct (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
-    Achiral (goldberg6VIII r s 1) ∧ FillsSpaceDirect (goldberg6VIII r s 1) := by
-  sorry
-
+    Achiral (goldberg6VIII r s 1) ∧ FillsSpaceDirect (goldberg6VIII r s 1) := by sorry
 /-- **6-IX is achiral, and fills space by directly congruent copies** -/
 theorem goldberg6IX_direct :
-    Achiral (goldberg6IX) ∧ FillsSpaceDirect (goldberg6IX) := by
-  sorry
-
+    Achiral (goldberg6IX) ∧ FillsSpaceDirect (goldberg6IX) := by sorry
 /-- **6-XI is achiral, and fills space by directly congruent copies** -/
 theorem goldberg6XI_direct (m : ℝ) (hm0 : 0 ≤ m) (hm1 : m < 1) :
-    Achiral (goldberg6XI m) ∧ FillsSpaceDirect (goldberg6XI m) := by
-  sorry
-
+    Achiral (goldberg6XI m) ∧ FillsSpaceDirect (goldberg6XI m) := by sorry
 /-- **6-XII is achiral, and fills space by directly congruent copies** -/
 theorem goldberg6XII_direct :
-    Achiral (goldberg6XII) ∧ FillsSpaceDirect (goldberg6XII) := by
-  sorry
-
+    Achiral (goldberg6XII) ∧ FillsSpaceDirect (goldberg6XII) := by sorry
 /-- **6-XIII is achiral, and fills space by directly congruent copies** -/
 theorem goldberg6XIII_direct :
-    Achiral (goldberg6XIII) ∧ FillsSpaceDirect (goldberg6XIII) := by
-  sorry
-
+    Achiral (goldberg6XIII) ∧ FillsSpaceDirect (goldberg6XIII) := by sorry
 /-- **6-XIV is achiral, and fills space by directly congruent copies** (`a = -1/2`) -/
 theorem goldberg6XIV_direct :
-    Achiral (goldberg6XIV (-1 / 2)) ∧ FillsSpaceDirect (goldberg6XIV (-1 / 2)) := by
-  sorry
-
+    Achiral (goldberg6XIV (-1 / 2)) ∧ FillsSpaceDirect (goldberg6XIV (-1 / 2)) := by sorry
 /-- **6-XVI is achiral, and fills space by directly congruent copies** -/
 theorem goldberg6XVI_direct :
-    Achiral (goldberg6XVI) ∧ FillsSpaceDirect (goldberg6XVI) := by
-  sorry
-
+    Achiral (goldberg6XVI) ∧ FillsSpaceDirect (goldberg6XVI) := by sorry
 /-- **6-XX is achiral, and fills space by directly congruent copies** -/
 theorem goldberg6XX_direct :
-    Achiral (goldberg6XX) ∧ FillsSpaceDirect (goldberg6XX) := by
-  sorry
-
+    Achiral (goldberg6XX) ∧ FillsSpaceDirect (goldberg6XX) := by sorry
 /-- **6-XX-0 is achiral, and fills space by directly congruent copies** -/
 theorem goldberg6XX0_direct (lam : ℝ) (hl : 0 < lam) :
-    Achiral (goldberg6XX0 lam) ∧ FillsSpaceDirect (goldberg6XX0 lam) := by
-  sorry
-
+    Achiral (goldberg6XX0 lam) ∧ FillsSpaceDirect (goldberg6XX0 lam) := by sorry
 /-- **6-XXI is achiral, and fills space by directly congruent copies** -/
 theorem goldberg6XXI_direct (lam : ℝ) (hl : 0 < lam) :
-    Achiral (goldberg6XXI lam) ∧ FillsSpaceDirect (goldberg6XXI lam) := by
-  sorry
-
+    Achiral (goldberg6XXI lam) ∧ FillsSpaceDirect (goldberg6XXI lam) := by sorry
 /-- **Theorem 2, Goldberg's table**: every cell of every entry holds at the representative of Table 4 (the printed number of edges, four fewer vertices, six faces, the face type of the name), except the edge count of 6-XIV -/
 theorem goldberg_table :
-    ∀ c ∈ hexaTable, c.sym ≠ "6-XIV" → c.holds := by
-  sorry
-
+    ∀ c ∈ hexaTable, c.sym ≠ "6-XIV" → c.holds := by sorry
 /-- **the correction of 6-XIV**: 11 edges and 7 vertices; the printed 12 fails -/
 theorem goldberg6XIV_edges :
     HexaCell.holds ⟨"6-XIV", goldberg6XIV (-1 / 2), 11, 0⟩ ∧
-      ∀ c ∈ hexaTable, c.sym = "6-XIV" → ¬ c.holds := by
-  sorry
-
+      ∀ c ∈ hexaTable, c.sym = "6-XIV" → ¬ c.holds := by sorry
 /-- **§3: the other two cases of the cut of the trapezoidal prism** (`k = X/m`: 11 edges; `k > X/m`: 12 edges) -/
 theorem goldberg6III_cases :
     HexaCell.holds ⟨"6-III, k = X/m", goldberg6IIIWide 3 2 2 2 (3 / 2), 11, 0⟩ ∧
-      HexaCell.holds ⟨"6-III, k > X/m", goldberg6IIIWide 3 2 2 2 3, 12, 0⟩ := by
-  sorry
-
+      HexaCell.holds ⟨"6-III, k > X/m", goldberg6IIIWide 3 2 2 2 3, 12, 0⟩ := by sorry
 /-- **§4: the five points span a tetrahedron**: 4 corners, 6 edges, 4 faces -/
 theorem cubeDiagonalPart_faces :
     (cubeDiagonalPart.extremePoints ℝ).ncard = 4 ∧ faceNum cubeDiagonalPart 2 = 6 ∧
-      ∑ k ∈ Finset.Icc 3 8, faceNum cubeDiagonalPart k = 4 := by
-  sorry
-
+      ∑ k ∈ Finset.Icc 3 8, faceNum cubeDiagonalPart k = 4 := by sorry
 /-- **§6: the five points span a hexahedron with 9 edges**, not the 12 of the caption it is given for -/
 theorem truncOctPart_edges :
-    HexaCell.holds ⟨"§6", truncOctPart, 9, 0⟩ ∧ ¬ HexaCell.holds ⟨"§6", truncOctPart, 12, 0⟩ := by
-  sorry
-
+    HexaCell.holds ⟨"§6", truncOctPart, 9, 0⟩ ∧ ¬ HexaCell.holds ⟨"§6", truncOctPart, 12, 0⟩ := by sorry
 /-- **Goldberg's fractions** (Theorem 2): at the representatives of Table 4, `n` copies of each piece fill its parent,
 for every row of `hexaParents` -/
-theorem goldberg_fractions : ∀ r ∈ hexaParents, FilledBy r.2.1 r.2.2.1 r.2.2.2 := by
-  sorry
-
+theorem goldberg_fractions : ∀ r ∈ hexaParents, FilledBy r.2.1 r.2.2.1 r.2.2.2 := by sorry
 /-- **6-XV is half of 5-XII**, for every member -/
 theorem goldberg6XV_half {a h ζ : ℝ} (ha : 0 < a) (hh : 0 < h) (hζ : 2 * a + h < ζ) :
-    FilledBy (goldberg6XV a h ζ) 2 (goldberg5XII a h) := by
-  sorry
-
+    FilledBy (goldberg6XV a h ζ) 2 (goldberg5XII a h) := by sorry
 /-- **6-XVII is half of the clam 6-XVI**, for every member -/
-theorem goldberg6XVII_half {t : ℝ} (ht : 0 < t) : FilledBy (goldberg6XVII t) 2 goldberg6XVI := by
-  sorry
-
+theorem goldberg6XVII_half {t : ℝ} (ht : 0 < t) : FilledBy (goldberg6XVII t) 2 goldberg6XVI := by sorry
 /-- **6-XXI is a third of the seven-cube cluster** (1980; at `λ = 1`) -/
-theorem goldberg6XXI_third : FilledBy (goldberg6XXI 1) 3 sevenCubeCluster := by
-  sorry
-
+theorem goldberg6XXI_third : FilledBy (goldberg6XXI 1) 3 sevenCubeCluster := by sorry
 /-- **§6: the five points are not 1/24 of the truncated octahedron** (their solid has volume `1`, not `32/24`) -/
-theorem truncOctPart_not_fraction : ¬ FilledBy truncOctPart 24 truncOct := by
-  sorry
-
+theorem truncOctPart_not_fraction : ¬ FilledBy truncOctPart 24 truncOct := by sorry
 /-- **6-XI with `m` and `-m`**: `goldberg6XI m` is the mirror `x ↔ y` of `goldberg6XI (-m)` -/
 theorem goldberg6XI_neg_image (m : ℝ) :
-    goldberg6XI m = (fun p : Space => !₂[p 1, p 0, p 2]) '' goldberg6XI (-m) := by
-  sorry
-
+    goldberg6XI m = (fun p : Space => !₂[p 1, p 0, p 2]) '' goldberg6XI (-m) := by sorry
 /-- **6-XVII with `t < 0` as an image**: `goldberg6XVIIneg t` is the mirror `y ↔ z` of `goldberg6XVII (-t)` -/
 theorem goldberg6XVIIneg_image (t : ℝ) :
-    goldberg6XVIIneg t = (fun p : Space => !₂[p 0, p 2, p 1]) '' goldberg6XVII (-t) := by
-  sorry
-
+    goldberg6XVIIneg t = (fun p : Space => !₂[p 0, p 2, p 1]) '' goldberg6XVII (-t) := by sorry
 /-- **6-III-1 with `k` and `-k`**: `goldberg6III1 X x₀ H m k` is the mirror `y ↦ -y` of the cut with `-k` -/
 theorem goldberg6III1_neg_image (X x₀ H m k : ℝ) :
-    goldberg6III1 X x₀ H m k = (fun p : Space => !₂[p 0, -p 1, p 2]) '' goldberg6III1 X x₀ H m (-k) := by
-  sorry
-
+    goldberg6III1 X x₀ H m k = (fun p : Space => !₂[p 0, -p 1, p 2]) '' goldberg6III1 X x₀ H m (-k) := by sorry
 /-- **6-VIII with `a < -1` as an image**: `goldberg6VIIIneg r s a` is the mirror `x ↔ y` of the member `-1 - a` -/
 theorem goldberg6VIIIneg_image (r s a : ℝ) (ha : a ≠ 0) :
-    goldberg6VIIIneg r s a = (fun p : Space => !₂[p 1, p 0, p 2]) '' goldberg6VIII r s (-1 - a) := by
-  sorry
-
+    goldberg6VIIIneg r s a = (fun p : Space => !₂[p 1, p 0, p 2]) '' goldberg6VIII r s (-1 - a) := by sorry
 /-- **6-X with `a > 1` as an image**: `goldberg6XA r s a` is the mirror `x ↔ z` of the member `1 / a` -/
 theorem goldberg6XA_image (r s a : ℝ) (ha : 1 < a) :
-    goldberg6XA r s a = (fun p : Space => !₂[p 2, p 1, p 0]) '' goldberg6X r s (1 / a) := by
-  sorry
-
+    goldberg6XA r s a = (fun p : Space => !₂[p 2, p 1, p 0]) '' goldberg6X r s (1 / a) := by sorry
 /-- **6-X with `a < -2` as an image**: `goldberg6XB r s a` is the turn `(x, y, z) ↦ (y, z, x)` of the member
 `-1 / (1 + a)` -/
 theorem goldberg6XB_image (r s a : ℝ) (ha : a < -2) :
-    goldberg6XB r s a = (fun p : Space => !₂[p 1, p 2, p 0]) '' goldberg6X r s (-1 / (1 + a)) := by
-  sorry
-
+    goldberg6XB r s a = (fun p : Space => !₂[p 1, p 2, p 0]) '' goldberg6X r s (-1 / (1 + a)) := by sorry
 /-- **6-X with `-2 < a < -1/2` as an image**: `goldberg6XC r s a` is the mirror `x ↔ y` of the member `-1 - a` -/
 theorem goldberg6XC_image (r s a : ℝ) (ha0 : -2 < a) (ha1 : a < -1 / 2) :
-    goldberg6XC r s a = (fun p : Space => !₂[p 1, p 0, p 2]) '' goldberg6X r s (-1 - a) := by
-  sorry
+    goldberg6XC r s a = (fun p : Space => !₂[p 1, p 0, p 2]) '' goldberg6X r s (-1 - a) := by sorry
+/-- **6-XX-1 (rebuilt from the drawing) fills space**, every member `H > 0`, `H/2 ≤ a ≤ H` -/
+theorem goldberg6XX1_fillsSpace (a H : ℝ) (hH : 0 < H) (h1 : H ≤ 2 * a) (h2 : a ≤ H) :
+    FillsSpace (goldberg6XX1 a H) := by sorry
+/-- **6-XX-2 (rebuilt from the drawing) fills space**, every member `k, h > 0` -/
+theorem goldberg6XX2_fillsSpace (k h : ℝ) (hk : 0 < k) (hh : 0 < h) :
+    FillsSpace (goldberg6XX2 k h) := by sorry
+/-- **6-XX-1 is achiral, and fills space by directly congruent copies**, every member -/
+theorem goldberg6XX1_direct (a H : ℝ) (hH : 0 < H) (h1 : H ≤ 2 * a) (h2 : a ≤ H) :
+    Achiral (goldberg6XX1 a H) ∧ FillsSpaceDirect (goldberg6XX1 a H) := by sorry
+/-- **6-XX-2 fills space by directly congruent copies** (its tiling uses proper motions only), every member -/
+theorem goldberg6XX2_direct (k h : ℝ) (hk : 0 < k) (hh : 0 < h) : FillsSpaceDirect (goldberg6XX2 k h) := by sorry
+/-- **6-XX-0 is the end member `a = H` of 6-XX-1**: 6-XX-0 with stretch `√2 H` is the image of 6-XX-1 with `a = H`
+under the point map `x ↦ (-x₀ + x₁, √2 H - √2 x₂, 1 - x₀ - x₁)` -/
+theorem goldberg6XX0_eq_image (H : ℝ) :
+    goldberg6XX0 (Real.sqrt 2 * H) = (fun x : Space => !₂[-x 0 + x 1, Real.sqrt 2 * H - Real.sqrt 2 * x 2, 1 - x 0 - x 1]) ''
+      goldberg6XX1 H H := by sorry
+/-- the point map of `goldberg6XX0_eq_image` multiplies every distance by `√2`: it is a similarity -/
+theorem goldberg6XX0_map_dist (H : ℝ) (x y : Space) :
+    dist (!₂[-x 0 + x 1, Real.sqrt 2 * H - Real.sqrt 2 * x 2, 1 - x 0 - x 1] : Space)
+      (!₂[-y 0 + y 1, Real.sqrt 2 * H - Real.sqrt 2 * y 2, 1 - y 0 - y 1]) = Real.sqrt 2 * dist x y := by sorry
+/-- **the cut scope** (6-VII/6-VIII): among the positions `-1 < a < 0` (the half-planes cut the small triangles) the part has at most six faces only for `a = -1/2` -/
+theorem cutPiece_isInter_six_iff (a : ℝ) (h1 : -1 < a) (h0 : a < 0) :
+    IsInter 6 (cutPiece a) ↔ a = -1 / 2 := by sorry
+/-- every position `-1 < a < 0` gives at most seven faces -/
+theorem cutPiece_cut_seven (a : ℝ) (h1 : -1 < a) (h0 : a < 0) :
+    IsInter 7 (cutPiece a) := by sorry
+/-- at `a = -1/2` exactly six faces -/
+theorem cutPiece_mid :
+    IsInter 6 (cutPiece (-1 / 2)) ∧ ¬ IsInter 5 (cutPiece (-1 / 2)) := by sorry
+/-- for `a > 0` (no small triangle cut) exactly six faces -/
+theorem cutPiece_noncut (a : ℝ) (h0 : 0 < a) :
+    IsInter 6 (cutPiece a) ∧ ¬ IsInter 5 (cutPiece a) := by sorry
+/-- at the boundary position `a = 0` exactly six faces -/
+theorem cutPiece_zero :
+    IsInter 6 (cutPiece 0) ∧ ¬ IsInter 5 (cutPiece 0) := by sorry
+/-- at the boundary position `a = -1` exactly six faces -/
+theorem cutPiece_neg_one :
+    IsInter 6 (cutPiece (-1)) ∧ ¬ IsInter 5 (cutPiece (-1)) := by sorry
+/-- **the cut scope in every nondegenerate trigonal rhombohedron** (with `r, s = -1, 1`: 6-XIII/6-XIV) -/
+theorem rhombCut_isInter_six_iff (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha1 : -1 < a) (ha0 : a < 0) :
+    IsInter 6 (rhombCut r s a) ↔ a = -1 / 2 := by sorry
+/-- in every rhombohedron, every position `-1 < a < 0` gives at most seven faces -/
+theorem rhombCut_cut_seven (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha1 : -1 < a) (ha0 : a < 0) :
+    IsInter 7 (rhombCut r s a) := by sorry
+/-- in every rhombohedron, at `a = -1/2` exactly six faces -/
+theorem rhombCut_mid (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    IsInter 6 (rhombCut r s (-1 / 2)) ∧ ¬ IsInter 5 (rhombCut r s (-1 / 2)) := by sorry
+/-- in every rhombohedron, for `a > 0` exactly six faces -/
+theorem rhombCut_noncut (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : 0 < a) :
+    IsInter 6 (rhombCut r s a) ∧ ¬ IsInter 5 (rhombCut r s a) := by sorry
+/-- in every rhombohedron, at `a = 0` exactly six faces -/
+theorem rhombCut_zero (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    IsInter 6 (rhombCut r s 0) ∧ ¬ IsInter 5 (rhombCut r s 0) := by sorry
+/-- in every rhombohedron, at `a = -1` exactly six faces -/
+theorem rhombCut_neg_one (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    IsInter 6 (rhombCut r s (-1)) ∧ ¬ IsInter 5 (rhombCut r s (-1)) := by sorry
+/-- **6-VII is the part at `a = -1/2`** -/
+theorem goldberg6VII_eq_rhombCut (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    goldberg6VII r s = rhombCut r s (-1 / 2) := by sorry
+/-- **6-XIII is the mirror image (`y ↔ z`) of the part at `a = -1/2` in the rhombohedron `r, s = -1, 1`** -/
+theorem goldberg6XIII_eq_rhombCut :
+    goldberg6XIII = (fun p : Space => !₂[p 0, p 2, p 1]) '' rhombCut (-1) 1 (-1 / 2) := by sorry
+/-- **6-VII has exactly six faces** -/
+theorem goldberg6VII_six (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    IsInter 6 (goldberg6VII r s) ∧ ¬ IsInter 5 (goldberg6VII r s) := by sorry
+/-- **6-XIII has exactly six faces** -/
+theorem goldberg6XIII_six :
+    IsInter 6 goldberg6XIII ∧ ¬ IsInter 5 goldberg6XIII := by sorry
+/-- **6-VIII is the part for `a > 0`** -/
+theorem goldberg6VIII_eq_rhombCut (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : 0 < a) :
+    goldberg6VIII r s a = rhombCut r s a := by sorry
+/-- **6-XIV is the mirror image (`y ↔ z`) of the part for `b = -a/(1+a) > 0` in the rhombohedron `r, s = -1, 1`** -/
+theorem goldberg6XIV_eq_rhombCut (a : ℝ) (ha0 : -1 < a) (ha1 : a < 0) :
+    goldberg6XIV a = (fun p : Space => !₂[p 0, p 2, p 1]) '' rhombCut (-1) 1 (-a / (1 + a)) := by sorry
+/-- **6-VIII has exactly six faces** -/
+theorem goldberg6VIII_six (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : 0 < a) :
+    IsInter 6 (goldberg6VIII r s a) ∧ ¬ IsInter 5 (goldberg6VIII r s a) := by sorry
+/-- **6-XIV has exactly six faces** -/
+theorem goldberg6XIV_six (a : ℝ) (ha0 : -1 < a) (ha1 : a < 0) :
+    IsInter 6 (goldberg6XIV a) ∧ ¬ IsInter 5 (goldberg6XIV a) := by sorry
 
 end Hexahedra
 

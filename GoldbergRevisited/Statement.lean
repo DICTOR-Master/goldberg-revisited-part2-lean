@@ -170,8 +170,9 @@ whose countably many isometric copies cover space, have pairwise disjoint interi
   `z = L/2`) by the plane through `(-e, 0, 0)` and `(dx + e, 0, L)` parallel to `y`, `0 < e < w`.
 * `goldberg6XX` (6-XX, double triangular pyramid, 1/2 of the diamond-seven; 1977 §10, 1976 §5): the diamond-seven
   halved by the plane through the long diagonal of its rhombus face.
-* `goldberg6XX0 lam`: **our reconstruction** of 6-XX-0 (the 1977 text gives no construction for it): 6-XX
-  scaled by `lam` along its right-angle edge (the `y` direction); `lam = 1` is 6-XX.
+* `goldberg6XX0 lam`: 6-XX-0, rebuilt from the drawing and caption (the 1977 text gives no construction for it):
+  6-XX scaled by `lam` along its right-angle edge (the `y` direction); `lam = 1` is 6-XX; it is the end member
+  `a = H` of 6-XX-1 up to a similarity of ratio `√2`.
 * `goldberg6XXI lam` (6-XXI, frustum of a rhombic pyramid; 1980, Fig. 4): the cube of edge 2 less a corner cube
   (seven unit cubes), compressed or expanded by the factor `lam` along its 3-fold axis `x = y = z`, cut by three
   half-planes through the axis and edges; one of the three parts.
@@ -431,12 +432,15 @@ def goldberg6XII : Set Space :=
   convexHull ℝ {!₂[0, 0, 0], !₂[0, 1, 2], !₂[0, 0, 2], !₂[1, 1, 1], !₂[-1, 1, 1], !₂[1 / 2, 1 / 2, 2],
     !₂[-1 / 2, 1 / 2, 2], !₂[0, 3 / 2, 3 / 2]}
 
-/-- Goldberg's 6-XIII (ungulated quadrilateral pyramid, 1/12 of the 16-faced space-filler) -/
+/-- Goldberg's 6-XIII as his text names it (ungulated quadrilateral pyramid, 1/12 of the 16-faced space-filler; the
+piece whose half-planes cut the small triangles, 12 edges); his drawings (1977, p. 102) give this symbol to the 11-edge
+piece and 6-XIV to this one -/
 def goldberg6XIII : Set Space :=
   convexHull ℝ {!₂[1 / 2, 3 / 2, -1 / 2], !₂[-1 / 2, 3 / 2, 1 / 2], !₂[1, 1, -1 / 2], !₂[-1 / 2, 1, 1],
     !₂[1 / 2, 1 / 2, 1 / 2], !₂[1, 1, -1], !₂[-1, 1, 1], !₂[0, 0, 0]}
 
-/-- Goldberg's 6-XIV (ungulated quadrilateral pyramid, 11 edges, 1/12 of the 16-faced space-filler): the seven-faced
+/-- Goldberg's 6-XIV as his text names it (ungulated quadrilateral pyramid, 11 edges, 1/12 of the 16-faced
+space-filler; his drawings, 1977 p. 102, give this symbol to the 12-edge piece and 6-XIII to this one): the seven-faced
 part over one hexagon cut by half-planes from `d = (-1, 1 + a, -a)` not cutting the small triangles (`d` in the
 edge basis of the parent rhombohedron `(-1, 1, 1)`, `(1, -1, 1)`, `(1, 1, -1)`, before the swap of `y` and `z`; in the
 coordinates below the first half-plane passes through the corner `(3/2, a + 1/2, -a - 1/2)`) -/
@@ -479,8 +483,8 @@ def goldberg6XIX (w c L dx e : ℝ) : Set Space :=
 def goldberg6XX : Set Space :=
   convexHull ℝ {!₂[-1, 0, 0], !₂[1, 0, 0], !₂[0, 0, 1], !₂[0, 1, 1], !₂[0, 1 / 2, 0]}
 
-/-- 6-XX-0, **our reconstruction** (no construction in Goldberg's text): 6-XX scaled by `lam` along `y` (`lam = 1` is
-6-XX) -/
+/-- 6-XX-0, rebuilt from the drawing and caption (no construction in Goldberg's text): 6-XX scaled by `lam` along `y`
+(`lam = 1` is 6-XX); the end member `a = H` of 6-XX-1 (`goldberg6XX0_eq_image`) -/
 def goldberg6XX0 (lam : ℝ) : Set Space :=
   convexHull ℝ {!₂[-1, 0, 0], !₂[1, 0, 0], !₂[0, 0, 1], !₂[0, lam, 1], !₂[0, lam / 2, 0]}
 
@@ -575,7 +579,7 @@ def HexaCell.holds (c : HexaCell) : Prop :=
     ∑ k ∈ Finset.Icc 3 8, faceNum c.piece k = 6 ∧ (c.faceType = 0 ∨ faceNum c.piece c.faceType = 6)
 
 /-- **Goldberg's table as printed** (1977, pp. 100–103; 6-XXI: 1980), at the representatives of the paper's Table 4;
-6-XX-0 is our reconstruction, with Goldberg's caption -/
+6-XX-0 rebuilt from the drawing, with Goldberg's caption -/
 def hexaTable : List HexaCell :=
   [⟨"6-I", goldberg6I 4 5 3 1 2 1 1 3, 12, 4⟩, ⟨"6-II-1", goldberg6II1 2 1 (1 / 4) 3, 12, 0⟩,
     ⟨"6-II-0", goldberg6II0 2 1 (1 / 4), 11, 0⟩, ⟨"6-III-1", goldberg6III1 3 2 2 2 (1 / 2), 12, 0⟩,
@@ -701,5 +705,38 @@ def hexaParents : List (String × Set Space × ℕ × Set Space) := [
 `[0, 2]³` less the corner cube at `(2, 2, 2)` (the points with all three coordinates greater than `1` left out) -/
 def sevenCubeCluster : Set Space :=
   {z | (∀ i, 0 ≤ z i ∧ z i ≤ 2) ∧ (z 0 ≤ 1 ∨ z 1 ≤ 1 ∨ z 2 ≤ 1)}
+
+/-- Goldberg's 6-XX-1 (1977 p. 103), rebuilt from the drawing and caption (no construction in the text): in the
+square prism `[0,1]² × [0,H]`, corners `(0,0,H)`, `(1,0,H)`, `(0,1,H)`, `(0,0,H-a)`, `(1,0,a)`, `(0,1,a)` and the centre
+`(1/2,1/2,H/2)`; range `H > 0`, `H/2 ≤ a ≤ H` -/
+def goldberg6XX1 (a H : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, H], !₂[1, 0, H], !₂[0, 1, H], !₂[0, 0, H - a], !₂[1, 0, a], !₂[0, 1, a],
+    !₂[1 / 2, 1 / 2, H / 2]}
+
+/-- Goldberg's 6-XX-2 (1977 p. 103), rebuilt from the drawing and caption (no construction in the text): corners
+`B = (0,0,0)`, `L = (1,0,-k)`, `R = (0,1,k)`, `A = (0,0,k+h)`, `L' = (1,0,k)`, `D = (1/2,1/2,k+h/2)`; range `k, h > 0` -/
+def goldberg6XX2 (k h : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, -k], !₂[0, 1, k], !₂[0, 0, h + k], !₂[1, 0, k], !₂[1 / 2, 1 / 2, h / 2 + k]}
+
+/-- the functional `p ↦ n · p` -/
+def ndot (n : Fin 3 → ℝ) (p : Space) : ℝ := n 0 * p 0 + n 1 * p 1 + n 2 * p 2
+
+/-- `P` is the intersection of `k` closed half-spaces (trivial ones allowed): a convex polyhedron with exactly `k`
+faces is `IsInter k` and not `IsInter (k - 1)` -/
+def IsInter (k : ℕ) (P : Set Space) : Prop :=
+  ∃ (n : Fin k → Fin 3 → ℝ) (c : Fin k → ℝ), P = {p | ∀ i, ndot (n i) p ≤ c i}
+
+/-- the cuts of 6-VII/6-VIII and 6-XIII/6-XIV (Goldberg 1977 §4, §7), in the edge basis of the rhombohedron: the half
+cube `0 ≤ x, y, z ≤ 1`, `x + y + z ≤ 3/2` between the half-plane through the axis `x = y = z` along `d = (1, a, -1 - a)`
+and its turn by 120 degrees -/
+def cutPiece (a : ℝ) : Set Space :=
+  {p | 0 ≤ p 0 ∧ 0 ≤ p 1 ∧ 0 ≤ p 2 ∧ p 0 ≤ 1 ∧ p 1 ≤ 1 ∧ p 2 ≤ 1 ∧ p 0 + p 1 + p 2 ≤ 3 / 2 ∧
+    0 ≤ (-1 - 2 * a) * p 0 + (2 + a) * p 1 + (a - 1) * p 2 ∧
+    (a - 1) * p 0 + (-1 - 2 * a) * p 1 + (2 + a) * p 2 ≤ 0}
+
+/-- the same cut in the rhombohedron with edge vectors `(r, s, s)`, `(s, r, s)`, `(s, s, r)` -/
+def rhombCut (r s a : ℝ) : Set Space :=
+  (fun p : Space => !₂[r * p 0 + s * p 1 + s * p 2, s * p 0 + r * p 1 + s * p 2, s * p 0 + s * p 1 + r * p 2]) ''
+    cutPiece a
 
 end GoldbergRevisited

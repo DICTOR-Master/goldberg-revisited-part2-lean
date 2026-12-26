@@ -9,14 +9,14 @@ DICTO DOI: [10.5281/zenodo.24992921](https://doi.org/10.5281/zenodo.24992921); a
 *On the space-filling hexahedra* (Geom. Dedicata 6 (1977) 99–108): twenty-eight symbols, most of them families with
 free parameters, with constructions in the text; three entries first appeared in *Several new space-filling polyhedra*
 (Geom. Dedicata 5 (1976) 517–523), and he added 6-XXI in *Some overlooked convex polyhedral space-fillers* (Geom.
-Dedicata 9 (1980) 375–379). Every construction used here is his, except 6-XX-0, for which the text gives none and which
-is our reconstruction (marked; at unit stretch it is 6-XX itself). New: a machine-checked proof that **each of the twenty-six rebuilt entries (single tiles and parameterized
+Dedicata 9 (1980) 375–379). Every construction used here is his; for 6-XX-0, 6-XX-1 and 6-XX-2 the text gives none,
+and these three are rebuilt from his drawings and captions (6-XX-0 is the end member `a = H` of 6-XX-1, up to a
+similarity). New: a machine-checked proof that **each of the twenty-eight rebuilt entries (single tiles and parameterized
 families) fills space for all parameters in the stated ranges** (the hypotheses of the theorems; the members left out are
 listed below), under the strict definition of filling space of Part I (compact convex body with
-non-empty interior, countably many isometric copies, cover, pairwise disjoint interiors, locally finite). 6-XX-1 and
-6-XX-2 are not included: the text gives no construction for them. The twenty-eighth symbol, 6-XX-0-s, is the same piece as
-6-XX and is covered by `goldberg6XX_fillsSpace`: of the twenty-eight, twenty-five are rebuilt, 6-XX-0-s is 6-XX, and 6-XX-1 and
-6-XX-2 are not included. We found no earlier machine-checked proof that
+non-empty interior, countably many isometric copies, cover, pairwise disjoint interiors, locally finite). The symbol
+6-XX-0-s is the same piece as 6-XX and is covered by `goldberg6XX_fillsSpace`: of the twenty-eight symbols of the
+table, twenty-seven are rebuilt and 6-XX-0-s is 6-XX; with 6-XXI, twenty-eight entries. We found no earlier machine-checked proof that
 Goldberg's hexahedra fill space (sources in the paper, Section 7). Question answered: does each rebuilt entry of
 Goldberg's hexahedra table fill space, for all parameters in the stated ranges? Yes.
 
@@ -37,7 +37,10 @@ truncated trapezoidal prism (`g6IIIW_eq`) and the control `ctrl_6VIII_formula_ne
   every member (6-VIII at `a = 1`, 6-XIV at `a = −1/2`), and so tile with direct copies wherever they tile.
 * *Goldberg's table*: for every entry at the representative of Table 4, the printed number of edges, Goldberg's rule
   "vertices = edges − 4", six faces and the face type of the name, read from the exposed faces of the exact piece;
-  every cell holds except the edge count of 6-XIV, which has 11 edges and 7 vertices (the printed 12 fails). Three
+  every cell holds except the edge count of 6-XIV, which has 11 edges and 7 vertices (the printed 12 fails). The
+  table prints 12 for both 6-XIII and 6-XIV, and its drawings (p. 102) give the two symbols the other way round from
+  the text (6-XIII drawn with 11 edges, 6-XIV with 12): under either naming one printed 12 is wrong. We follow the
+  text. Three
   statements of the text: the five points of §4 span a tetrahedron (4 corners, 6 edges, 4 faces), the five points of
   §6 span a solid with 9 edges, and the cuts `k = X/m` and `k > X/m` of the trapezoidal prism (§3) have 11 and 12
   edges.
@@ -49,6 +52,31 @@ truncated trapezoidal prism (`g6IIIW_eq`) and the control `ctrl_6VIII_formula_ne
   octahedron (their solid has volume `1`, not `32/24`).
 
 36 further compared theorems; 78 in all with the seven `*_image` statements.
+
+**Version 3 also** carries the results of the recheck of every rebuilt solid against Goldberg's drawings (paper,
+Version 2):
+
+* *6-XX-1* (`goldberg6XX1`, 7 corners, 11 edges for `H/2 < a < H`): rebuilt from the drawing and the caption "¼ of
+  square prism"; four copies under the rotoreflection `(x, y, z) ↦ (1 − y, x, H − z)` fill the square prism, so every
+  member fills space (`goldberg6XX1_fillsSpace`). At `a = H` it is 6-XX-0: the stated 6-XX-0 with stretch `√2 H` is the
+  image of 6-XX-1 under a similarity of ratio `√2` (`goldberg6XX0_eq_image`, `goldberg6XX0_map_dist`).
+* *6-XX-2* (`goldberg6XX2`, 6 corners, 10 edges): rebuilt from the drawing and the caption; volume `(2k + h)/4`, a
+  quarter of the square prism `1 × 1 × (2k + h)`; every member `k, h > 0` fills space with proper motions only, eight
+  copies per cell of the lattice `(1, 0, 0)`, `(0, 1, 0)`, `(0, 0, 2(2k + h))` (`goldberg6XX2_fillsSpace`).
+* *Directly congruent copies for 6-XX-1 and 6-XX-2*: 6-XX-1 is mapped onto itself by the mirror `x ↔ y`, so it is
+  achiral and fills space by directly congruent copies, every member (`goldberg6XX1_direct`); every motion of the
+  6-XX-2 tiling has determinant 1, so 6-XX-2 fills space by directly congruent copies, every member
+  (`goldberg6XX2_direct`).
+* *The cut scope of 6-VII/6-VIII and 6-XIII/6-XIV* (`cutPiece`, `rhombCut`; `IsInter k P`: `P` is the intersection
+  of `k` closed half-spaces): in every nondegenerate trigonal rhombohedron the part between the half-plane along
+  `d = (1, a, −1 − a)` and its turn has at most six faces, for `−1 < a < 0`, only at `a = −1/2`; it has exactly six at
+  `a = −1/2`, at the boundary positions `a = 0` and `a = −1`, and for every `a > 0`. The parts are Goldberg's solids:
+  6-VII at `a = −1/2` and 6-VIII for `a > 0` in every rhombohedron, and 6-XIII and 6-XIV their mirror images in the
+  rhombohedron `r, s = −1, 1` (6-XIV with parameter `a` at `b = −a/(1 + a)`), each proved by writing the cut piece as
+  the hull of Goldberg's corners (`goldberg6VII_eq_rhombCut`, `goldberg6VIII_eq_rhombCut`, `goldberg6XIII_eq_rhombCut`,
+  `goldberg6XIV_eq_rhombCut`); so each of the four has exactly six faces.
+
+26 further compared theorems; 104 in all.
 
 This entry extends DICTO's Part I entry ([goldberg-revisited-lean](https://github.com/DICTOR-Master/goldberg-revisited-lean),
 paper #129, registered on Palomar as PALOMAR-2026-12-06-000062): the library and the definitions of Part I are carried
@@ -82,11 +110,11 @@ theorem goldberg6XV_fillsSpace (a h ζ : ℝ) (ha : 0 < a) (hh : 0 < h) (hζ : 2
     FillsSpace (goldberg6XV a h ζ)
 ```
 
-78 compared theorems (namespace `GoldbergRevisited.Hexahedra`): one `FillsSpace` statement for each rebuilt entry,
-for all parameters in the stated ranges (26), the lemma `fillsSpace_isometry_image`, eight statements for the
+104 compared theorems (namespace `GoldbergRevisited.Hexahedra`): one `FillsSpace` statement for each rebuilt entry,
+for all parameters in the stated ranges (28), the lemma `fillsSpace_isometry_image`, eight statements for the
 mirrored members and the cuts of 6-III beyond the wide face, the 26 statements of Proposition 6, the 5 statements of
-the counts of Theorem 2 and the 5 statements of the fractions, and seven `*_image` statements: each mirrored member is the image of its partner
-under the stated mirror or turn. The entries are not claimed pairwise distinct: for example 6-XX-0 at `λ = 1`
+the counts of Theorem 2 and the 5 statements of the fractions, seven `*_image` statements (each mirrored member is the image of its partner
+under the stated mirror or turn), the two statements of the 6-XX-0 link, the 20 statements of the cut scope and the two direct-copy statements of 6-XX-1 and 6-XX-2. The entries are not claimed pairwise distinct: for example 6-XX-0 at `λ = 1`
 is 6-XX, 6-XI at `m = 0` is congruent to 6-IX, 6-XIII and 6-XIV are mirror images of members of 6-VII and 6-VIII, and
 6-IV-1 with `α = β = 0`, `t = 2` is 6-V-1 with `α = β = 0`, `t = 1`; within a family, different parameter values can
 give similar pieces (`(p, q, s)` and `(2p, 2q, s)` in 6-II-0).
@@ -119,7 +147,14 @@ give similar pieces (`(p, q, s)` and `(2p, 2q, s)` in 6-II-0).
 | 6-XVIII | `goldberg6XVIII_fillsSpace` | `w, b, c, L > 0`, `dx` any |
 | 6-XIX | `goldberg6XIX_fillsSpace` | `w, c, L > 0`, `0 < e < w`, `dx` any |
 | 6-XX (and 6-XX-0-s, the same piece) | `goldberg6XX_fillsSpace` | none |
-| 6-XX-0 (our reconstruction) | `goldberg6XX0_fillsSpace` | scale `λ > 0` along `y` (`λ = 1` gives 6-XX) |
+| 6-XX-0 | `goldberg6XX0_fillsSpace` | scale `λ > 0` along `y` (`λ = 1` gives 6-XX) |
+| 6-XX-1 (rebuilt from the drawing) | `goldberg6XX1_fillsSpace` | `H > 0`, `H/2 ≤ a ≤ H` (`a = H`: 6-XX-0) |
+| 6-XX-2 (rebuilt from the drawing) | `goldberg6XX2_fillsSpace` | `k, h > 0` |
+| 6-XX-1 and 6-XX-2 by directly congruent copies | `goldberg6XX1_direct`, `goldberg6XX2_direct` | every member; 6-XX-1 achiral (mirror `x ↔ y`) |
+| 6-XX-0 is the end member of 6-XX-1 | `goldberg6XX0_eq_image`, `goldberg6XX0_map_dist` | every `H`; the point map multiplies distances by `√2` |
+| The cut scope (Table 3, scope rows) | `cutPiece_isInter_six_iff`, `cutPiece_cut_seven`, `cutPiece_mid`, `cutPiece_noncut`, `cutPiece_zero`, `cutPiece_neg_one` and the six `rhombCut_*` statements | edge basis, and every rhombohedron `r ≠ s`, `r + 2s ≠ 0`; `−1 < a < 0` (six faces only at `a = −1/2`, at most seven), `a = −1/2`, `a > 0`, `a = 0`, `a = −1` (exactly six) |
+| The cut pieces are Goldberg's solids | `goldberg6VII_eq_rhombCut`, `goldberg6VIII_eq_rhombCut`, `goldberg6XIII_eq_rhombCut`, `goldberg6XIV_eq_rhombCut` | 6-VII at `a = −1/2`, 6-VIII for `a > 0`; 6-XIII, 6-XIV mirror images (`y ↔ z`) in `r, s = −1, 1`, 6-XIV at `b = −a/(1 + a)` |
+| Six faces | `goldberg6VII_six`, `goldberg6VIII_six`, `goldberg6XIII_six`, `goldberg6XIV_six` | as above |
 | 6-XXI (1980) | `goldberg6XXI_fillsSpace` | stretch `λ > 0` along `x = y = z` |
 | Section 3: the one lemma of the mirror arguments | `fillsSpace_isometry_image` | any isometry `g`, any space-filler `P` |
 | Section 3: 6-VIII, `a < −1` | `goldberg6VIIIneg_fillsSpace` | `r, s` as 6-VII; `a < −1`; the mirror `x ↔ y` of the member `−1 − a` |
@@ -150,13 +185,10 @@ as a sum of fan determinants, and the copies (tetrahedra, separated by planes) r
 (`HexaFill`, certificates in `HexaFillCerts`, generated by `scripts/gen_fill.py`). The two halves (6-XV, 6-XVII) use
 the split of Theorem 1 for every member; the seven-cube cluster is not convex and is covered by three boxes. All 23
 fractions of Theorem 2 are stated. Not stated: the rows of Table 3 that are not counts (§7, the cap height, is Proposition 4; §10, which pentahedron the
-union is; the two scope rows), Proposition 4 and Corollary 5 (the TRD hexahedron is 6-II-0), and the Dehn invariants.
-6-XX-1 and 6-XX-2 are not stated because there is nothing to state: the text gives only their captions (11 and 10
-edges, "¼ of square prism") and a drawing, no construction, so no solid can be defined; the paper claims nothing about
-them beyond the captions (its Figure 2 is a schematic, and whether they fill space is open there).
+union is), Proposition 4 and Corollary 5 (the TRD hexahedron is 6-II-0), and the Dehn invariants.
 
 Also not stated: the 6-X cuts exactly at the mirror positions `a = 1, −1/2, −2` (the open ranges are Goldberg's, as
-for the stated members); the 6-VIII cut positions `−1 ≤ a ≤ 0`, which the paper does not claim as members; the cuts of the 6-III prism with
+for the stated members); the 6-VIII cut positions `−1 ≤ a ≤ 0` as space-fillers, which the paper does not claim as members (their face counts are stated); the cuts of the 6-III prism with
 `x₀ < km < X`, which have seven faces and are not hexahedra, and the mirror images `km ≤ −x₀` of the stated cuts; and, not
 discussed in the paper, the 6-XV cuts meeting the line of `CF` below `C` (`ζ < 2a`), which also halve 5-XII into
 hexahedra.
@@ -248,6 +280,22 @@ The route of each theorem:
   upper one, so the lower slice fills space (`pr_stack2_fillsSpace`).
 * 6-XX-0 (`HexaXX`): the 6-XX certificate carried by `diag(1, λ, 1)`, which commutes with the linear parts of its motions
   (`Cert.tiles_conj`).
+* 6-XX-1 (`HexaXX1`): `HexData.fillsSpace` with the square prism as a degenerate hexagonal cell; the four copies lie
+  in the prism, pairs are separated by planes, and the piece contains four tetrahedra (a cone from `A'`) of total
+  volume `H/4`. The link to 6-XX-0 (`HexaXX0Link`): the affine map `x ↦ M x + t` with `MᵀM = 2I` carries the corners of
+  the member `a = H` onto those of 6-XX-0 with stretch `√2 H`.
+* 6-XX-2 (`HexaXX2`): `tiling_of_cells` with the lattice `(1, 0, 0)`, `(0, 1, 0)`, `(0, 0, 2(2k + h))` and the eight
+  motions `id`, `C2z`, `C2y`, `C2x`, `r`, `r C2z`, `r C2y`, `r C2x`; copies in different unit columns are separated by
+  the column walls, copies two or more periods apart by a horizontal plane, and the 28 + 64 remaining pairs by explicit
+  planes (each vertex inequality closed by `nlinarith`); the piece contains four tetrahedra (a cone from `B`) of total
+  volume `(2k + h)/4`. Direct copies (`HexaXXDirect`): the determinant of each of the eight motions is 1
+  (`idet_isoR`); 6-XX-1 through `fillsSpaceDirect_of_achiral` with the mirror `x ↔ y`.
+* The cut scope (`HexaCutScope`, `HexaCutHull`): the part is written by its half-spaces in each range; a set cut out by
+  `m` inequalities, each attained at a point where all the others are strict, is not the intersection of fewer than
+  `m` half-spaces (`not_isInter_of_witness`); the circulant map carries the count to every rhombohedron
+  (`isInter_image_iff`). The hulls: the cut piece is the union of tetrahedra with apex `0` (five at `a = −1/2`, four for
+  `a > 0`), and a point of the piece lies in one of them by sign tests with explicit cone coordinates
+  (`cutPiece_half_hull`, `cutPiece_pos_hull`).
 * 6-XXI (`HexaXXI`): certificate for `λ = 1`, carried by the stretch along `x = y = z`, the circulant map
   `iiiMap ((λ + 2)/3) ((λ − 1)/3)` (`Cert.tiles_conj`).
 
@@ -273,17 +321,19 @@ The route of each theorem:
   proved for all parameters in the stated ranges, not for sample values.
 * **Reusable tools for space-fillers.** Truncated prisms over any polygon, lattice covering with real data, the volume
   route for pieces cut through an axis, and the half lemma, each with a negative control.
-* **The table checked against it.** The same exact rebuild finds one wrong edge count in the table (6-XIV has 11 edges,
-  not 12; proved here, `goldberg6XIV_edges`) and six misstatements in the text; one of them, the cap height of the sixteen-faced space-filler, gives as
+* **The table checked against it.** The same exact rebuild finds one wrong edge count in the table (6-XIV, as the text
+  names it, has 11 edges, not 12; proved here, `goldberg6XIV_edges`; the drawings name the two pieces the other way
+  round, so under either naming one printed 12 is wrong), rebuilds the three entries given only by drawing and caption (6-XX-0,
+  6-XX-1, 6-XX-2) and proves them, and finds six misstatements in the text; one of them, the cap height of the sixteen-faced space-filler, gives as
   printed a solid with non-zero Dehn invariant (paper, Section 4).
 
 ## Files
 
-- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 78 compared theorems; read
+- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 104 compared theorems; read
   this first.
 - `Solution.lean`: the same definitions and statements with proofs.
 - `GoldbergRevisited/`: the proof library (see the proof account).
-- `comparator.json`: the 78 compared theorems and the permitted axioms.
+- `comparator.json`: the 104 compared theorems and the permitted axioms.
 - `formalization.yaml`: metadata (v0.4).
 - `scripts/`: `check-lean-sources.py`, `verify-comparator.sh`, `validate-formalization.rb` (Palomar template),
   `compare_statements.py` (the one definitions block), `gen_certs.py` and `hexa_certs.py` (certificate generators; read
@@ -329,8 +379,9 @@ three kernels accept; the altered statements are rejected).
 ## Authorship
 
 DICTO: the project of revisiting Goldberg's space-filler papers and its title; the strict definition of filling space
-used in the statements; the decision to prove every family for every member. The constructions are Goldberg's, except
-6-XX-0 (our reconstruction). Computation, proofs, the Lean statements and proofs, and drafting were done with Claude
+used in the statements; the decision to prove every family for every member. The constructions are Goldberg's;
+6-XX-0, 6-XX-1 and 6-XX-2, for which his text gives none, are rebuilt from his drawings and captions (the rebuilding
+and the tilings of 6-XX-1 and 6-XX-2 are ours). Computation, proofs, the Lean statements and proofs, and drafting were done with Claude
 (Anthropic); see `formalization.yaml`, section `automation`. The paper has not had human peer review; no independent
 human line-by-line audit of the Lean code has been made.
 
