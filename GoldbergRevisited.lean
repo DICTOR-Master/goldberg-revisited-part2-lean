@@ -8,4 +8,4 @@ public import GoldbergRevisited.Penta5VI0
 public import GoldbergRevisited.Penta5VII
 public import GoldbergRevisited.PentaColumns
 public import GoldbergRevisited.PentaControls
-import GoldbergRevisited.HexaXX1
+public import GoldbergRevisited.HexaXX1
