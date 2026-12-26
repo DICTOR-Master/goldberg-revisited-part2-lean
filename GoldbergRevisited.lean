@@ -9,3 +9,6 @@ public import GoldbergRevisited.Penta5VII
 public import GoldbergRevisited.PentaColumns
 public import GoldbergRevisited.PentaControls
 public import GoldbergRevisited.HexaXX1
+public import GoldbergRevisited.HexaXX2
+public import GoldbergRevisited.HexaXX0Link
+public import GoldbergRevisited.HexaCutScope

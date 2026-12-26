@@ -43,7 +43,11 @@
     "GoldbergRevisited.Hexahedra.goldberg6VIIIneg_image",
     "GoldbergRevisited.Hexahedra.goldberg6XA_image",
     "GoldbergRevisited.Hexahedra.goldberg6XB_image",
-    "GoldbergRevisited.Hexahedra.goldberg6XC_image"
+    "GoldbergRevisited.Hexahedra.goldberg6XC_image",
+    "GoldbergRevisited.Hexahedra.goldberg6XX1_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6XX2_fillsSpace",
+    "GoldbergRevisited.Hexahedra.goldberg6XX0_eq_image",
+    "GoldbergRevisited.Hexahedra.goldberg6XX0_map_dist"
   ],
   "definition_names": [],
   "permitted_axioms": [

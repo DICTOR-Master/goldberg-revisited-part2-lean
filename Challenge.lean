@@ -16,8 +16,9 @@ is countable; the copies `g i '' P` cover space; they have pairwise disjoint int
 three entries from "Several new space-filling polyhedra", Geom. Dedicata 5 (1976) 517–523, and 6-XXI from "Some
 overlooked convex polyhedral space-fillers", Geom. Dedicata 9 (1980) 375–379. Each piece is the convex hull of its
 corners, rebuilt from Goldberg's constructions, each family with its free parameters (descriptions in the definitions
-below and in `GoldbergRevisited/Statement.lean`). 6-XX-0 is our reconstruction (the text gives no construction for it);
-6-XX-1 and 6-XX-2 are not included (no construction in the text). The definitions block also contains the Part I
+below and in `GoldbergRevisited/Statement.lean`). The text gives no construction for 6-XX-0, 6-XX-1 and 6-XX-2;
+they are rebuilt from Goldberg's drawings and captions (Version 2): 6-XX-0 is the end member `a = H` of 6-XX-1, up to
+a similarity (`goldberg6XX0_eq_image`, `goldberg6XX0_map_dist`). The definitions block also contains the Part I
 definitions (the pentahedra), unchanged, because the Part II proofs use the Part I library (5-XII is the parent of
 6-XV).
 
@@ -372,6 +373,18 @@ def goldberg6XVIIneg (t : ℝ) : Set Space :=
   convexHull ℝ {!₂[1, 0, 0], !₂[0, 0, 0], !₂[-t / (2 - t), 1 / (2 - t), 0], !₂[0, 0, 1 / 2],
     !₂[t / (2 - t), 0, 1 / (2 - t)], !₂[0, 1, 1]}
 
+/-- Goldberg's 6-XX-1 (1977 p. 103), rebuilt from the drawing and caption (no construction in the text): in the
+square prism `[0,1]² × [0,H]`, corners `(0,0,H)`, `(1,0,H)`, `(0,1,H)`, `(0,0,H-a)`, `(1,0,a)`, `(0,1,a)` and the centre
+`(1/2,1/2,H/2)`; range `H > 0`, `H/2 ≤ a ≤ H` -/
+def goldberg6XX1 (a H : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, H], !₂[1, 0, H], !₂[0, 1, H], !₂[0, 0, H - a], !₂[1, 0, a], !₂[0, 1, a],
+    !₂[1 / 2, 1 / 2, H / 2]}
+
+/-- Goldberg's 6-XX-2 (1977 p. 103), rebuilt from the drawing and caption (no construction in the text): corners
+`B = (0,0,0)`, `L = (1,0,-k)`, `R = (0,1,k)`, `A = (0,0,k+h)`, `L' = (1,0,k)`, `D = (1/2,1/2,k+h/2)`; range `k, h > 0` -/
+def goldberg6XX2 (k h : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, -k], !₂[0, 1, k], !₂[0, 0, h + k], !₂[1, 0, k], !₂[1 / 2, 1 / 2, h / 2 + k]}
+
 -- END DEFINITIONS
 
 namespace Hexahedra
@@ -590,6 +603,29 @@ theorem goldberg6XB_image (r s a : ℝ) (ha : a < -2) :
 /-- **6-X with `-2 < a < -1/2` as an image**: `goldberg6XC r s a` is the mirror `x ↔ y` of the member `-1 - a` -/
 theorem goldberg6XC_image (r s a : ℝ) (ha0 : -2 < a) (ha1 : a < -1 / 2) :
     goldberg6XC r s a = (fun p : Space => !₂[p 1, p 0, p 2]) '' goldberg6X r s (-1 - a) := by
+  sorry
+
+/-- **6-XX-1 (rebuilt from the drawing) fills space**, every member `H > 0`, `H/2 ≤ a ≤ H` -/
+theorem goldberg6XX1_fillsSpace (a H : ℝ) (hH : 0 < H) (h1 : H ≤ 2 * a) (h2 : a ≤ H) :
+    FillsSpace (goldberg6XX1 a H) := by
+  sorry
+
+/-- **6-XX-2 (rebuilt from the drawing) fills space**, every member `k, h > 0` -/
+theorem goldberg6XX2_fillsSpace (k h : ℝ) (hk : 0 < k) (hh : 0 < h) :
+    FillsSpace (goldberg6XX2 k h) := by
+  sorry
+
+/-- **6-XX-0 is the end member `a = H` of 6-XX-1**: 6-XX-0 with stretch `√2 H` is the image of 6-XX-1 with `a = H`
+under the point map `x ↦ (-x₀ + x₁, √2 H - √2 x₂, 1 - x₀ - x₁)` -/
+theorem goldberg6XX0_eq_image (H : ℝ) :
+    goldberg6XX0 (Real.sqrt 2 * H) = (fun x : Space => !₂[-x 0 + x 1, Real.sqrt 2 * H - Real.sqrt 2 * x 2, 1 - x 0 - x 1]) ''
+      goldberg6XX1 H H := by
+  sorry
+
+/-- the point map of `goldberg6XX0_eq_image` multiplies every distance by `√2`: it is a similarity -/
+theorem goldberg6XX0_map_dist (H : ℝ) (x y : Space) :
+    dist (!₂[-x 0 + x 1, Real.sqrt 2 * H - Real.sqrt 2 * x 2, 1 - x 0 - x 1] : Space)
+      (!₂[-y 0 + y 1, Real.sqrt 2 * H - Real.sqrt 2 * y 2, 1 - y 0 - y 1]) = Real.sqrt 2 * dist x y := by
   sorry
 
 end Hexahedra

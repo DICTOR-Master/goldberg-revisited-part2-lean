@@ -20,6 +20,8 @@ public import GoldbergRevisited.HexaColumn
 public import GoldbergRevisited.HexaCube
 public import GoldbergRevisited.HexaRhombo
 public import GoldbergRevisited.HexaMirror
+public import GoldbergRevisited.HexaXX2
+public import GoldbergRevisited.HexaXX0Link
 
 @[expose] public section
 
@@ -35,8 +37,9 @@ is countable; the copies `g i '' P` cover space; they have pairwise disjoint int
 three entries from "Several new space-filling polyhedra", Geom. Dedicata 5 (1976) 517–523, and 6-XXI from "Some
 overlooked convex polyhedral space-fillers", Geom. Dedicata 9 (1980) 375–379. Each piece is the convex hull of its
 corners, rebuilt from Goldberg's constructions, each family with its free parameters (descriptions in the definitions
-below and in `GoldbergRevisited/Statement.lean`). 6-XX-0 is our reconstruction (the text gives no construction for it);
-6-XX-1 and 6-XX-2 are not included (no construction in the text). The definitions block also contains the Part I
+below and in `GoldbergRevisited/Statement.lean`). The text gives no construction for 6-XX-0, 6-XX-1 and 6-XX-2;
+they are rebuilt from Goldberg's drawings and captions (Version 2): 6-XX-0 is the end member `a = H` of 6-XX-1, up to
+a similarity (`goldberg6XX0_eq_image`, `goldberg6XX0_map_dist`). The definitions block also contains the Part I
 definitions (the pentahedra), unchanged, because the Part II proofs use the Part I library (5-XII is the parent of
 6-XV).
 
@@ -268,6 +271,33 @@ theorem goldberg6XB_image (r s a : ℝ) (ha : a < -2) :
 theorem goldberg6XC_image (r s a : ℝ) (ha0 : -2 < a) (ha1 : a < -1 / 2) :
     goldberg6XC r s a = (fun p : Space => !₂[p 1, p 0, p 2]) '' goldberg6X r s (-1 - a) := by
   exact _root_.GoldbergRevisited.goldberg6XC_image r s a ha0 ha1
+
+/-- **6-XX-1 (rebuilt from the drawing) fills space**, every member `H > 0`, `H/2 ≤ a ≤ H` -/
+theorem goldberg6XX1_fillsSpace (a H : ℝ) (hH : 0 < H) (h1 : H ≤ 2 * a) (h2 : a ≤ H) :
+    FillsSpace (goldberg6XX1 a H) := by
+  apply _root_.GoldbergRevisited.goldberg6XX1_fillsSpace <;> assumption
+
+/-- **6-XX-2 (rebuilt from the drawing) fills space**, every member `k, h > 0` -/
+theorem goldberg6XX2_fillsSpace (k h : ℝ) (hk : 0 < k) (hh : 0 < h) :
+    FillsSpace (goldberg6XX2 k h) := by
+  apply _root_.GoldbergRevisited.goldberg6XX2_fillsSpace <;> assumption
+
+/-- **6-XX-0 is the end member `a = H` of 6-XX-1**: 6-XX-0 with stretch `√2 H` is the image of 6-XX-1 with `a = H`
+under the point map `x ↦ (-x₀ + x₁, √2 H - √2 x₂, 1 - x₀ - x₁)` -/
+theorem goldberg6XX0_eq_image (H : ℝ) :
+    goldberg6XX0 (Real.sqrt 2 * H) = (fun x : Space => !₂[-x 0 + x 1, Real.sqrt 2 * H - Real.sqrt 2 * x 2, 1 - x 0 - x 1]) ''
+      goldberg6XX1 H H := by
+  rw [_root_.GoldbergRevisited.goldberg6XX0_eq_image]
+  congr 1
+  funext x
+  exact xx0Map_apply H x
+
+/-- the point map of `goldberg6XX0_eq_image` multiplies every distance by `√2`: it is a similarity -/
+theorem goldberg6XX0_map_dist (H : ℝ) (x y : Space) :
+    dist (!₂[-x 0 + x 1, Real.sqrt 2 * H - Real.sqrt 2 * x 2, 1 - x 0 - x 1] : Space)
+      (!₂[-y 0 + y 1, Real.sqrt 2 * H - Real.sqrt 2 * y 2, 1 - y 0 - y 1]) = Real.sqrt 2 * dist x y := by
+  rw [← xx0Map_apply, ← xx0Map_apply]
+  exact xx0Map_dist H x y
 
 end Hexahedra
 
