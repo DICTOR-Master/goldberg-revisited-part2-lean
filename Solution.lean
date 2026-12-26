@@ -22,6 +22,7 @@ public import GoldbergRevisited.HexaRhombo
 public import GoldbergRevisited.HexaMirror
 public import GoldbergRevisited.HexaXX2
 public import GoldbergRevisited.HexaXX0Link
+public import GoldbergRevisited.HexaCutHull
 
 @[expose] public section
 
@@ -298,6 +299,112 @@ theorem goldberg6XX0_map_dist (H : ℝ) (x y : Space) :
       (!₂[-y 0 + y 1, Real.sqrt 2 * H - Real.sqrt 2 * y 2, 1 - y 0 - y 1]) = Real.sqrt 2 * dist x y := by
   rw [← xx0Map_apply, ← xx0Map_apply]
   exact xx0Map_dist H x y
+
+/-- **the cut scope** (6-VII/6-VIII): among the positions `-1 < a < 0` (the half-planes cut the small triangles) the part has at most six faces only for `a = -1/2` -/
+theorem cutPiece_isInter_six_iff (a : ℝ) (h1 : -1 < a) (h0 : a < 0) :
+    IsInter 6 (cutPiece a) ↔ a = -1 / 2 := by
+  exact _root_.GoldbergRevisited.cutPiece_isInter_six_iff h1 h0
+
+/-- every position `-1 < a < 0` gives at most seven faces -/
+theorem cutPiece_cut_seven (a : ℝ) (h1 : -1 < a) (h0 : a < 0) :
+    IsInter 7 (cutPiece a) := by
+  exact _root_.GoldbergRevisited.cutPiece_cut_seven h1 h0
+
+/-- at `a = -1/2` exactly six faces -/
+theorem cutPiece_mid :
+    IsInter 6 (cutPiece (-1 / 2)) ∧ ¬ IsInter 5 (cutPiece (-1 / 2)) := by
+  exact _root_.GoldbergRevisited.cutPiece_mid
+
+/-- for `a > 0` (no small triangle cut) exactly six faces -/
+theorem cutPiece_noncut (a : ℝ) (h0 : 0 < a) :
+    IsInter 6 (cutPiece a) ∧ ¬ IsInter 5 (cutPiece a) := by
+  exact _root_.GoldbergRevisited.cutPiece_noncut h0
+
+/-- at the boundary position `a = 0` exactly six faces -/
+theorem cutPiece_zero :
+    IsInter 6 (cutPiece 0) ∧ ¬ IsInter 5 (cutPiece 0) := by
+  exact _root_.GoldbergRevisited.cutPiece_zero
+
+/-- at the boundary position `a = -1` exactly six faces -/
+theorem cutPiece_neg_one :
+    IsInter 6 (cutPiece (-1)) ∧ ¬ IsInter 5 (cutPiece (-1)) := by
+  exact _root_.GoldbergRevisited.cutPiece_neg_one
+
+/-- **the cut scope in every nondegenerate trigonal rhombohedron** (with `r, s = -1, 1`: 6-XIII/6-XIV) -/
+theorem rhombCut_isInter_six_iff (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha1 : -1 < a) (ha0 : a < 0) :
+    IsInter 6 (rhombCut r s a) ↔ a = -1 / 2 := by
+  rw [rhombCut_eq r s h1 h2]; exact rhombPiece_isInter_six_iff r s h1 h2 ha1 ha0
+
+/-- in every rhombohedron, every position `-1 < a < 0` gives at most seven faces -/
+theorem rhombCut_cut_seven (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha1 : -1 < a) (ha0 : a < 0) :
+    IsInter 7 (rhombCut r s a) := by
+  rw [rhombCut_eq r s h1 h2]; exact rhombPiece_cut_seven r s h1 h2 ha1 ha0
+
+/-- in every rhombohedron, at `a = -1/2` exactly six faces -/
+theorem rhombCut_mid (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    IsInter 6 (rhombCut r s (-1 / 2)) ∧ ¬ IsInter 5 (rhombCut r s (-1 / 2)) := by
+  rw [rhombCut_eq r s h1 h2]; exact rhombPiece_mid r s h1 h2
+
+/-- in every rhombohedron, for `a > 0` exactly six faces -/
+theorem rhombCut_noncut (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : 0 < a) :
+    IsInter 6 (rhombCut r s a) ∧ ¬ IsInter 5 (rhombCut r s a) := by
+  rw [rhombCut_eq r s h1 h2]; exact rhombPiece_noncut r s h1 h2 ha
+
+/-- in every rhombohedron, at `a = 0` exactly six faces -/
+theorem rhombCut_zero (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    IsInter 6 (rhombCut r s 0) ∧ ¬ IsInter 5 (rhombCut r s 0) := by
+  rw [rhombCut_eq r s h1 h2]; exact rhombPiece_zero r s h1 h2
+
+/-- in every rhombohedron, at `a = -1` exactly six faces -/
+theorem rhombCut_neg_one (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    IsInter 6 (rhombCut r s (-1)) ∧ ¬ IsInter 5 (rhombCut r s (-1)) := by
+  rw [rhombCut_eq r s h1 h2]; exact rhombPiece_neg_one r s h1 h2
+
+/-- **6-VII is the part at `a = -1/2`** -/
+theorem goldberg6VII_eq_rhombCut (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    goldberg6VII r s = rhombCut r s (-1 / 2) := by
+  rw [rhombCut_eq r s h1 h2, rhombPiece_half_eq]
+
+/-- **6-XIII is the mirror image (`y ↔ z`) of the part at `a = -1/2` in the rhombohedron `r, s = -1, 1`** -/
+theorem goldberg6XIII_eq_rhombCut :
+    goldberg6XIII = (fun p : Space => !₂[p 0, p 2, p 1]) '' rhombCut (-1) 1 (-1 / 2) := by
+  rw [rhombCut_eq (-1) 1 (by norm_num) (by norm_num), goldberg6XIII_eq_rhomb]
+  congr 1
+  funext p
+  ext i; fin_cases i <;> simp [isoR_coord, swapYZ]
+
+/-- **6-VII has exactly six faces** -/
+theorem goldberg6VII_six (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    IsInter 6 (goldberg6VII r s) ∧ ¬ IsInter 5 (goldberg6VII r s) := by
+  exact _root_.GoldbergRevisited.goldberg6VII_six r s h1 h2
+
+/-- **6-XIII has exactly six faces** -/
+theorem goldberg6XIII_six :
+    IsInter 6 goldberg6XIII ∧ ¬ IsInter 5 goldberg6XIII := by
+  exact _root_.GoldbergRevisited.goldberg6XIII_six
+
+/-- **6-VIII is the part for `a > 0`** -/
+theorem goldberg6VIII_eq_rhombCut (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : 0 < a) :
+    goldberg6VIII r s a = rhombCut r s a := by
+  rw [rhombCut_eq r s h1 h2, rhombPiece_pos_eq r s h1 h2 ha]
+
+/-- **6-XIV is the mirror image (`y ↔ z`) of the part for `b = -a/(1+a) > 0` in the rhombohedron `r, s = -1, 1`** -/
+theorem goldberg6XIV_eq_rhombCut (a : ℝ) (ha0 : -1 < a) (ha1 : a < 0) :
+    goldberg6XIV a = (fun p : Space => !₂[p 0, p 2, p 1]) '' rhombCut (-1) 1 (-a / (1 + a)) := by
+  rw [rhombCut_eq (-1) 1 (by norm_num) (by norm_num), goldberg6XIV_eq_rhomb ha0 ha1]
+  congr 1
+  funext p
+  ext i; fin_cases i <;> simp [isoR_coord, swapYZ]
+
+/-- **6-VIII has exactly six faces** -/
+theorem goldberg6VIII_six (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (ha : 0 < a) :
+    IsInter 6 (goldberg6VIII r s a) ∧ ¬ IsInter 5 (goldberg6VIII r s a) := by
+  exact _root_.GoldbergRevisited.goldberg6VIII_six r s h1 h2 ha
+
+/-- **6-XIV has exactly six faces** -/
+theorem goldberg6XIV_six (a : ℝ) (ha0 : -1 < a) (ha1 : a < 0) :
+    IsInter 6 (goldberg6XIV a) ∧ ¬ IsInter 5 (goldberg6XIV a) := by
+  exact _root_.GoldbergRevisited.goldberg6XIV_six ha0 ha1
 
 end Hexahedra
 

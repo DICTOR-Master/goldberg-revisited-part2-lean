@@ -12,3 +12,4 @@ public import GoldbergRevisited.HexaXX1
 public import GoldbergRevisited.HexaXX2
 public import GoldbergRevisited.HexaXX0Link
 public import GoldbergRevisited.HexaCutScope
+public import GoldbergRevisited.HexaCutHull
