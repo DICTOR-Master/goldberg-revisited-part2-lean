@@ -58,20 +58,23 @@ sources:
   - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part II: The Hexahedra (paper #134, Version 1, 9 December 2026; Theorem 1, Proposition 6, Theorem 2)"
     authors:
       - "DICTO"
-    id: "doi:10.5281/zenodo.24992921"
+    id: "doi:10.5281/zenodo.24992920"
     type: "paper"
-    location: "https://doi.org/10.5281/zenodo.24992921"
+    location: "https://doi.org/10.5281/zenodo.24992920"
     relationship: "formalizes"
     note: >-
-      Theorem 1 (all twenty-six rebuilt entries, for the ranges and routes
-      of its Table 2) is formalised, and so are the members reached by the
+      Theorem 1 (all twenty-eight rebuilt entries, 6-XX-0, 6-XX-1 and
+      6-XX-2 rebuilt from Goldberg's drawings, for the ranges and routes of
+      its Table 2) is formalised, and so are the members reached by the
       mirror arguments of Section 3 and the cuts k >= X/m of 6-III.
       Version 3: Proposition 6 (chirality and directly congruent copies)
       and the counts of Theorem 2 and Table 3 (every cell of the table, the
       6-XIV correction, the 6-III cases of §3, the points of §4 and §6),
       and Goldberg's fractions (all 23: n copies fill the parent exactly,
       FilledBy; 6-XV and 6-XVII for every member; the §6 points are not
-      1/24 of the truncated octahedron). Not formalised: the rows of
+      1/24 of the truncated octahedron); the link of 6-XX-0 to 6-XX-1, the
+      scope rows of Table 3 (which cut positions give hexahedra) and the
+      direct copies of 6-XX-1 and 6-XX-2. Not formalised: the rows of
       Table 3 that are not counts; the sixteen-faced solid as printed
       (Proposition 4), the parts of the
       sixteen-faced cell (Proposition 3, except the congruence
@@ -165,7 +168,8 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalised: FillsSpace for each of the twenty-six rebuilt hexahedra for
+    Formalised: FillsSpace for each of the twenty-six hexahedra rebuilt in
+    version 1 (Goldberg's constructions and 6-XX-0; 6-XX-1 and 6-XX-2 below) for
     every value of its parameters in the stated ranges
     (goldberg6I_fillsSpace, goldberg6II1_fillsSpace, goldberg6II0_fillsSpace,
     goldberg6III1_fillsSpace, goldberg6III0_fillsSpace,

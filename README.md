@@ -51,7 +51,7 @@ truncated trapezoidal prism (`g6IIIW_eq`) and the control `ctrl_6VIII_formula_ne
   (`λ = 1`) as a third of the seven-cube cluster; and the control: the five points of §6 are not 1/24 of the truncated
   octahedron (their solid has volume `1`, not `32/24`).
 
-36 further compared theorems; 78 in all with the seven `*_image` statements.
+36 further compared theorems; with the seven `*_image` statements, 78 before the additions below.
 
 **Version 3 also** carries the results of the recheck of every rebuilt solid against Goldberg's drawings (paper,
 Version 2):
