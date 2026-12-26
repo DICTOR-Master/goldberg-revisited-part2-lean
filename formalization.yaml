@@ -3,7 +3,7 @@
 version: "v0.4"
 
 project:
-  name: "Goldberg's space-filling hexahedra: twenty-eight entries, twenty-seven from his 1977 table (6-XX-0, 6-XX-1, 6-XX-2 rebuilt from his drawings) and 6-XXI (1980), fill space, for all parameters in the stated ranges; chirality and directly congruent copies; the counts, fractions and cut scope of his table checked"
+  name: "Goldberg's space-filling hexahedra: all twenty-eight entries of his 1977 table and 6-XXI (1980), three rebuilt from his drawings, fill space for all parameters in the stated ranges; direct copies, his counts and fractions, and the cut scope checked"
   description: >-
     Michael Goldberg's table of the known convex space-filling hexahedra
     (1977) has twenty-eight symbols, most of them families with free
