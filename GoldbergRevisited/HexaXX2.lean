@@ -12,8 +12,9 @@ isosceles right triangle prism, 10 edges, 1/4 of square prism". The text gives n
 from the drawing and the caption. For `k, h > 0` the piece has the corners `B = (0,0,0)`, `L = (1,0,-k)`,
 `R = (0,1,k)`, `A = (0,0,k+h)`, `L' = (1,0,k)`, `D = (1/2,1/2,k+h/2)`, the faces `BLR` (in the plane
 `z = k(y - x)`), `BLL'A`, `BRA`, `LRDL'`, `AL'D`, `ADR` (6 corners, 10 edges), and volume `(2k+h)/4`, a quarter of
-the square prism `[0,1]² × [0, 2k+h]`. It is half of the triangular prism over `BLR`... cut by the plane
-`z = k(y - x)` through its two-fold axis, with the double pyramid of 6-XX-0 (height `h`) on top.
+the square prism `[0,1]² × [0, 2k+h]`. It is the part above the plane `z = k(y - x)` (through
+the two-fold axis) of the triangular prism `T × [-k, k]`, `T` the triangle `(0,0)`, `(1,0)`, `(0,1)`, with the double
+pyramid of 6-XX-0 (height `h`) on top.
 
 Tiling (proper motions only): the piece and its images under `C2z : (x,y,z) ↦ (1-x,1-y,z)`,
 `C2y : (x,y,z) ↦ (1-x,y,m-z)`, `C2x = C2z C2y` and `r : (x,y,z) ↦ (y,x,-z)` composed with these (`m = 2k+h`),
