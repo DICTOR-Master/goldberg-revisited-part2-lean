@@ -88,7 +88,7 @@ the other fourteen (6-I, 6-II-1, 6-III-1, 6-III-0, 6-IV-1, 6-IV-0, 6-V-1, 6-V-0,
 6-XIX); also for the truncated octahedron. Behind it is a general theorem proved here (`periodicTiling_dehnSet`): a
 convex polytope with a lattice-periodic tiling of space by congruent copies has Dehn invariant zero (the periodic
 case of a theorem of Debrunner, 1980). Version 4 also proves, for the eight chiral entries stated at a representative
-(6-I, 6-III-1, 6-III-0, 6-IV-1, 6-IV-0, 6-X, 6-XVIII, 6-XIX; 6-XV and 6-XVII have every member), the same at a second
+(6-I, 6-III-1, 6-III-0, 6-IV-1, 6-IV-0, 6-X, 6-XVIII, 6-XIX; of the other two chiral entries, 6-XVII has direct copies and Dehn invariant zero for every member, and 6-XV has Dehn invariant zero for every member and direct copies at the representative only), the same at a second
 rational point (`goldbergHexahedra_second`): each fills space by directly congruent copies and has Dehn invariant zero
 there. The paper's Proposition 6 says "at a second rational point" and prints no values; the points are those of the
 study, listed in the correspondence table. The paper (Version 3) lists the Dehn invariants as not stated in Lean; they
@@ -218,7 +218,7 @@ the rows of Table 3 that are not counts (§7, the cap height, is Proposition 4; 
 union is), Proposition 4 (the sixteen-faced solid as printed has non-zero Dehn invariant) and Corollary 5 (the TRD
 hexahedron is 6-II-0); the Dehn invariants of 6-XX-1 and 6-XX-2; those of the fourteen families of the list above
 away from the stated points (the representative, and the second point for the eight chiral ones); the second point of
-Proposition 6 for the six achiral families 6-II-1, 6-V-1, 6-V-0, 6-VIII, 6-XI, 6-XIV; chirality at the second points.
+Proposition 6 for the six achiral families 6-II-1, 6-V-1, 6-V-0, 6-VIII, 6-XI, 6-XIV; direct copies of 6-XV away from its representative; chirality at the second points.
 
 Also not stated: the 6-X cuts exactly at the mirror positions `a = 1, −1/2, −2` (the open ranges are Goldberg's, as
 for the stated members); the 6-VIII cut positions `−1 ≤ a ≤ 0` as space-fillers, which the paper does not claim as members (their face counts are stated); the cuts of the 6-III prism with
