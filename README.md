@@ -338,8 +338,9 @@ The route of each theorem:
   certificates `DehnHexaCerts`, `DehnHexaCerts2`). `DehnCanon/` is a second library of this repository (namespace
   `DehnCanon.Library`): the Dehn invariant of a set `dehnSet`, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`, with its dissection theorem,
   its invariance under isometries and its scaling law, the modules of DICTO's entry on Hilbert's third problem
-  (dehn-canon-lean, PALOMAR-2026-11-20-000003), unchanged; `Challenge.lean` and `Solution.lean` repeat its
-  definitions in the namespace `DehnCanon` (the two copies unfold to the same terms). `dehnSet_eq_zero_of_periodic`,
+  (dehn-canon-lean, PALOMAR-2026-11-20-000003), unchanged; the definitions block of `Challenge.lean` (and so `Statement`) repeats its
+  definitions in the namespace `DehnCanon`, at its end, and `Solution.lean` uses the library theorems through them
+  (the two copies unfold to the same terms). `dehnSet_eq_zero_of_periodic`,
   `dehnSet_eq_zero_of_isTiling`: a convex polytope with a lattice-periodic tiling of space by congruent copies
   (finitely many classes modulo the lattice) has Dehn invariant zero: the tiles and a fundamental parallelepiped are
   two dissections of the same region up to lattice translations, so `m · D(P)` is the invariant of the
