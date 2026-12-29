@@ -17,3 +17,7 @@ public import GoldbergRevisited.HexaXXDirect
 public import GoldbergRevisited.HexaXX0Link
 public import GoldbergRevisited.HexaCutScope
 public import GoldbergRevisited.HexaCutHull
+public import GoldbergRevisited.DehnHexa2
+public import GoldbergRevisited.DehnSecond
+public import GoldbergRevisited.DehnControls
+public import GoldbergRevisited.DehnSecondControls

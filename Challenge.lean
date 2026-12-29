@@ -37,6 +37,43 @@ counts and parents (each parent the hull of its corners), `sevenCubeCluster` is 
 `truncOct` the truncated octahedron.
 -/
 
+/-! ## The Dehn invariant (paper #134, Proposition 6): `DehnCanon.dehnSet P`, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`, the sum over the angle
+classes `θ` of (length of the set of edge points of `P` with dihedral angle class `θ`) `⊗ θ`. Definitions of DICTO's entry on
+Hilbert's third problem (dehn-canon-lean, PALOMAR-2026-11-20-000003), each copied unchanged; there `dehnSet_eq_edge_sum`
+proves that for a convex polytope with interior points this is the sum over the edges of length `⊗` dihedral angle. -/
+namespace DehnCanon
+section
+open Real TensorProduct
+/-- The rational multiples of π, a ℚ-subspace of ℝ. -/ noncomputable def ratPi : Submodule ℚ ℝ := Submodule.span ℚ {π}
+/-- Angles modulo rational multiples of π. -/ abbrev Angle := ℝ ⧸ ratPi
+/-- Where Dehn invariants live. -/ abbrev DehnSpace := ℝ ⊗[ℚ] Angle
+end
+section
+open scoped RealInnerProductSpace
+open Set
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+/-- The solution set of a system of linear inequalities `⟪a i, x⟫ ≤ b i`. -/ def sol {ι : Type} (a : ι → E) (b : ι → ℝ) : Set E := {x | ∀ i, ⟪a i, x⟫ ≤ b i}
+/-- A convex polytope: a bounded intersection of finitely many closed half-spaces. -/ def IsPoly (P : Set E) : Prop :=
+  Bornology.IsBounded P ∧ ∃ (ι : Type) (_ : Fintype ι) (a : ι → E) (b : ι → ℝ), P = sol a b
+end
+section
+open scoped RealInnerProductSpace
+open Set MeasureTheory Module TensorProduct
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E]
+/-- The cone of directions that stay in `P` near the point `x` of `P` (empty when `x ∉ P`). -/ def tcone (P : Set E) (x : E) : Set E := {v | x ∈ P ∧ ∃ t : ℝ, 0 < t ∧ x + t • v ∈ P}
+/-- The span of the directions `v` of a cone for which `-v` is in the cone too. -/ def linSpace (T : Set E) : Submodule ℝ E := Submodule.span ℝ {v | v ∈ T ∧ -v ∈ T}
+/-- The part of the cone `T` inside the open unit disc of the space perpendicular to `K`. -/ def wedgeSet (T : Set E) (K : Submodule ℝ E) : Set Kᗮ := {w | (w : E) ∈ T ∧ ‖w‖ < 1}
+/-- The angle of the cone `T` around the line `K`: 2π × area(T ∩ unit disc of Kᗮ) / area(unit disc of Kᗮ). -/ noncomputable def wedgeAngle (T : Set E) (K : Submodule ℝ E) : ℝ :=
+  2 * Real.pi * ((volume (wedgeSet T K)).toReal / (volume (Metric.ball (0 : Kᗮ) 1)).toReal)
+/-- The angle class in ℝ/ℚπ of a cone: its angle around `linSpace` when that is a line, else 0. -/ noncomputable def theta (T : Set E) : Angle :=
+  if finrank ℝ (linSpace T) = 1 then Submodule.Quotient.mk (wedgeAngle T (linSpace T)) else 0
+/-- The dihedral angle class of the set `P` at the point `x` (0 unless `x` is an edge point). -/ noncomputable def edgeAngle (P : Set E) (x : E) : Angle := theta (tcone P x)
+/-- **The Dehn invariant of a set**, in ℝ ⊗[ℚ] (ℝ/ℚπ): Σ over angle classes θ of length{edge points with class θ} ⊗ θ. -/ noncomputable def dehnSet (P : Set E) : DehnSpace :=
+  ∑ᶠ θ : Angle, (μH[1] {x | edgeAngle P x = θ}).toReal ⊗ₜ[ℚ] θ
+end
+end DehnCanon
+
 namespace GoldbergRevisited
 
 open Set
@@ -921,6 +958,36 @@ theorem goldberg6VIII_six (r s a : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) (h
 /-- **6-XIV has exactly six faces** -/
 theorem goldberg6XIV_six (a : ℝ) (ha0 : -1 < a) (ha1 : a < 0) :
     IsInter 6 (goldberg6XIV a) ∧ ¬ IsInter 5 (goldberg6XIV a) := by sorry
+
+open DehnCanon (dehnSet IsPoly)
+/-- **a convex polytope with a lattice-periodic tiling of space by congruent copies has Dehn invariant zero**: the copies
+are `G (k, x)`, `k < m`, `x` an integer vector, `G (k, x)` being `G (k, 0)` moved by `∑ x r • v r`; `d`: the dual vectors -/
+theorem periodicTiling_dehnSet (v d : Fin 3 → Space) (hvd : ∀ r s, inner ℝ (d r) (v s) = if r = s then (1 : ℝ) else 0)
+    {m : ℕ} {P : Set Space} (hP : IsPoly P) (G : Fin m × (Fin 3 → ℤ) → Space ≃ᵃⁱ[ℝ] Space)
+    (hG : ∀ k x z, G (k, x) z = (∑ r, (x r : ℝ) • v r) + G (k, 0) z) (ht : IsTiling P G) : dehnSet P = 0 := by sorry
+
+/-- **Proposition 6 (paper #134), Dehn invariants**: each of the twenty-six hexahedra has Dehn invariant zero: every member
+of 6-II-0, 6-VII, 6-XV, 6-XVII, 6-XX-0, 6-XXI, the single solids, the other families at the representatives; `truncOct` too -/
+theorem goldbergHexahedra_dehnSet :
+    dehnSet (goldberg6I 4 5 3 1 2 1 1 3) = 0 ∧ dehnSet (goldberg6II1 2 1 (1 / 4) 3) = 0 ∧
+    (∀ p q s : ℝ, 0 < p → 0 < q → 0 < s → dehnSet (goldberg6II0 p q s) = 0) ∧
+    dehnSet (goldberg6III1 3 2 2 2 (1 / 2)) = 0 ∧ dehnSet (goldberg6III0 3 2 2 2) = 0 ∧ dehnSet (goldberg6IV1 (1 / 2) (1 / 4) 2) = 0 ∧ dehnSet (goldberg6IV0 (1 / 2) (1 / 4)) = 0 ∧
+    dehnSet (goldberg6V1 (1 / 2) (1 / 4) 2) = 0 ∧ dehnSet (goldberg6V0 (1 / 2) (1 / 4)) = 0 ∧ dehnSet goldberg6VI = 0 ∧
+    (∀ r s : ℝ, r ≠ s → r + 2 * s ≠ 0 → dehnSet (goldberg6VII r s) = 0) ∧ dehnSet (goldberg6VIII 3 1 1) = 0 ∧
+    dehnSet goldberg6IX = 0 ∧ dehnSet (goldberg6X 2 0 (1 / 3)) = 0 ∧ dehnSet (goldberg6XI (1 / 3)) = 0 ∧
+    dehnSet goldberg6XII = 0 ∧ dehnSet truncOct = 0 ∧ dehnSet goldberg6XIII = 0 ∧ dehnSet (goldberg6XIV (-1 / 2)) = 0 ∧
+    (∀ a h ζ : ℝ, 0 < a → 0 < h → 2 * a + h < ζ → dehnSet (goldberg6XV a h ζ) = 0) ∧ dehnSet goldberg6XVI = 0 ∧
+    (∀ t : ℝ, 0 < t → dehnSet (goldberg6XVII t) = 0) ∧ dehnSet (goldberg6XVIII 1 1 1 3 0) = 0 ∧ dehnSet (goldberg6XIX 1 2 2 0 (1 / 2)) = 0 ∧ dehnSet goldberg6XX = 0 ∧
+    (∀ lam : ℝ, 0 < lam → dehnSet (goldberg6XX0 lam) = 0) ∧ (∀ lam : ℝ, 0 < lam → dehnSet (goldberg6XXI lam) = 0) := by sorry
+
+/-- **Proposition 6 at the second rational point** of the eight chiral representatives: the piece fills space by directly
+congruent copies and its Dehn invariant is zero (6-I, 6-III-1, 6-III-0, 6-IV-1, 6-IV-0, 6-X, 6-XVIII, 6-XIX) -/
+theorem goldbergHexahedra_second :
+    (FillsSpaceDirect (goldberg6I 3 4 4 (-1) 2 2 (-1) 4) ∧ dehnSet (goldberg6I 3 4 4 (-1) 2 2 (-1) 4) = 0) ∧
+    (FillsSpaceDirect (goldberg6III1 4 3 3 1 1) ∧ dehnSet (goldberg6III1 4 3 3 1 1) = 0) ∧ (FillsSpaceDirect (goldberg6III0 4 3 3 1) ∧ dehnSet (goldberg6III0 4 3 3 1) = 0) ∧
+    (FillsSpaceDirect (goldberg6IV1 (1 / 3) (1 / 5) (3 / 2)) ∧ dehnSet (goldberg6IV1 (1 / 3) (1 / 5) (3 / 2)) = 0) ∧
+    (FillsSpaceDirect (goldberg6IV0 (1 / 3) (1 / 5)) ∧ dehnSet (goldberg6IV0 (1 / 3) (1 / 5)) = 0) ∧ (FillsSpaceDirect (goldberg6X 3 1 (1 / 4)) ∧ dehnSet (goldberg6X 3 1 (1 / 4)) = 0) ∧
+    (FillsSpaceDirect (goldberg6XVIII 2 1 3 2 1) ∧ dehnSet (goldberg6XVIII 2 1 3 2 1) = 0) ∧ (FillsSpaceDirect (goldberg6XIX 2 1 3 1 1) ∧ dehnSet (goldberg6XIX 2 1 3 1 1) = 0) := by sorry
 
 end Hexahedra
 

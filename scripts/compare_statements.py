@@ -40,5 +40,10 @@ for f in sorted(os.listdir(libdir)):
         for n in dc:
             if re.search(r'^(?:noncomputable )?(?:def|abbrev) ' + re.escape(n) + r'\b', src, re.M):
                 bad += 1; print('DEFINITION ALSO IN', f + ':', n)
+# the definitions of the Dehn invariant (namespace DehnCanon) are stated in Challenge.lean and in Solution.lean:
+# the two blocks must be the same text
+dehn = lambda t: t[t.index('namespace DehnCanon'):t.index('end DehnCanon')] if 'namespace DehnCanon' in t else None
+if dehn(C) is None or dehn(C) != dehn(S):
+    bad += 1; print('DEHN DEFINITIONS BLOCK MISSING OR DIFFERENT IN Challenge.lean AND Solution.lean')
 print('theorems', len(tc), 'definitions', len(dc))
 print('FINAL ok' if bad == 0 else 'FINAL FAIL (%d)' % bad)

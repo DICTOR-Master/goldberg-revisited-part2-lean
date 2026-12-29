@@ -74,12 +74,18 @@ sources:
       FilledBy; 6-XV and 6-XVII for every member; the §6 points are not
       1/24 of the truncated octahedron); the link of 6-XX-0 to 6-XX-1, the
       scope rows of Table 3 (which cut positions give hexahedra) and the
-      direct copies of 6-XX-1 and 6-XX-2. Not formalised: the rows of
+      direct copies of 6-XX-1 and 6-XX-2. Version 4: the Dehn invariants
+      of Proposition 6 (zero for each of the twenty-six entries other than
+      6-XX-1 and 6-XX-2; every member of six families, the representatives
+      for fourteen) and Proposition 6 at the second rational point of the
+      eight chiral representatives. Not formalised: the rows of
       Table 3 that are not counts; the sixteen-faced solid as printed
       (Proposition 4), the parts of the
       sixteen-faced cell (Proposition 3, except the congruence
       goldberg6XIII_eq used in the proof) and the TRD hexahedron (Corollary
-      5), which rest on exact computation; the Dehn invariants.
+      5), which rest on exact computation; the Dehn invariants of 6-XX-1
+      and 6-XX-2 and of the fourteen families away from their
+      representatives.
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "On the space-filling hexahedra"
@@ -165,6 +171,9 @@ related_formalizations:
   - id: "PALOMAR-2026-12-19-000331"
     relationship: "other"
     note: "DICTO's Part III entry (goldberg-revisited-part3-lean, Goldberg's heptahedra, paper #135), the next part of the same series, built on the same definition of filling space."
+  - id: "PALOMAR-2026-11-20-000003"
+    relationship: "other"
+    note: "DICTO's entry on Hilbert's third problem (dehn-canon-lean). Its definition of the Dehn invariant of a set (dehnSet) is repeated in Challenge.lean, and its library modules are carried in DehnCanon/ and used for the Dehn invariants of Proposition 6."
 
 status:
   scope: >-
@@ -224,6 +233,15 @@ status:
     each (goldberg6VII_six, goldberg6VIII_six, goldberg6XIII_six,
     goldberg6XIV_six); and goldberg6XX1_direct (6-XX-1 achiral, direct copies)
     and goldberg6XX2_direct (6-XX-2 by directly congruent copies), every member.
+    Version 4: the Dehn invariant is zero for each of the twenty-six
+    entries other than 6-XX-1 and 6-XX-2, every member of 6-II-0, 6-VII,
+    6-XV, 6-XVII, 6-XX-0 and 6-XXI, the single solids, and the
+    representatives of the other fourteen (goldbergHexahedra_dehnSet), from
+    the general theorem that a convex polytope with a lattice-periodic
+    tiling by congruent copies has Dehn invariant zero
+    (periodicTiling_dehnSet); at the second rational point of the eight
+    chiral representatives each piece fills space by directly congruent
+    copies and has Dehn invariant zero (goldbergHexahedra_second).
     Not formalised: the chirality and the direct tilings of the chiral
     families away from the representatives (except 6-XVII and 6-XX-2); the 6-X cuts exactly at the mirror positions a = 1, -1/2, -2 (the open
     ranges are Goldberg's, as for the stated members); the 6-VIII cut
@@ -233,7 +251,10 @@ status:
     discussed in the paper: the 6-XV
     cuts meeting the line of CF below C (zeta < 2a), which also halve 5-XII
     into hexahedra; the rows of
-    Table 3 that are not counts; Dehn invariants; whether the list of
+    Table 3 that are not counts; the Dehn invariants of 6-XX-1 and 6-XX-2
+    and of the fourteen families away from their representatives; the
+    non-zero Dehn invariant of the sixteen-faced solid as printed
+    (Proposition 4); whether the list of
     space-filling hexahedra is complete (open).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -251,7 +272,7 @@ automation:
         study data and checked in Lean by decide +kernel; plain Mathlib
         tactics otherwise.
       cost:
-        wall_time: "about two days (8-9 December 2026); version 3 on 23 and 26 December 2026"
+        wall_time: "about two days (8-9 December 2026); version 3 on 23 and 26 December 2026; version 4 on 29 December 2026"
         spend_usd: "subscription-based"
         hardware: "local Linux workstation"
       prompting_notes: >-
@@ -305,7 +326,15 @@ fidelity:
     (hexaTable, HexaCell.holds): edges are the exposed faces with two
     extreme points, faces those with at least three; the face type is
     checked where the name fixes it (quadrilateral prism: six faces with
-    four corners; double triangular pyramid: six with three).
+    four corners; double triangular pyramid: six with three). (7) The
+    Dehn invariant is the Dehn invariant of a set of DICTO's entry on
+    Hilbert's third problem (the sum over angle classes of the length of
+    the set of edge points with that class, tensor the class), which for a
+    convex polytope with interior points is the classical sum over the
+    edges (proved in that entry, not repeated here). The paper states the
+    Dehn invariants at the representatives; six families are proved for
+    every member. The statements of version 4 are grouped in conjunctions,
+    to keep Challenge.lean within Palomar's 1,000 lines.
 
 review:
   status: "self-assessed"
@@ -325,7 +354,12 @@ review:
     face certificate with a wrong level is rejected, the chirality search
     fails on the achiral 6-VI and 6-XII, and the direct check rejects the
     6-I certificate with one motion replaced by a reflection
-    (HexaProp6Controls).
+    (HexaProp6Controls); version 4: the regular tetrahedron (Dehn
+    invariant not zero) has no lattice-periodic tiling, and half-space,
+    translation and second-point certificates with one changed entry, or
+    matched with the wrong piece, are rejected (DehnControls,
+    DehnSecondControls; checks/DehnControl.lean, nine claims, each
+    rejected).
     Outside the repository, on the release commit: altered copies of the
     entry are rejected by the comparator (the 6-XI hypothesis m < 1 changed
     to m < 2; a corner of goldberg6VI moved; the 6-VIII hypothesis a < -1
@@ -498,6 +532,16 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "With goldberg6XX2_direct. Every member; 6-XX-1 is achiral (mirror x <-> y), the motions of the 6-XX-2 tiling are proper."
+    - source: "#134 Proposition 6: the Dehn invariants"
+      lean: "GoldbergRevisited.Hexahedra.goldbergHexahedra_dehnSet"
+      module: "Challenge"
+      status: "proved"
+      note: "One conjunct for each of the twenty-six entries other than 6-XX-1 and 6-XX-2 (every member of six families, the representatives of fourteen) and one for the truncated octahedron. With periodicTiling_dehnSet, the general theorem."
+    - source: "#134 Proposition 6 at the second rational point of the eight chiral representatives"
+      lean: "GoldbergRevisited.Hexahedra.goldbergHexahedra_second"
+      module: "Challenge"
+      status: "proved"
+      note: "Directly congruent copies and Dehn invariant zero at each of the eight second points."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

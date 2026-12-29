@@ -105,7 +105,10 @@
     "GoldbergRevisited.Hexahedra.goldberg6VIII_eq_rhombCut",
     "GoldbergRevisited.Hexahedra.goldberg6XIV_eq_rhombCut",
     "GoldbergRevisited.Hexahedra.goldberg6VIII_six",
-    "GoldbergRevisited.Hexahedra.goldberg6XIV_six"
+    "GoldbergRevisited.Hexahedra.goldberg6XIV_six",
+    "GoldbergRevisited.Hexahedra.periodicTiling_dehnSet",
+    "GoldbergRevisited.Hexahedra.goldbergHexahedra_dehnSet",
+    "GoldbergRevisited.Hexahedra.goldbergHexahedra_second"
   ],
   "definition_names": [],
   "permitted_axioms": [

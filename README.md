@@ -76,7 +76,23 @@ Version 2):
   the hull of Goldberg's corners (`goldberg6VII_eq_rhombCut`, `goldberg6VIII_eq_rhombCut`, `goldberg6XIII_eq_rhombCut`,
   `goldberg6XIV_eq_rhombCut`); so each of the four has exactly six faces.
 
-26 further compared theorems; 104 in all.
+26 further compared theorems; 104 before the additions below.
+
+**Version 4** adds the Dehn invariants of Proposition 6 (`goldbergHexahedra_dehnSet`): the Dehn invariant is zero for
+each of the twenty-six entries other than 6-XX-1 and 6-XX-2: for every member of 6-II-0, 6-VII, 6-XV, 6-XVII, 6-XX-0
+and 6-XXI, for the single solids 6-VI, 6-IX, 6-XII, 6-XIII, 6-XVI and 6-XX, and at the representative parameters for
+the other fourteen (6-I, 6-II-1, 6-III-1, 6-III-0, 6-IV-1, 6-IV-0, 6-V-1, 6-V-0, 6-VIII, 6-X, 6-XI, 6-XIV, 6-XVIII,
+6-XIX); also for the truncated octahedron. Behind it is a general theorem proved here (`periodicTiling_dehnSet`): a
+convex polytope with a lattice-periodic tiling of space by congruent copies has Dehn invariant zero (the periodic
+case of a theorem of Debrunner, 1980). Version 4 also proves Proposition 6 at the paper's second rational point of the
+eight chiral representatives (`goldbergHexahedra_second`): each fills space by directly congruent copies and has
+Dehn invariant zero.
+
+3 further compared theorems; 107 in all. Each of the two statements about Goldberg's pieces is one conjunction (27 and
+16 statements), so that `Challenge.lean` stays within Palomar's limit of 1,000 lines; each conjunct is a theorem of the
+library under its own name (`goldberg6I_dehnSet` to `goldberg6XXI_dehnSet`, `truncOct_dehnSet`;
+`goldberg6I_second_direct`, `goldberg6I_second_dehnSet` and the like for 6-III-1, 6-III-0, 6-IV-1, 6-IV-0, 6-X,
+6-XVIII, 6-XIX).
 
 This entry extends DICTO's Part I entry ([goldberg-revisited-lean](https://github.com/DICTOR-Master/goldberg-revisited-lean),
 paper #129, registered on Palomar as PALOMAR-2026-12-06-000062): the library and the definitions of Part I are carried
@@ -110,11 +126,11 @@ theorem goldberg6XV_fillsSpace (a h ζ : ℝ) (ha : 0 < a) (hh : 0 < h) (hζ : 2
     FillsSpace (goldberg6XV a h ζ)
 ```
 
-104 compared theorems (namespace `GoldbergRevisited.Hexahedra`): one `FillsSpace` statement for each rebuilt entry,
+107 compared theorems (namespace `GoldbergRevisited.Hexahedra`): one `FillsSpace` statement for each rebuilt entry,
 for all parameters in the stated ranges (28), the lemma `fillsSpace_isometry_image`, eight statements for the
 mirrored members and the cuts of 6-III beyond the wide face, the 26 statements of Proposition 6, the 5 statements of
 the counts of Theorem 2 and the 5 statements of the fractions, seven `*_image` statements (each mirrored member is the image of its partner
-under the stated mirror or turn), the two statements of the 6-XX-0 link, the 20 statements of the cut scope and the two direct-copy statements of 6-XX-1 and 6-XX-2. The entries are not claimed pairwise distinct: for example 6-XX-0 at `λ = 1`
+under the stated mirror or turn), the two statements of the 6-XX-0 link, the 20 statements of the cut scope, the two direct-copy statements of 6-XX-1 and 6-XX-2, and the three statements of version 4 (the periodic-tiling theorem, the Dehn invariants, the second rational point). The entries are not claimed pairwise distinct: for example 6-XX-0 at `λ = 1`
 is 6-XX, 6-XI at `m = 0` is congruent to 6-IX, 6-XIII and 6-XIV are mirror images of members of 6-VII and 6-VIII, and
 6-IV-1 with `α = β = 0`, `t = 2` is 6-V-1 with `α = β = 0`, `t = 1`; within a family, different parameter values can
 give similar pieces (`(p, q, s)` and `(2p, 2q, s)` in 6-II-0).
@@ -166,6 +182,9 @@ give similar pieces (`(p, q, s)` and `(2p, 2q, s)` in 6-II-0).
 | Sections 3, 4: 6-III cut beyond the wide face | `goldberg6IIIWide_fillsSpace` | `0 < x₀ < X`, `H, m > 0`, `km ≥ X` (at `km = X` 11 edges) |
 | Proposition 6: the ten chiral entries | `goldberg6I_direct`, `goldberg6III1_direct`, `goldberg6III0_direct`, `goldberg6IV1_direct`, `goldberg6IV0_direct`, `goldberg6X_direct`, `goldberg6XV_direct`, `goldberg6XVIII_direct`, `goldberg6XIX_direct`, `goldberg6XVII_direct` | the representatives of Table 4: not `Achiral`, and `FillsSpaceDirect`; 6-XVII direct for every `t > 0` |
 | Proposition 6: the sixteen achiral entries | `goldberg6II1_direct`, `goldberg6II0_direct`, `goldberg6V1_direct`, `goldberg6V0_direct`, `goldberg6VI_direct`, `goldberg6VII_direct`, `goldberg6VIII_direct`, `goldberg6IX_direct`, `goldberg6XI_direct`, `goldberg6XII_direct`, `goldberg6XIII_direct`, `goldberg6XIV_direct`, `goldberg6XVI_direct`, `goldberg6XX_direct`, `goldberg6XX0_direct`, `goldberg6XXI_direct` | `Achiral` and `FillsSpaceDirect` in the ranges of Theorem 1 (6-VIII at `a = 1`, 6-XIV at `a = −1/2`) |
+| Proposition 6: the Dehn invariants | `goldbergHexahedra_dehnSet` | every member of 6-II-0 (`p, q, s > 0`), 6-VII (`r ≠ s`, `r + 2s ≠ 0`), 6-XV (`a, h > 0`, `ζ > 2a + h`), 6-XVII (`t > 0`), 6-XX-0 and 6-XXI (`λ > 0`); 6-VI, 6-IX, 6-XII, 6-XIII, 6-XVI, 6-XX; the representatives of Table 4 for the other fourteen; `truncOct` |
+| The general theorem behind the Dehn invariants | `periodicTiling_dehnSet` | any convex polytope (`IsPoly`) with a tiling (`IsTiling`) by the copies `G (k, x)`, `k < m`, `x ∈ ℤ³`, periodic in a lattice with basis `v` (dual vectors `d`) |
+| Proposition 6 at the second rational point | `goldbergHexahedra_second` | 6-I `(3,4,4,−1,2,2,−1,4)`; 6-III-1 `(4,3,3,1,1)`; 6-III-0 `(4,3,3,1)`; 6-IV-1 `(1/3,1/5,3/2)`; 6-IV-0 `(1/3,1/5)`; 6-X `(3,1,1/4)`; 6-XVIII `(2,1,3,2,1)`; 6-XIX `(2,1,3,1,1)`: direct copies and Dehn invariant zero |
 | Theorem 2: the cells of the table | `goldberg_table` | every row of `hexaTable` except 6-XIV: edges, vertices = edges − 4, six faces, face type |
 | Table 3: 6-XIV has 11 edges | `goldberg6XIV_edges` | 11 edges and 7 vertices hold; the printed row (12) fails |
 | Table 3, §3: the other two cuts of 6-III | `goldberg6III_cases` | `X, x₀, H, m = 3, 2, 2, 2`; `k = 3/2 = X/m`: 11 edges; `k = 3`: 12 edges |
@@ -185,7 +204,9 @@ as a sum of fan determinants, and the copies (tetrahedra, separated by planes) r
 (`HexaFill`, certificates in `HexaFillCerts`, generated by `scripts/gen_fill.py`). The two halves (6-XV, 6-XVII) use
 the split of Theorem 1 for every member; the seven-cube cluster is not convex and is covered by three boxes. All 23
 fractions of Theorem 2 are stated. Not stated: the rows of Table 3 that are not counts (§7, the cap height, is Proposition 4; §10, which pentahedron the
-union is), Proposition 4 and Corollary 5 (the TRD hexahedron is 6-II-0), and the Dehn invariants.
+union is), Proposition 4 (the sixteen-faced solid as printed has non-zero Dehn invariant) and Corollary 5 (the TRD
+hexahedron is 6-II-0); the Dehn invariants of 6-XX-1 and 6-XX-2, and those of the fourteen families of the list above
+away from their representatives.
 
 Also not stated: the 6-X cuts exactly at the mirror positions `a = 1, −1/2, −2` (the open ranges are Goldberg's, as
 for the stated members); the 6-VIII cut positions `−1 ≤ a ≤ 0` as space-fillers, which the paper does not claim as members (their face counts are stated); the cuts of the 6-III prism with
@@ -313,6 +334,32 @@ The route of each theorem:
   half-turn about the `z`-axis carries it onto the part between `y = x/k` and `y = m`, and the two make the
   trapezoidal prism, which fills space by `g6III_prism` (`g6IIIW_full`, `g6IIIW_half`, by `pr_stack2_fillsSpace`).
 
+* The Dehn invariants (version 4; `DehnCanon/`, `DehnPeriodic`, `DehnPrism`, `DehnPenta`, `DehnHexa`, `DehnHexa2`,
+  certificates `DehnHexaCerts`, `DehnHexaCerts2`). `DehnCanon/` is a second library of this repository (namespace
+  `DehnCanon.Library`): the Dehn invariant of a set `dehnSet`, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`, with its dissection theorem,
+  its invariance under isometries and its scaling law, the modules of DICTO's entry on Hilbert's third problem
+  (dehn-canon-lean, PALOMAR-2026-11-20-000003), unchanged; `Challenge.lean` and `Solution.lean` repeat its
+  definitions in the namespace `DehnCanon` (the two copies unfold to the same terms). `dehnSet_eq_zero_of_periodic`,
+  `dehnSet_eq_zero_of_isTiling`: a convex polytope with a lattice-periodic tiling of space by congruent copies
+  (finitely many classes modulo the lattice) has Dehn invariant zero: the tiles and a fundamental parallelepiped are
+  two dissections of the same region up to lattice translations, so `m · D(P)` is the invariant of the
+  parallelepiped, which is zero (`Frame.dehnSet_cell`: the parallelepiped doubled is eight translates of itself, so
+  `2 D = 8 D`). No dihedral angle is computed. `dehnSet_eq_zero_of_parts`: `n ≥ 1` congruent copies of `P` making a
+  polytope of Dehn invariant zero force `D(P) = 0`; `isPoly_of_split2`: a convex half of a polytope is a polytope.
+  The routes: from the piece's own tiling certificate (6-I, 6-III-1, 6-III-0, 6-IV-1, 6-IV-0, 6-X, 6-XVIII, 6-XIX at
+  the representatives; 6-VI, 6-IX, 6-XIII, 6-XVI, 6-XX; every member of 6-II-0, 6-VII, 6-XX-0, 6-XXI); as convex
+  halves, every member (6-XV, half of 5-XII of Part I; 6-XVII, half of 6-XVI); through the parent of
+  `goldberg_fractions` at the representatives: 6-II-1 and 6-V-0 (parallelepipeds, which tile by translations:
+  `tr6II1Cert`, `tr6V0Cert`), 6-XII (the truncated octahedron, body-centred cubic translations: `tr6XIICert`, which
+  gives `truncOct_dehnSet` too), 6-XI (the octahedron of two cube-centre pyramids, `octCert`), and 6-V-1, 6-VIII,
+  6-XIV (their parents are those of 6-IV-1, 6-VII, 6-XIII: `FracCert.dehn_up`, then `FracCert.dehn_down`). The
+  half-space certificates come from `scripts/gen_piece_pcerts.py` and `scripts/gen_parent_certs.py`. `DehnPenta`
+  holds the same theorems for the nineteen pentahedra of Part I (they belong to the Part I entry).
+* The second rational point (version 4; `DehnSecond`, certificates `DehnSecondCerts`): at the paper's second
+  parameter point of each of the eight chiral representatives a tiling certificate was generated with the study's
+  builder (`scripts/gen_second_point.py`, data `checks/second_point.json`), and Lean proves `FillsSpaceDirect` (the
+  motions are proper) and `dehnSet = 0` by the route of the first point.
+
 `Solution.lean` restates each theorem of `Challenge.lean` word for word and proves it from the library.
 
 ## Why it is of interest
@@ -329,17 +376,22 @@ The route of each theorem:
 
 ## Files
 
-- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 104 compared theorems; read
+- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 107 compared theorems; read
   this first.
 - `Solution.lean`: the same definitions and statements with proofs.
 - `GoldbergRevisited/`: the proof library (see the proof account).
-- `comparator.json`: the 104 compared theorems and the permitted axioms.
+- `DehnCanon/`: the Dehn invariant library (from DICTO's dehn-canon-lean), used by the Dehn theorems.
+- `comparator.json`: the 107 compared theorems and the permitted axioms.
+- `checks/`: `DehnAxioms.lean` (the axioms of the three theorems of version 4 and of their controls) and
+  `DehnControl.lean` (nine wrong claims about the Dehn invariants and the second point, each rejected);
+  `second_point.json` (the data of the second-point certificates).
 - `formalization.yaml`: metadata (v0.4).
 - `scripts/`: `check-lean-sources.py`, `verify-comparator.sh`, `validate-formalization.rb` (Palomar template),
   `compare_statements.py` (the one definitions block), `gen_certs.py` and `hexa_certs.py` (certificate generators; read
   the study data), `gen_prop6.py` (the direct certificates, the chirality search data and the face certificates of
   Proposition 6 and Theorem 2), `gen_fill.py` (the fraction certificates of Theorem 2), `gen_direct_certs_penta.py`
-  (Part I's generator of direct certificates).
+  (Part I's generator of direct certificates), `gen_piece_pcerts.py` and `gen_parent_certs.py` (the half-space and
+  parent certificates of the Dehn theorems), `gen_second_point.py` (the certificates of the second rational point).
 
 ## Build and check
 
@@ -362,7 +414,14 @@ conjugate of a quarter-turn by `diag(1, 2, 1)` is not an isometry, the prism lem
 `[0, 1/2]³` under `ℤ³` (the volume hypothesis of `lattice_cover` cannot be dropped), the hexagon lattice inequality
 with a wrong sign, the sector inequality of 6-XII at a point outside the sector, and the bisecting-plane inequality of
 the body-centred cubic lattice at a point outside the truncated octahedron; in `HexaMirror`, the corner formula of
-`goldberg6VIII` leaves the cube at `a = −3` (`ctrl_6VIII_formula_neg`). Controls run outside the repository on the
+`goldberg6VIII` leaves the cube at `a = −3` (`ctrl_6VIII_formula_neg`). Version 4 (`DehnControls`,
+`DehnSecondControls`): the regular tetrahedron, whose Dehn invariant is not zero, has no lattice-periodic tiling
+(`tetra_no_periodic_tiling`, so the general theorem has content); half-space certificates with a changed offset or
+corner, a translation certificate with a changed period vector, the corners of one piece against the certificate of
+another, and the mirror-image motions at the second point (not proper) are each rejected by the kernel check; and
+`checks/DehnControl.lean` (nine errors expected and found): the Dehn theorems outside their ranges or with a changed
+parameter, the first point against a second-point certificate and the reverse, changed certificates claimed true.
+Controls run outside the repository on the
 release commit (not part of the build): altered copies of the entry are rejected by the comparator (the hypothesis
 `m < 1` of the 6-XI statement changed to `m < 2`; a corner of the definition `goldberg6VI` moved; the hypothesis
 `a < −1` of the 6-VIII mirror statement changed to `a < 0`; a corner of `goldberg6XVIIneg` moved), and the Lean files
