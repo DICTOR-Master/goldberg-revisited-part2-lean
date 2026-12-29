@@ -398,7 +398,7 @@ The route of each theorem:
   this first.
 - `Solution.lean`: the same statements with proofs; the definitions come from `GoldbergRevisited/Statement.lean`.
 - `GoldbergRevisited/`: the proof library (see the proof account).
-- `DehnCanon/`: the Dehn invariant library (from DICTO's dehn-canon-lean), used by the Dehn theorems.
+- `DehnCanon/`: the Dehn invariant library (from DICTO's dehn-canon-lean, PALOMAR-2026-11-20-000003), used by the Dehn theorems.
 - `comparator.json`: the 107 compared theorems and the permitted axioms.
 - `checks/`: `DehnAxioms.lean` (the axioms of the three theorems of version 4 and of their controls) and
   `DehnControl.lean` (nine wrong claims about the Dehn invariants and the second point, each rejected);
